@@ -1,0 +1,338 @@
+% ============================================================
+% TD : MOD03 S01 Dérivées élémentaires (v1.0)
+% Pôle Formation UIMM - CVDL - BTS Industriel - Mathématiques - Auteur : S. JAUBERT
+% ============================================================
+\documentclass[a4paper,11pt]{article}
+
+% ----- Encodage et langue -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% babel-french est absent sur certains postes (ex. sj-cfai03) : chargement conditionnel.
+% Sans lui, la typographie française est écrite à la main : «~texte~», ~: ~; ~? ~!
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+
+\AtBeginDocument{\renewcommand{\contentsname}{Table des matières}}
+
+% ----- Polices sans-serif -----
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ----- Mise en page -----
+\usepackage[top=3cm, bottom=2.5cm, left=2cm, right=2cm, headheight=2cm]{geometry}
+\usepackage{needspace}
+
+% ----- Mathématiques -----
+\usepackage{amsmath,amssymb,amsfonts}
+
+% ----- Graphiques et couleurs -----
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, mindmap, positioning}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+
+% ----- Boîtes colorées -----
+\usepackage[most]{tcolorbox}
+
+% ----- En-tête et pied de page -----
+\usepackage{fancyhdr}
+
+% ----- Hyperliens -----
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=uimmblue, urlcolor=uimmblue}
+
+% ----- Listes et tableaux -----
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+
+% ============================================================
+% CHARTE GRAPHIQUE UIMM
+% ============================================================
+\definecolor{uimmblue}{HTML}{005C85}
+\definecolor{uimmred}{HTML}{D31326}
+\definecolor{uimmlightblue}{HTML}{E8F1F8}
+\definecolor{uimmgray}{HTML}{333333}
+\definecolor{uimmlightgray}{HTML}{F5F5F5}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\LARGE\bfseries\color{uimmblue}}
+  {\thesection.}{0.5em}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.5pt]}]
+\titleformat{\subsection}
+  {\Large\bfseries\color{uimmblue}}
+  {\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}
+  {\large\bfseries\color{uimmblue!80!black}}
+  {\thesubsubsection.}{0.5em}{}
+
+\setlist[itemize,1]{label={\color{uimmblue}\textbullet}}
+\setlist[itemize,2]{label={\color{uimmblue}--}}
+\setlist[enumerate,1]{label={\color{uimmblue}\textbf{\arabic*.}}}
+
+% ============================================================
+% BOÎTES TCOLORBOX
+% ============================================================
+\tcbset{boxstyle/.style={boxrule=1pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=10pt, after skip=10pt, fonttitle=\bfseries\color{white}, coltitle=white}}
+
+\newtcolorbox{definition}[1][]{boxstyle,
+  colback=uimmlightblue, colframe=uimmblue, title={\textsf{Définition}~#1}}
+
+\newtcolorbox{theoreme}[1][]{boxstyle,
+  colback=uimmlightblue!50, colframe=uimmblue!80!black, boxrule=1.2pt,
+  title={\textsf{Théorème / Propriété}~#1}}
+
+\newtcolorbox{retenir}[1][]{boxstyle,
+  colback=uimmlightblue!60, colframe=uimmblue, boxrule=1.4pt,
+  title={\textsf{À retenir}~#1}}
+
+\newtcolorbox{methode}[1][]{boxstyle,
+  colback=green!5, colframe=green!50!black, title={\textsf{Méthode}~#1}}
+
+\newtcolorbox{exemple}[1][]{boxstyle,
+  colback=orange!5, colframe=orange!70!black, title={\textsf{Exemple}~#1}}
+
+\newtcolorbox{activite}[1][]{boxstyle,
+  colback=white, colframe=uimmblue!70!black, boxrule=1.4pt,
+  title={\textsf{Activité}~#1}}
+
+\newtcolorbox{remarque}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, fonttitle=\bfseries,
+  coltitle=white, title={\textsf{Remarque}~#1}}
+
+\newtcolorbox{appliindus}[1][]{boxstyle,
+  colback=uimmred!5, colframe=uimmred!80!black, boxrule=1.2pt, arc=4pt,
+  title={\textsf{$\triangleright$ Application industrielle}~#1}}
+
+\newtcolorbox{piege}[1][]{boxstyle,
+  colback=red!4, colframe=red!60!black, title={\textsf{$\bigtriangleup$ Erreur fréquente}~#1}}
+
+\newtcolorbox{avalider}[1][]{boxstyle,
+  colback=yellow!14, colframe=uimmred!85!black, boxrule=1.2pt, arc=4pt, sharp corners=south,
+  title={\textsf{$\bigstar$ Proposition à valider par le formateur}~#1}}
+
+\newtcolorbox{exo}[1]{boxstyle,
+  colback=white, colframe=uimmblue, arc=2pt, boxrule=1pt, top=5pt, bottom=8pt, before skip=10pt, after skip=8pt,
+  title={#1}}
+
+\newtcolorbox{consigne}{
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+\newtcolorbox{objectifs}[1][]{boxstyle,
+  colback=uimmlightblue!35, colframe=uimmblue, boxrule=1.2pt,
+  title={\textsf{Ce que tu sauras faire à la fin}~#1}}
+
+\newtcolorbox{tableronde}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray!80, boxrule=1pt,
+  title={\textsf{Table ronde~: trois métiers, une même idée}~#1}}
+
+% Figure + légende insécables
+\newenvironment{figbloc}{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\vspace{4pt}}
+
+% Cellule vide à remplir (tableaux d'activité)
+\newcommand{\blank}{\rule{0pt}{1.1em}\hspace{1.6cm}}
+
+% ============================================================
+% EN-TÊTE / PIED DE PAGE
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyhead[L]{\raisebox{-0.5\height}{\includegraphics[height=1.5cm]{logo_uimm_placeholder.jpg}}}
+\fancyhead[C]{%
+  \begin{minipage}{8cm}\centering
+    {\small\color{uimmblue}\textbf{Pôle Formation UIMM - CVDL}}\\
+    {\footnotesize\color{uimmgray} BTS Industriel -- Mathématiques}
+  \end{minipage}}
+\fancyhead[R]{{\small\color{uimmblue}\textbf{MOD03 -- TD Dérivées élémentaires}}}
+\fancyfoot[C]{%
+  {\color{uimmblue}\rule{\textwidth}{1pt}}\\[2pt]
+  {\footnotesize\color{uimmgray} Pôle Formation UIMM -- Centre-Val de Loire \hfill S. JAUBERT \hfill \thepage}}
+
+% ============================================================
+% STYLES DE GRAPHIQUES (pgfplots)
+% ============================================================
+\pgfplotsset{
+  uimmplot/.style={
+    width=\linewidth, height=6.2cm,
+    axis lines=left, grid=both, grid style={uimmlightblue!90!black, very thin},
+    tick style={uimmgray}, every axis label/.style={font=\small\color{uimmblue}},
+    tick label style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=uimmgray!40, fill=white, fill opacity=0.9, text opacity=1},
+    /pgf/number format/use comma, clip=true}
+}
+
+\titleformat{\section}{\Large\bfseries\color{uimmblue}}{}{0pt}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.2pt]}]
+\setlist[enumerate,2]{label=\alph*)}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=uimmblue, colframe=uimmblue, sharp corners, boxrule=0pt,
+  left=14pt, right=14pt, top=10pt, bottom=10pt]
+{\color{white}\LARGE\bfseries Travaux Dirigés -- Dérivées élémentaires}\\[4pt]
+{\color{white}\large MOD03 -- S01 Introduction : nombre dérivé, formulaire, opérations}
+\end{tcolorbox}
+
+\vspace{2pt}
+\noindent\begin{tabular}{@{}>{\bfseries\color{uimmblue}}l@{\hspace{10pt}}p{13.6cm}@{}}
+Compétences : & {[C01]} Calculer la dérivée d'une fonction \\
+ & {[C02]} Étudier les variations d'une fonction simple \\
+Cours associé : & «~MOD03 S01 Introduction -- Rappel sur la dérivation~». \\
+\end{tabular}
+
+\begin{consigne}
+\textbf{Consignes.} Écris chaque calcul. Pour dériver, nomme les fonctions : $u$, $v$, $u'$, $v'$. Calculatrice autorisée pour les valeurs approchées. Les exercices sont rangés du plus simple au plus complet : ton formateur t'indique par où commencer (parcours 1, 2 ou 3 du cours, §7.4).
+\end{consigne}
+
+\section{Comprendre le nombre dérivé \hfill {\normalsize\color{uimmred}[C01]}}
+
+\begin{exo}{Exercice 1 -- Du taux moyen au nombre dérivé}
+Un colis glisse sur un plan incliné. La distance parcourue depuis le haut (en m) vaut $d(t) = 0{,}4\,t^2$, avec $t$ en secondes. On veut sa vitesse exacte à $t = 3\,\mathrm{s}$.
+\begin{enumerate}
+  \item Complète le tableau (taux d'accroissement = vitesse moyenne entre $3\,\mathrm{s}$ et $3+h\,\mathrm{s}$).
+\end{enumerate}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{uimmlightblue}
+$h$ (s) & $d(3+h)$ (m) & $d(3+h) - d(3)$ (m) & $\dfrac{d(3+h) - d(3)}{h}$ (m/s) \\
+\hline
+$1$ & \blank & \blank & \blank \\ \hline
+$0{,}1$ & \blank & \blank & \blank \\ \hline
+$0{,}01$ & \blank & \blank & \blank \\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+  \setcounter{enumi}{1}
+  \item Vers quelle valeur semble tendre la vitesse moyenne quand $h$ devient très petit ?
+  \item Vérifie par le calcul : développe $d(3+h)$, puis montre que le taux d'accroissement vaut $2{,}4 + 0{,}4\,h$. Que devient-il quand $h$ tend vers $0$ ? Écris alors $d'(3)$ et son unité.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 2 -- Lire un nombre dérivé sur un graphique}
+La courbe ci-dessous représente une fonction $f$. Les droites rouges sont les tangentes aux points $A$, $B$ et $C$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[uimmplot, width=10.5cm, height=6.6cm, xlabel={$x$}, ylabel={$y$},
+  xmin=-0.5, xmax=5, ymin=0, ymax=6, xtick={0,1,...,5}, ytick={0,1,...,6}, samples=80]
+\addplot[uimmblue, very thick, domain=-0.5:5] {-x^2/2+2*x+1};
+\addplot[uimmred, thick, domain=-0.25:2.25] {2*x+1};
+\addplot[uimmred, thick, domain=1:3] {3};
+\addplot[uimmred, thick, domain=1.75:4.5] {-2*x+9};
+\addplot[only marks, mark=*, uimmred, mark size=2.2pt] coordinates {(0,1) (2,3) (4,1)};
+\node[anchor=north west, font=\footnotesize] at (axis cs:0.08,0.95) {$A$};
+\node[anchor=south, font=\footnotesize] at (axis cs:2,3.15) {$B$};
+\node[anchor=north west, font=\footnotesize] at (axis cs:4.08,0.95) {$C$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item Lis $f'(0)$, $f'(2)$ et $f'(4)$ (choisis deux points de chaque tangente sur le quadrillage).
+  \item Pour chacun des trois points, dis si $f$ est croissante, décroissante ou « à plat » autour de ce point.
+  \item Que se passe-t-il pour la courbe au point $B$ ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 3 -- Traduire en phrases d'atelier}
+Écris une phrase qui explique chaque résultat, avec son unité.
+\begin{enumerate}
+  \item $x(t)$ est la position d'un chariot en m, $t$ le temps en s : $x'(5) = 0{,}8$.
+  \item $V(t)$ est le volume d'un bac en L, $t$ le temps en min : $V'(12) = -4$.
+  \item $N(t)$ est le nombre de pièces produites depuis le début du poste, $t$ le temps en h : $N'(3) = 45$.
+  \item $T(t)$ est la température d'une pièce en \textdegree C, $t$ le temps en min : $T'(20) = -1{,}5$.
+  \item La pression $p$ d'un réseau d'air (en bar) monte de $0{,}2$ bar par seconde à l'instant $t = 8\,\mathrm{s}$. Écris ce résultat avec la notation $p'$.
+\end{enumerate}
+\end{exo}
+
+\needspace{9cm}
+\section{Dériver \hfill {\normalsize\color{uimmred}[C01]}}
+
+\begin{exo}{Exercice 4 -- Dériver des polynômes}
+Dérive chaque fonction.
+\begin{enumerate}
+  \item $f(x) = 12$
+  \item $f(x) = -4x + 3$
+  \item $f(x) = x^4$
+  \item $f(x) = 3x^2 - 4x + 1$
+  \item $f(x) = 2x^3 - 5x^2 + 6x - 9$
+  \item $f(x) = 0{,}5\,x^2 + 2x$
+  \item Le coût de production de $q$ pièces est $C(q) = 0{,}02\,q^2 + 5q + 300$ (en \texteuro). Calcule $C'(q)$, puis $C'(100)$. Que représente ce nombre ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 5 -- Utiliser le formulaire}
+Dérive chaque fonction (précise l'ensemble de validité quand il y en a un).
+\begin{enumerate}
+  \item $f(x) = 3\,\mathrm{e}^x - 2x$
+  \item $f(x) = 5\ln x + x^2$
+  \item $f(x) = 4\sqrt{x}$
+  \item $f(x) = \dfrac{1}{x} + x$
+  \item $f(x) = 2\sin x - 3\cos x$
+  \item $f(x) = x^3 + \dfrac{6}{x}$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 6 -- Dériver un produit}
+Dérive chaque fonction en posant $u$ et $v$.
+\begin{enumerate}
+  \item $f(x) = x^2\,\mathrm{e}^x$
+  \item $f(x) = (3x+2)(x^2-1)$. Vérifie ton résultat en développant d'abord.
+  \item $f(x) = x\ln x$
+  \item $f(x) = x\sin x$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 7 -- Dériver un quotient}
+Dérive chaque fonction en posant $u$ et $v$. Précise l'ensemble de validité.
+\begin{enumerate}
+  \item $f(x) = \dfrac{2x+1}{x-3}$
+  \item $f(x) = \dfrac{x}{x^2+1}$
+  \item $f(x) = \dfrac{\mathrm{e}^x}{x}$
+\end{enumerate}
+\end{exo}
+
+\section{Utiliser la dérivée \hfill {\normalsize\color{uimmred}[C01]\,[C02]}}
+
+\begin{exo}{Exercice 8 -- Équation d'une tangente}
+Écris l'équation de la tangente à la courbe de $f$ au point d'abscisse $a$.
+\begin{enumerate}
+  \item $f(x) = x^2 - 3x + 1$, \quad $a = 2$
+  \item $f(x) = \dfrac{1}{x}$, \quad $a = 2$
+  \item $f(x) = \mathrm{e}^x$, \quad $a = 0$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 9 -- Bac de récupération d'huile}
+Le volume d'huile dans un bac (en L) vaut $V(t) = -0{,}5\,t^2 + 6t$, avec $t$ en minutes, pour $0 \leq t \leq 12$.
+\begin{enumerate}
+  \item Calcule $V'(t)$.
+  \item Étudie le signe de $V'(t)$ sur $[0\,;\,12]$.
+  \item Dresse le tableau de variation de $V$.
+  \item À quel instant le volume est-il maximal ? Que vaut-il ?
+  \item Calcule $V'(2)$ et $V'(9)$, puis traduis chaque résultat par une phrase avec son unité.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 10 -- Pour aller plus loin : charge d'un condensateur}
+La tension aux bornes d'un condensateur en charge vaut $u(t) = 12\,(1 - \mathrm{e}^{-2t})$ (en V, $t$ en s). On admet que $(\mathrm{e}^{-2t})' = -2\,\mathrm{e}^{-2t}$.
+\begin{enumerate}
+  \item Montre que $u'(t) = 24\,\mathrm{e}^{-2t}$.
+  \item Calcule $u'(0)$ et donne son unité. Que représente ce nombre ?
+  \item Écris l'équation de la tangente à la courbe de $u$ au point d'abscisse $0$.
+  \item À quel instant cette tangente atteint-elle $12\,\mathrm{V}$ ? Compare avec la constante de temps $\tau$ du circuit, définie par $u(t) = 12\,(1 - \mathrm{e}^{-t/\tau})$ (voir MOD04).
+  \item Que dire du signe de $u'(t)$ ? Que peux-tu en conclure pour la tension ?
+\end{enumerate}
+\end{exo}
+
+\vfill
+\begin{center}\color{uimmgray}\small
+\textit{Pôle Formation UIMM -- Centre-Val de Loire $\bullet$ S. JAUBERT}
+\end{center}
+
+\end{document}

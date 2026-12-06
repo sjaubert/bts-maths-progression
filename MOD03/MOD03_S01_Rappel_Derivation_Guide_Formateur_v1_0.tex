@@ -1,0 +1,321 @@
+% ============================================================
+% Guide formateur : MOD03 S01 Rappel sur la dérivation (v1.0)
+% Pôle Formation UIMM - CVDL - BTS Industriel - Mathématiques - Auteur : S. JAUBERT
+% ============================================================
+\documentclass[a4paper,11pt]{article}
+
+% ----- Encodage et langue -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% babel-french est absent sur certains postes (ex. sj-cfai03) : chargement conditionnel.
+% Sans lui, la typographie française est écrite à la main : «~texte~», ~: ~; ~? ~!
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+
+\AtBeginDocument{\renewcommand{\contentsname}{Table des matières}}
+
+% ----- Polices sans-serif -----
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ----- Mise en page -----
+\usepackage[top=3cm, bottom=2.5cm, left=2cm, right=2cm, headheight=2cm]{geometry}
+\usepackage{needspace}
+
+% ----- Mathématiques -----
+\usepackage{amsmath,amssymb,amsfonts}
+
+% ----- Graphiques et couleurs -----
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, mindmap, positioning}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+
+% ----- Boîtes colorées -----
+\usepackage[most]{tcolorbox}
+
+% ----- En-tête et pied de page -----
+\usepackage{fancyhdr}
+
+% ----- Hyperliens -----
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=uimmblue, urlcolor=uimmblue}
+
+% ----- Listes et tableaux -----
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+
+% ============================================================
+% CHARTE GRAPHIQUE UIMM
+% ============================================================
+\definecolor{uimmblue}{HTML}{005C85}
+\definecolor{uimmred}{HTML}{D31326}
+\definecolor{uimmlightblue}{HTML}{E8F1F8}
+\definecolor{uimmgray}{HTML}{333333}
+\definecolor{uimmlightgray}{HTML}{F5F5F5}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\LARGE\bfseries\color{uimmblue}}
+  {\thesection.}{0.5em}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.5pt]}]
+\titleformat{\subsection}
+  {\Large\bfseries\color{uimmblue}}
+  {\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}
+  {\large\bfseries\color{uimmblue!80!black}}
+  {\thesubsubsection.}{0.5em}{}
+
+\setlist[itemize,1]{label={\color{uimmblue}\textbullet}}
+\setlist[itemize,2]{label={\color{uimmblue}--}}
+\setlist[enumerate,1]{label={\color{uimmblue}\textbf{\arabic*.}}}
+
+% ============================================================
+% BOÎTES TCOLORBOX
+% ============================================================
+\tcbset{boxstyle/.style={boxrule=1pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=10pt, after skip=10pt, fonttitle=\bfseries\color{white}, coltitle=white}}
+
+\newtcolorbox{definition}[1][]{boxstyle,
+  colback=uimmlightblue, colframe=uimmblue, title={\textsf{Définition}~#1}}
+
+\newtcolorbox{theoreme}[1][]{boxstyle,
+  colback=uimmlightblue!50, colframe=uimmblue!80!black, boxrule=1.2pt,
+  title={\textsf{Théorème / Propriété}~#1}}
+
+\newtcolorbox{retenir}[1][]{boxstyle,
+  colback=uimmlightblue!60, colframe=uimmblue, boxrule=1.4pt,
+  title={\textsf{À retenir}~#1}}
+
+\newtcolorbox{methode}[1][]{boxstyle,
+  colback=green!5, colframe=green!50!black, title={\textsf{Méthode}~#1}}
+
+\newtcolorbox{exemple}[1][]{boxstyle,
+  colback=orange!5, colframe=orange!70!black, title={\textsf{Exemple}~#1}}
+
+\newtcolorbox{activite}[1][]{boxstyle,
+  colback=white, colframe=uimmblue!70!black, boxrule=1.4pt,
+  title={\textsf{Activité}~#1}}
+
+\newtcolorbox{remarque}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, fonttitle=\bfseries,
+  coltitle=white, title={\textsf{Remarque}~#1}}
+
+\newtcolorbox{appliindus}[1][]{boxstyle,
+  colback=uimmred!5, colframe=uimmred!80!black, boxrule=1.2pt, arc=4pt,
+  title={\textsf{$\triangleright$ Application industrielle}~#1}}
+
+\newtcolorbox{piege}[1][]{boxstyle,
+  colback=red!4, colframe=red!60!black, title={\textsf{$\bigtriangleup$ Erreur fréquente}~#1}}
+
+\newtcolorbox{avalider}[1][]{boxstyle,
+  colback=yellow!14, colframe=uimmred!85!black, boxrule=1.2pt, arc=4pt, sharp corners=south,
+  title={\textsf{$\bigstar$ Proposition à valider par le formateur}~#1}}
+
+\newtcolorbox{exo}[1]{boxstyle,
+  colback=white, colframe=uimmblue, arc=2pt, boxrule=1pt, top=5pt, bottom=8pt, before skip=10pt, after skip=8pt,
+  title={#1}}
+
+\newtcolorbox{consigne}{
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+\newtcolorbox{objectifs}[1][]{boxstyle,
+  colback=uimmlightblue!35, colframe=uimmblue, boxrule=1.2pt,
+  title={\textsf{Ce que tu sauras faire à la fin}~#1}}
+
+\newtcolorbox{tableronde}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray!80, boxrule=1pt,
+  title={\textsf{Table ronde~: trois métiers, une même idée}~#1}}
+
+% Figure + légende insécables
+\newenvironment{figbloc}{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\vspace{4pt}}
+
+% Cellule vide à remplir (tableaux d'activité)
+\newcommand{\blank}{\rule{0pt}{1.1em}\hspace{1.6cm}}
+
+% ============================================================
+% EN-TÊTE / PIED DE PAGE
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyhead[L]{\raisebox{-0.5\height}{\includegraphics[height=1.5cm]{logo_uimm_placeholder.jpg}}}
+\fancyhead[C]{%
+  \begin{minipage}{8cm}\centering
+    {\small\color{uimmblue}\textbf{Pôle Formation UIMM - CVDL}}\\
+    {\footnotesize\color{uimmgray} BTS Industriel -- Mathématiques}
+  \end{minipage}}
+\fancyhead[R]{{\small\color{uimmblue}\textbf{MOD03 -- Guide formateur}}}
+\fancyfoot[C]{%
+  {\color{uimmblue}\rule{\textwidth}{1pt}}\\[2pt]
+  {\footnotesize\color{uimmgray} Pôle Formation UIMM -- Centre-Val de Loire \hfill S. JAUBERT \hfill \thepage}}
+
+% ============================================================
+% STYLES DE GRAPHIQUES (pgfplots)
+% ============================================================
+\pgfplotsset{
+  uimmplot/.style={
+    width=\linewidth, height=6.2cm,
+    axis lines=left, grid=both, grid style={uimmlightblue!90!black, very thin},
+    tick style={uimmgray}, every axis label/.style={font=\small\color{uimmblue}},
+    tick label style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=uimmgray!40, fill=white, fill opacity=0.9, text opacity=1},
+    /pgf/number format/use comma, clip=true}
+}
+
+\titleformat{\section}{\Large\bfseries\color{uimmblue}}{}{0pt}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.2pt]}]
+\newcommand{\repm}[1]{\ensuremath{\color{uimmblue}\mathbf{#1}}}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=uimmblue, colframe=uimmblue, sharp corners, boxrule=0pt,
+  left=14pt, right=14pt, top=10pt, bottom=10pt]
+{\color{white}\LARGE\bfseries Guide formateur -- Rappel sur la dérivation}\\[4pt]
+{\color{white}\large MOD03 -- S01 Introduction : déroulé, corrigé du test, parcours}
+\end{tcolorbox}
+
+\vspace{4pt}
+\begin{remarque}[-- Pourquoi cette séquence]
+Le MOD03 suppose que les stagiaires savent dériver. Beaucoup d'apprentis viennent d'un Bac Pro : la dérivation est fragile ou jamais vue. Cette séquence de rappel pose, avant le MOD03 :
+\begin{itemize}[leftmargin=*, nosep]
+  \item le sens du nombre dérivé (pente de la tangente, vitesse, cadence) ;
+  \item le formulaire de base et les opérations (somme, produit, quotient) ;
+  \item les premières applications : tangente, signe de la dérivée, variations.
+\end{itemize}
+\end{remarque}
+
+\section{Les pièces du dossier}
+
+\renewcommand{\arraystretch}{1.4}
+\noindent\begin{tabular}{@{}>{\bfseries\color{uimmblue}}l@{\hspace{14pt}}p{10.6cm}@{}}
+Test de positionnement & 2 pages, non noté, sans calculatrice. À faire en tout début de séquence. \\
+Cours rappel (stagiaire) & 12 pages : activité du pont roulant, nombre dérivé, tangente, formulaire, opérations, variations, bilan, auto-test, synthèse niveaux 2 et 3. \\
+TD « Dérivées élémentaires » & 10 exercices du plus simple au plus complet. Corrigé dans le document formateur séparé. \\
+Support MOD03 (v1.1) & Le prérequis renvoie désormais vers cette séquence de rappel. \\
+\end{tabular}
+
+\section{Déroulé proposé}
+
+\begin{avalider}[-- Durées à ajuster]
+Les durées ci-dessous sont des propositions de départ. Elles dépendent de ton groupe et de ses résultats au test. Je n'ai pas de donnée sur ton rythme réel.
+\end{avalider}
+
+\vspace{4pt}
+\renewcommand{\arraystretch}{1.5}
+\rowcolors{2}{uimmlightblue!35}{white}
+\noindent\begin{tabular}{@{}>{\bfseries}p{0.8cm}p{2.8cm}p{8.6cm}p{3.0cm}@{}}
+\rowcolor{uimmblue}
+\textcolor{white}{\textbf{N°}} & \textcolor{white}{\textbf{Étape}} & \textcolor{white}{\textbf{Contenu}} & \textcolor{white}{\textbf{Durée proposée}} \\
+1 & Test & Passation sans calculatrice. Insister : « je ne sais pas » est une bonne réponse. Correction avec la grille du §3. & 15 à 20 min \\
+2 & Activité 1 & Pont roulant : tableau de vitesses moyennes, calculatrice autorisée. Passer entre les tables. Faire émerger « la vitesse exacte = la pente de la tangente ». & 30 min \\
+3 & Cours §3 & Définition, sens graphique, traduction en phrase avec l'unité, équation de la tangente. & 30 min \\
+4 & Cours §4--5 & Formulaire, puis opérations. Chaque règle suivie d'un exemple traité au tableau. & 45 min \\
+5 & TD & Chaque stagiaire suit son parcours (§4). Le formateur circule. & 1 à 2 séances \\
+6 & Bilan & Auto-test (cours §7.3) et bilan à cocher (§7.4). Les cases non cochées sont montrées au formateur. & 15 min \\
+\end{tabular}
+
+\section{Corrigé du test et barème}
+
+Chaque question vaut \textbf{1 point} (C1 : 5 sous-questions, 1 point chacune). Total : \textbf{14 points}.
+
+\renewcommand{\arraystretch}{1.45}
+\rowcolors{2}{uimmlightblue!35}{white}
+\noindent\begin{tabular}{@{}>{\bfseries}p{1.0cm}p{4.6cm}p{6.6cm}p{3.2cm}@{}}
+\rowcolor{uimmblue}
+\textcolor{white}{\textbf{Q}} & \textcolor{white}{\textbf{Compétence testée}} & \textcolor{white}{\textbf{Réponse attendue}} & \textcolor{white}{\textbf{Points}} \\
+A1 & Pente d'une droite & $\dfrac{8-2}{3-1} = 3$ & 1 \\
+A2 & Calcul littéral & $(2+h)^2 = 4 + 4h + h^2$ & 1 \\
+A3 & Inéquation du 1\textsuperscript{er} degré & $x \geq 3$ & 1 \\
+B1 & Sens du nombre dérivé & 2\textsuperscript{e} case : la pente de la tangente & 1 \\
+B2 & Lecture graphique & $f'(2) = -2$ (tangente par $(0\,;\,8)$ et $(4\,;\,0)$, pente $\frac{0-8}{4-0}$). Une justification est attendue. & 1 \\
+B3 & Traduction en phrase & À $t = 10\,\mathrm{min}$, le four refroidit d'environ $3$\,\textdegree C par minute. L'unité est obligatoire. & 1 \\
+C1 & Dérivées usuelles & 1. $0$ \quad 2. $3$ \quad 3. $3x^2$ \quad 4. $4x+4$ \quad 5. $\mathrm{e}^x + 5$ & 5 (1 par ligne) \\
+C2 & Produit & $(x\,\mathrm{e}^x)' = \mathrm{e}^x + x\,\mathrm{e}^x = (1+x)\,\mathrm{e}^x$ & 1 \\
+D1 & Tangente & $f(3) = 9$, $f'(3) = 6$, donc $y = 6x - 9$ & 1 \\
+D2 & Signe de $f'$ et variations & $f'<0$ si $x<3$, $f'>0$ si $x>3$ : $f$ décroît puis croît, minimum en $x = 3$ & 1 \\
+\end{tabular}
+
+\vspace{4pt}
+\begin{remarque}[-- Compter « jamais vu »]
+Une réponse «~je ne sais pas~» ou «~jamais vu~» vaut $0$ point, comme une erreur. Elle te renseigne mieux : elle sépare ce qui n'a pas été appris de ce qui a été mal appris.
+\end{remarque}
+
+\section{De la note au parcours}
+
+\begin{avalider}[-- Seuils proposés]
+Ces seuils sont ma proposition. Aucune donnée d'une promotion réelle ne les a calibrés. Ajuste-les après ta première passation.
+\end{avalider}
+
+\vspace{4pt}
+\renewcommand{\arraystretch}{1.5}
+\rowcolors{2}{uimmlightblue!35}{white}
+\noindent\begin{tabular}{@{}p{3.0cm}p{5.8cm}p{3.4cm}p{3.2cm}@{}}
+\rowcolor{uimmblue}
+\textcolor{white}{\textbf{Parcours}} & \textcolor{white}{\textbf{Critère proposé}} & \textcolor{white}{\textbf{Cours (§7.4)}} & \textcolor{white}{\textbf{TD}} \\
+\textbf{1 -- Consolider} & Partie B : 0 ou 1 point sur 3 (le sens du nombre dérivé n'est pas acquis), quel que soit le total & §2 puis §3 & Exercices 1 à 4 \\
+\textbf{2 -- Acquérir} & Partie B : 2 ou 3 points sur 3, et partie C (C1 + C2) : 3 points ou moins sur 6 & §4 et §5 & Exercices 4 à 8 \\
+\textbf{3 -- Approfondir} & Partie B : 2 ou 3 points sur 3, et partie C : 4 points ou plus sur 6 & §6, auto-test, synthèse & Exercices 6 à 10 et synthèse \\
+\end{tabular}
+
+\vspace{4pt}
+Le critère part de la partie B : un stagiaire qui dérive par recette sans comprendre ce qu'est $f'(a)$ risque de bloquer à l'étude de fonction. La partie A (prérequis Bac Pro) sert de signal séparé : avec 0 ou 1 point sur 3, prévoir un rappel sur la pente et le calcul littéral avant le parcours.
+
+\section{Réponses de l'activité 1 (pont roulant)}
+
+$x(t) = 0{,}5\,t^2$, point de départ $t_0 = 2\,\mathrm{s}$, $x(2) = 2\,\mathrm{m}$.
+
+\renewcommand{\arraystretch}{1.4}
+\rowcolors{2}{uimmlightblue!35}{white}
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\rowcolor{uimmblue}
+\textcolor{white}{$t$ (s)} & \textcolor{white}{$x(t)$ (m)} & \textcolor{white}{$x(t) - x(2)$ (m)} & \textcolor{white}{vitesse moyenne (m/s)} \\
+$3$ & $4{,}5$ & $2{,}5$ & $2{,}5$ \\
+$2{,}5$ & $3{,}125$ & $1{,}125$ & $2{,}25$ \\
+$2{,}1$ & $2{,}205$ & $0{,}205$ & $2{,}05$ \\
+$2{,}01$ & $2{,}02005$ & $0{,}02005$ & $2{,}005$ \\
+\end{tabular}
+\end{center}
+
+\textbf{Question 2.} Les vitesses moyennes se rapprochent de $\repm{2\,\mathrm{m/s}}$. On a $\dfrac{x(2+h) - x(2)}{h} = 2 + 0{,}5\,h$.\\
+\textbf{Question 3} (pour $t = 3\,\mathrm{s}$). $x(3) = 4{,}5\,\mathrm{m}$. Avec $h = 1$ : $3{,}5$ ; avec $h = 0{,}1$ : $3{,}05$ ; avec $h = 0{,}01$ : $3{,}005$. La vitesse exacte vaut $\repm{3\,\mathrm{m/s}}$ ($= 3 + 0{,}5\,h$ quand $h \to 0$).
+
+\needspace{9cm}
+\section{Erreurs classiques à surveiller}
+
+Liste de ma conception, à confirmer avec tes copies. Je ne l'ai pas mesurée sur ton public.
+
+\renewcommand{\arraystretch}{1.4}
+\rowcolors{2}{uimmlightblue!35}{white}
+\noindent\begin{tabular}{@{}p{5.0cm}p{6.0cm}p{4.2cm}@{}}
+\rowcolor{uimmblue}
+\textcolor{white}{\textbf{Erreur}} & \textcolor{white}{\textbf{Ce qu'il faut faire}} & \textcolor{white}{\textbf{Où le travailler}} \\
+Confondre $f(a)$ et $f'(a)$ & $f(a)$ est une hauteur, $f'(a)$ une pente & Test B1, TD 2 \\
+$(7)' = 7$ ou $(x^2)' = x$ & Constante : $0$. $(x^2)' = 2x$ & Cours §4 (encadré), TD 4 \\
+$(\mathrm{e}^x)' = x\,\mathrm{e}^{x-1}$ & L'exponentielle est sa propre dérivée & Cours §4, TD 5 \\
+$(u\,v)' = u'\,v'$ & $u'v + u\,v'$ & Cours §5, TD 6 \\
+Signe inversé au numérateur du quotient & $u'v - u\,v'$ (dans cet ordre) & Cours §5, TD 7 \\
+Oublier l'unité de $f'(a)$ & unité de $f$ divisée par unité de la variable & Test B3, TD 3 \\
+Tangente : oublier $+ f(a)$ & $y = f'(a)\,(x-a) + f(a)$ & Test D1, TD 8 \\
+Lire un tableau de variation à l'envers & $f' > 0 \Rightarrow f$ croît & Cours §6, TD 9 \\
+\end{tabular}
+
+\section{Liens avec le reste de la progression}
+
+\begin{itemize}
+  \item \textbf{MOD04} (fonctions classiques) ne demande plus aucune dérivée. Il peut précéder ce rappel sans contradiction.
+  \item \textbf{MOD03 support principal} (v1.1) : le prérequis de dérivation renvoie vers cette séquence.
+  \item Les exercices de synthèse (cours §8) reprennent les niveaux 2 et 3 de la v1.0 du support. Leur corrigé est dans le document « Corrigé » du TD.
+  \item Les réponses de l'auto-test figurent sur la dernière page du cours stagiaire.
+\end{itemize}
+
+\vfill
+\begin{center}\color{uimmgray}\small
+\textit{Pôle Formation UIMM -- Centre-Val de Loire $\bullet$ S. JAUBERT}
+\end{center}
+
+\end{document}

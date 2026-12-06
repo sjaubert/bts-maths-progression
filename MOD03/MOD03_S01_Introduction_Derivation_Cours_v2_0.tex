@@ -1,0 +1,710 @@
+% ============================================================
+% Cours : MOD03 S01 Introduction - Rappel sur la dérivation (version 2.0)
+% Pôle Formation UIMM - CVDL - BTS Industriel - Mathématiques - Auteur : S. JAUBERT
+% v2.0 : termine le fichier « S01 Introduction » (v1.0, section en cours de développement) ;
+% le TD de la v1.0 est remplacé par le TD « Dérivées élémentaires » ; niveaux 2 et 3 conservés (section synthèse).
+% ============================================================
+\documentclass[a4paper,11pt]{article}
+
+% ----- Encodage et langue -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% babel-french est absent sur certains postes (ex. sj-cfai03) : chargement conditionnel.
+% Sans lui, la typographie française est écrite à la main : «~texte~», ~: ~; ~? ~!
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+
+\AtBeginDocument{\renewcommand{\contentsname}{Table des matières}}
+
+% ----- Polices sans-serif -----
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ----- Mise en page -----
+\usepackage[top=3cm, bottom=2.5cm, left=2cm, right=2cm, headheight=2cm]{geometry}
+\usepackage{needspace}
+
+% ----- Mathématiques -----
+\usepackage{amsmath,amssymb,amsfonts}
+
+% ----- Graphiques et couleurs -----
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, mindmap, positioning}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+
+% ----- Boîtes colorées -----
+\usepackage[most]{tcolorbox}
+
+% ----- En-tête et pied de page -----
+\usepackage{fancyhdr}
+
+% ----- Hyperliens -----
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=uimmblue, urlcolor=uimmblue}
+
+% ----- Listes et tableaux -----
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+
+% ============================================================
+% CHARTE GRAPHIQUE UIMM
+% ============================================================
+\definecolor{uimmblue}{HTML}{005C85}
+\definecolor{uimmred}{HTML}{D31326}
+\definecolor{uimmlightblue}{HTML}{E8F1F8}
+\definecolor{uimmgray}{HTML}{333333}
+\definecolor{uimmlightgray}{HTML}{F5F5F5}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\LARGE\bfseries\color{uimmblue}}
+  {\thesection.}{0.5em}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.5pt]}]
+\titleformat{\subsection}
+  {\Large\bfseries\color{uimmblue}}
+  {\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}
+  {\large\bfseries\color{uimmblue!80!black}}
+  {\thesubsubsection.}{0.5em}{}
+
+\setlist[itemize,1]{label={\color{uimmblue}\textbullet}}
+\setlist[itemize,2]{label={\color{uimmblue}--}}
+\setlist[enumerate,1]{label={\color{uimmblue}\textbf{\arabic*.}}}
+
+% ============================================================
+% BOÎTES TCOLORBOX
+% ============================================================
+\tcbset{boxstyle/.style={boxrule=1pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=10pt, after skip=10pt, fonttitle=\bfseries\color{white}, coltitle=white}}
+
+\newtcolorbox{definition}[1][]{boxstyle,
+  colback=uimmlightblue, colframe=uimmblue, title={\textsf{Définition}~#1}}
+
+\newtcolorbox{theoreme}[1][]{boxstyle,
+  colback=uimmlightblue!50, colframe=uimmblue!80!black, boxrule=1.2pt,
+  title={\textsf{Théorème / Propriété}~#1}}
+
+\newtcolorbox{retenir}[1][]{boxstyle,
+  colback=uimmlightblue!60, colframe=uimmblue, boxrule=1.4pt,
+  title={\textsf{À retenir}~#1}}
+
+\newtcolorbox{methode}[1][]{boxstyle,
+  colback=green!5, colframe=green!50!black, title={\textsf{Méthode}~#1}}
+
+\newtcolorbox{exemple}[1][]{boxstyle,
+  colback=orange!5, colframe=orange!70!black, title={\textsf{Exemple}~#1}}
+
+\newtcolorbox{activite}[1][]{boxstyle,
+  colback=white, colframe=uimmblue!70!black, boxrule=1.4pt,
+  title={\textsf{Activité}~#1}}
+
+\newtcolorbox{remarque}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, fonttitle=\bfseries,
+  coltitle=white, title={\textsf{Remarque}~#1}}
+
+\newtcolorbox{appliindus}[1][]{boxstyle,
+  colback=uimmred!5, colframe=uimmred!80!black, boxrule=1.2pt, arc=4pt,
+  title={\textsf{$\triangleright$ Application industrielle}~#1}}
+
+\newtcolorbox{piege}[1][]{boxstyle,
+  colback=red!4, colframe=red!60!black, title={\textsf{$\bigtriangleup$ Erreur fréquente}~#1}}
+
+\newtcolorbox{avalider}[1][]{boxstyle,
+  colback=yellow!14, colframe=uimmred!85!black, boxrule=1.2pt, arc=4pt, sharp corners=south,
+  title={\textsf{$\bigstar$ Proposition à valider par le formateur}~#1}}
+
+\newtcolorbox{exo}[1]{boxstyle,
+  colback=white, colframe=uimmblue, arc=2pt, boxrule=1pt, top=5pt, bottom=8pt, before skip=10pt, after skip=8pt,
+  title={#1}}
+
+\newtcolorbox{consigne}{
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+\newtcolorbox{objectifs}[1][]{boxstyle,
+  colback=uimmlightblue!35, colframe=uimmblue, boxrule=1.2pt,
+  title={\textsf{Ce que tu sauras faire à la fin}~#1}}
+
+\newtcolorbox{tableronde}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray!80, boxrule=1pt,
+  title={\textsf{Table ronde~: trois métiers, une même idée}~#1}}
+
+% Figure + légende insécables
+\newenvironment{figbloc}{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\vspace{4pt}}
+
+% Cellule vide à remplir (tableaux d'activité)
+\newcommand{\blank}{\rule{0pt}{1.1em}\hspace{1.6cm}}
+
+% ============================================================
+% EN-TÊTE / PIED DE PAGE
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyhead[L]{\raisebox{-0.5\height}{\includegraphics[height=1.5cm]{logo_uimm_placeholder.jpg}}}
+\fancyhead[C]{%
+  \begin{minipage}{8cm}\centering
+    {\small\color{uimmblue}\textbf{Pôle Formation UIMM - CVDL}}\\
+    {\footnotesize\color{uimmgray} BTS Industriel -- Mathématiques}
+  \end{minipage}}
+\fancyhead[R]{{\small\color{uimmblue}\textbf{MOD03}}}
+\fancyfoot[C]{%
+  {\color{uimmblue}\rule{\textwidth}{1pt}}\\[2pt]
+  {\footnotesize\color{uimmgray} Pôle Formation UIMM -- Centre-Val de Loire \hfill S. JAUBERT \hfill \thepage}}
+
+% ============================================================
+% STYLES DE GRAPHIQUES (pgfplots)
+% ============================================================
+\pgfplotsset{
+  uimmplot/.style={
+    width=\linewidth, height=6.2cm,
+    axis lines=left, grid=both, grid style={uimmlightblue!90!black, very thin},
+    tick style={uimmgray}, every axis label/.style={font=\small\color{uimmblue}},
+    tick label style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=uimmgray!40, fill=white, fill opacity=0.9, text opacity=1},
+    /pgf/number format/use comma, clip=true}
+}
+
+\begin{document}
+
+% ============================================================
+% EN-TÊTE DU DOCUMENT
+% ============================================================
+\begin{tcolorbox}[colback=uimmblue, colframe=uimmblue, sharp corners, boxrule=0pt,
+  left=14pt, right=14pt, top=10pt, bottom=10pt]
+{\color{white}\LARGE\bfseries MOD03 -- S01 Introduction}\\[4pt]
+{\color{white}\large Rappel : nombre dérivé, tangente, dérivées usuelles et opérations}
+\end{tcolorbox}
+
+\vspace{4pt}
+\noindent\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}>{\bfseries\color{uimmblue}}l@{\hspace{10pt}}p{13.2cm}@{}}
+Module : & {[MOD03]} Calcul différentiel (fonctions) -- séquence {[S01]} Dérivation et étude de fonction \\
+Compétences : & {[C01]} Calculer la dérivée d'une fonction \quad {[C02]} Étudier les variations d'une fonction simple (introduction) \\
+Public : & BTS industriel 1\textsuperscript{re} année. Beaucoup d'apprentis viennent de Bac Pro : les prérequis sont à consolider, on part de zéro. \\
+Prérequis : & calcul littéral (MOD00), pente d'une droite, lecture d'un graphique, fonctions classiques (MOD04). \\
+Parcours : & test de positionnement $\to$ ce cours $\to$ TD «~Dérivées élémentaires~» $\to$ suite du MOD03 (optimisation). \\
+\end{tabular}
+
+\vspace{6pt}
+\begin{objectifs}
+\begin{itemize}
+  \item Lire un \textbf{nombre dérivé} sur une courbe (pente de la tangente) et dire ce qu'il signifie en atelier : vitesse, débit, cadence.
+  \item Écrire l'\textbf{équation d'une tangente}.
+  \item Dériver les fonctions usuelles, puis les \textbf{sommes, produits et quotients}.
+  \item Utiliser le \textbf{signe de la dérivée} pour savoir si une grandeur augmente ou diminue.
+\end{itemize}
+\end{objectifs}
+
+% ============================================================
+\section{Pourquoi dériver ?\label{sec:pourquoi}}
+
+En atelier, on ne regarde pas seulement une valeur. On regarde \textbf{comment elle change} : un bac se remplit vite ou lentement, un four chauffe plus ou moins fort, une ligne produit plus ou moins de pièces par heure. La \textbf{dérivée} mesure cette vitesse de changement.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.4}
+\rowcolors{2}{uimmlightblue!35}{white}
+\begin{tabular}{@{}p{7.2cm}p{5.4cm}p{2.4cm}@{}}
+\rowcolor{uimmblue}
+\textcolor{white}{\textbf{Grandeur $f$ selon la variable}} & \textcolor{white}{\textbf{Sa dérivée $f'$ mesure...}} & \textcolor{white}{\textbf{Unité}} \\
+position d'un chariot (m) selon le temps (s) & la vitesse & m/s \\
+volume d'un bac (L) selon le temps (min) & le débit & L/min \\
+température d'un four (\textdegree C) selon le temps (min) & la vitesse de chauffe & \textdegree C/min \\
+pièces produites selon le temps (h) & la cadence & pièces/h \\
+charge d'un condensateur (C) selon le temps (s) & l'intensité du courant & A (= C/s) \\
+coût de production (\texteuro) selon le nombre de pièces & le coût d'une pièce de plus & \texteuro/pièce \\
+\end{tabular}
+\end{center}
+
+\begin{retenir}
+\textbf{Unité de la dérivée} $=$ unité de $f$ \,/\, unité de la variable. C'est ce qui permet de lire une dérivée comme une phrase d'atelier.
+\end{retenir}
+
+\begin{tableronde}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Le mécanicien} : «~Sur la courbe position--temps, la pente me donne la vitesse.~»
+  \item \textbf{L'électricien} : «~Le courant, c'est la charge qui passe par seconde.~»
+  \item \textbf{Le responsable de production} : «~La cadence, c'est la variation du nombre de pièces produites.~»
+\end{itemize}
+Trois métiers, \textbf{une même idée} : la \textbf{pente} de la courbe. Les physiciens notent aussi $\dfrac{\mathrm{d}f}{\mathrm{d}t}$ la dérivée : c'est exactement la même chose que $f'(t)$.
+\end{tableronde}
+
+% ============================================================
+\section{Manipulation : de la vitesse moyenne à la vitesse exacte\label{sec:activite}}
+
+\begin{activite}[-- 1 : le compteur du pont roulant]
+Un pont roulant démarre. Sa position (en m depuis son point de départ) vaut $x(t) = 0{,}5\,t^2$, avec $t$ en secondes. Tu veux connaître sa \textbf{vitesse exacte} à l'instant $t = 2\,\mathrm{s}$, c'est-à-dire ce que son compteur afficherait.
+\begin{enumerate}
+  \item Complète le tableau (calculatrice autorisée). La ligne $t=4$ est faite : entre $2\,\mathrm{s}$ et $4\,\mathrm{s}$, le pont parcourt $6\,\mathrm{m}$ en $2\,\mathrm{s}$, soit $3\,\mathrm{m/s}$ en moyenne.
+\end{enumerate}
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\rowcolor{uimmblue}
+\textcolor{white}{\textbf{$t$ (s)}} & \textcolor{white}{\textbf{$h = t-2$ (s)}} & \textcolor{white}{\textbf{$x(t)$ (m)}} & \textcolor{white}{\textbf{$x(t)-x(2)$ (m)}} & \textcolor{white}{\textbf{vitesse moyenne (m/s)}} \\
+\hline
+$2$ & $0$ & $2$ & --- & --- \\ \hline
+$4$ & $2$ & $8$ & $6$ & $\dfrac{6}{2} = 3$ \\ \hline
+$3$ & $1$ & \blank & \blank & \blank \\ \hline
+$2{,}5$ & $0{,}5$ & \blank & \blank & \blank \\ \hline
+$2{,}1$ & $0{,}1$ & \blank & \blank & \blank \\ \hline
+$2{,}01$ & $0{,}01$ & \blank & \blank & \blank \\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+  \setcounter{enumi}{1}
+  \item Que remarques-tu quand l'intervalle $h$ devient de plus en plus petit ? Vers quelle valeur semblent tendre les vitesses moyennes ?
+  \item Refais la même manipulation pour $t = 3\,\mathrm{s}$ (au lieu de $2\,\mathrm{s}$), avec la calculatrice ou un tableur. Quelle vitesse exacte trouves-tu ?
+\end{enumerate}
+\end{activite}
+
+\needspace{9cm}
+Voici ce que tu viens de faire sur la courbe. Chaque vitesse moyenne est la \textbf{pente d'une sécante}, la droite qui relie le point $A$ (instant $2\,\mathrm{s}$) à un point $M$ (instant $2+h$). Quand $h$ diminue, la sécante tourne autour de $A$ et se rapproche d'une droite limite : la \textbf{tangente} en $A$.
+
+\begin{figbloc}
+\begin{tikzpicture}
+\begin{axis}[uimmplot, width=0.95\linewidth, height=7.4cm,
+  xlabel={$t$ (s)}, ylabel={$x(t)$ (m)},
+  xmin=0, xmax=4.4, ymin=0, ymax=9.6,
+  xtick={0,1,2,3,4}, ytick={0,2,4,6,8},
+  legend pos=north west, legend cell align=left, samples=80]
+\addplot[uimmblue, very thick, domain=0:4.4] {0.5*x^2};
+\addlegendentry{courbe $x(t)=0{,}5\,t^2$}
+\addplot[gray!60, dashed, thick, domain=1:4.4] {3*(x-2)+2};
+\addlegendentry{sécante $h=2$ : pente $3$}
+\addplot[gray!80, dashed, thick, domain=1:4.4] {2.5*(x-2)+2};
+\addlegendentry{sécante $h=1$ : pente $2{,}5$}
+\addplot[black!80, dashed, thick, domain=1:4.4] {2.25*(x-2)+2};
+\addlegendentry{sécante $h=0{,}5$ : pente $2{,}25$}
+\addplot[uimmred, very thick, domain=0.6:4.4] {2*(x-2)+2};
+\addlegendentry{tangente en $A$ : pente $2$}
+\addplot[only marks, mark=*, uimmblue, mark size=2pt] coordinates {(2,2) (4,8) (3,4.5) (2.5,3.125)};
+\node[anchor=north west, font=\footnotesize] at (axis cs:2.08,1.85) {$A$};
+\node[anchor=south east, font=\footnotesize] at (axis cs:3.95,8.1) {$M$ ($h=2$)};
+\node[anchor=south east, font=\footnotesize] at (axis cs:2.95,4.65) {$M$ ($h=1$)};
+\node[anchor=south east, font=\footnotesize] at (axis cs:2.45,3.25) {$M$ ($h=0{,}5$)};
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize\textit{Figure 1 -- Quand $h$ diminue, la pente de la sécante $(AM)$ se rapproche de $2$, la pente de la tangente.}}
+\end{figbloc}
+
+\begin{figbloc}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=1.35cm},
+  width=0.355\linewidth, height=5.2cm,
+  grid=both, grid style={uimmlightblue!90!black, very thin},
+  axis lines=left, tick label style={font=\scriptsize},
+  title style={font=\footnotesize\bfseries, yshift=-3pt},
+  /pgf/number format/use comma, samples=60, clip=true]
+\nextgroupplot[title={Vue d'ensemble}, xmin=0, xmax=4, ymin=0, ymax=8,
+  xtick={0,2,4}, ytick={0,2,4,6,8}]
+\addplot[uimmblue, very thick, domain=0:4] {0.5*x^2};
+\addplot[uimmred, thick, domain=0:4] {2*x-2};
+\addplot[only marks, mark=*, mark size=1.8pt] coordinates {(2,2)};
+\nextgroupplot[title={Zoom $\times 4$ sur $A$}, xmin=1.5, xmax=2.5, ymin=1, ymax=3,
+  xtick={1.5,2,2.5}, ytick={1,2,3}]
+\addplot[uimmblue, very thick, domain=1.5:2.5] {0.5*x^2};
+\addplot[uimmred, thick, domain=1.5:2.5] {2*x-2};
+\addplot[only marks, mark=*, mark size=1.8pt] coordinates {(2,2)};
+\nextgroupplot[title={Zoom $\times 20$ sur $A$}, xmin=1.9, xmax=2.1, ymin=1.8, ymax=2.2,
+  xtick={1.9,2,2.1}, ytick={1.8,2,2.2}]
+\addplot[uimmblue, very thick, domain=1.9:2.1] {0.5*x^2};
+\addplot[uimmred, thick, domain=1.9:2.1] {2*x-2};
+\addplot[only marks, mark=*, mark size=1.8pt] coordinates {(2,2)};
+\end{groupplot}
+\end{tikzpicture}
+
+{\footnotesize\textit{Figure 2 -- L'effet «~zoom~» : de près, la courbe (bleu) et sa tangente (rouge) se confondent.}}
+\end{figbloc}
+
+\begin{retenir}[-- Du taux moyen à la vitesse exacte]
+La vitesse \textbf{moyenne} entre deux instants est la pente d'une sécante. La vitesse \textbf{exacte} (instantanée) est la pente de la \textbf{tangente}, c'est-à-dire ce vers quoi tend la vitesse moyenne quand l'intervalle $h$ devient très petit.
+\end{retenir}
+
+% ============================================================
+\newpage
+\section{Nombre dérivé et tangente\label{sec:nombre-derive}}
+
+\subsection{Définition\label{sec:definition}}
+
+\begin{definition}[-- Nombre dérivé]
+Soit $f$ une fonction et $a$ un réel de son domaine. Le \textbf{taux d'accroissement} de $f$ entre $a$ et $a+h$ vaut
+\[
+\frac{f(a+h) - f(a)}{h} \qquad (h \neq 0),
+\]
+c'est la pente de la sécante $(AM)$. Le \textbf{nombre dérivé} de $f$ en $a$, noté $f'(a)$, est le nombre vers lequel ce taux se rapproche quand $h$ se rapproche de $0$ :
+\[
+f'(a) = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h}.
+\]
+\end{definition}
+
+\begin{retenir}[-- Sens graphique]
+$f'(a)$ est la \textbf{pente de la tangente} à la courbe au point $A\,(a\,;\,f(a))$.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|}
+\hline
+$f'(a) > 0$ & $f'(a) = 0$ & $f'(a) < 0$ \\ \hline
+la tangente \textbf{monte} & la tangente est \textbf{horizontale} & la tangente \textbf{descend} \\
+$f$ augmente autour de $a$ & $f$ est « à plat » autour de $a$ & $f$ diminue autour de $a$ \\ \hline
+\end{tabular}
+\end{center}
+\end{retenir}
+
+\begin{methode}[-- Traduire un nombre dérivé en phrase]
+$f'(a) = k$ signifie : \emph{autour de $a$, quand la variable augmente de $1$ (unité), $f$ varie d'environ $k$ (unité de $f$).}
+
+\medskip
+\textit{Exemples.} $x'(2) = 2$ avec $x$ en m et $t$ en s : à $t=2\,\mathrm{s}$, le pont roulant avance à $2\,\mathrm{m/s}$. $V'(10) = -3$ avec $V$ en L et $t$ en min : à $t=10\,\mathrm{min}$, le bac se vide d'environ $3\,\mathrm{L}$ par minute.
+\end{methode}
+
+\subsection{Équation de la tangente\label{sec:tangente}}
+
+\begin{methode}[-- Équation de la tangente en $x = a$]
+La tangente au point d'abscisse $a$ est la droite de pente $f'(a)$ qui passe par $A\,(a\,;\,f(a))$ :
+\[
+\boxed{\;y = f'(a)\,(x - a) + f(a)\;}
+\]
+\end{methode}
+
+\begin{exemple}
+Soit $f(x) = x^2$ et $a = 1$. On sait que $f'(x) = 2x$ (voir §\ref{sec:formulaire}), donc $f'(1) = 2$ et $f(1) = 1$. La tangente a pour équation
+\[
+y = 2\,(x - 1) + 1 \iff y = 2x - 1.
+\]
+\end{exemple}
+
+\begin{figbloc}
+\begin{tikzpicture}
+\begin{axis}[uimmplot, width=0.8\linewidth, height=7.4cm, axis lines=middle,
+  xlabel={$x$}, ylabel={$y$}, xlabel style={at={(ticklabel* cs:1)}, anchor=west},
+  ylabel style={at={(ticklabel* cs:1)}, anchor=south},
+  xmin=-1, xmax=3, ymin=-2, ymax=4.6,
+  xtick={-1,1,2,3}, ytick={-2,-1,1,2,3,4}, samples=80]
+\addplot[uimmblue, very thick, domain=-1:2.1] {x^2};
+\addplot[uimmred, very thick, domain=-0.45:2.45] {2*x-1};
+\addplot[only marks, mark=*, uimmred, mark size=2.2pt] coordinates {(1,1)};
+\draw[black, thick] (axis cs:1,1) -- (axis cs:2,1) -- (axis cs:2,3);
+\node[anchor=north, font=\footnotesize] at (axis cs:1.5,1) {$\Delta x = 1$};
+\node[anchor=west, font=\footnotesize] at (axis cs:2.03,2) {$\Delta y = 2$};
+\node[anchor=south east, font=\footnotesize] at (axis cs:0.92,1.12) {$A\,(1\,;\,1)$};
+\node[uimmred, anchor=north west, font=\footnotesize, align=left] at (axis cs:0.45,-0.55) {tangente\\$y = 2x - 1$};
+\node[uimmblue, anchor=south east, font=\footnotesize] at (axis cs:-0.2,1.1) {$f(x) = x^2$};
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize\textit{Figure 3 -- Pente de la tangente en $A$ : quand $x$ augmente de $1$, $y$ augmente de $2$. Donc $f'(1) = \dfrac{\Delta y}{\Delta x} = 2$.}}
+\end{figbloc}
+
+\begin{methode}[-- Lire un nombre dérivé sur un graphique]
+\begin{enumerate}
+  \item Repérer \textbf{deux points de la tangente} faciles à lire sur le quadrillage (comme $A$ et $B(2\,;\,3)$ sur la figure 3).
+  \item Calculer la pente : $f'(a) = \dfrac{\Delta y}{\Delta x} = \dfrac{y_B - y_A}{x_B - x_A}$.
+  \item Vérifier le signe : tangente qui monte $\Rightarrow$ positif ; qui descend $\Rightarrow$ négatif ; horizontale $\Rightarrow$ $0$.
+\end{enumerate}
+\end{methode}
+
+\begin{remarque}[-- La tangente sert à estimer]
+Près de $A$, la courbe est presque sa tangente. Pour le pont roulant : $x(2) = 2$ et $x'(2) = 2$, donc $x(2{,}1) \approx 2 + 2 \times 0{,}1 = 2{,}2\,\mathrm{m}$. La valeur exacte est $2{,}205\,\mathrm{m}$ : l'estimation est très bonne. Les automaticiens appellent cela \emph{linéariser} autour d'un point de fonctionnement.
+\end{remarque}
+
+% ============================================================
+\section{Fonction dérivée et formulaire\label{sec:formulaire}}
+
+Calculer un nombre dérivé point par point serait long. On cherche donc la \textbf{fonction dérivée} $f'$, qui donne $f'(a)$ pour tout $a$. Exemple avec $f(x) = x^2$ :
+\[
+\frac{(x+h)^2 - x^2}{h} = \frac{x^2 + 2xh + h^2 - x^2}{h} = \frac{2xh + h^2}{h} = 2x + h
+\;\xrightarrow[h \to 0]{}\; 2x.
+\]
+Donc $f'(x) = 2x$. On a fait ce calcul une fois pour toutes pour les fonctions usuelles :
+
+\begin{center}
+\renewcommand{\arraystretch}{1.75}
+\rowcolors{2}{uimmlightblue!35}{white}
+\begin{tabular}{@{}>{\centering\arraybackslash}p{4.4cm}>{\centering\arraybackslash}p{3.6cm}>{\centering\arraybackslash}p{3.2cm}@{}}
+\rowcolor{uimmblue}
+\textcolor{white}{\textbf{$f(x)$}} & \textcolor{white}{\textbf{$f'(x)$}} & \textcolor{white}{\textbf{valable pour}} \\
+$k$ (constante) & $0$ & $x \in \mathbb{R}$ \\
+$x$ & $1$ & $x \in \mathbb{R}$ \\
+$x^n$ ($n$ entier, $n \geq 1$) & $n\,x^{n-1}$ & $x \in \mathbb{R}$ \\
+$\dfrac{1}{x}$ & $-\dfrac{1}{x^2}$ & $x \neq 0$ \\
+$\sqrt{x}$ & $\dfrac{1}{2\sqrt{x}}$ & $x > 0$ \\
+$\mathrm{e}^x$ & $\mathrm{e}^x$ & $x \in \mathbb{R}$ \\
+$\ln x$ & $\dfrac{1}{x}$ & $x > 0$ \\
+$\sin x$ & $\cos x$ & $x \in \mathbb{R}$ \\
+$\cos x$ & $-\sin x$ & $x \in \mathbb{R}$ \\
+\end{tabular}
+\end{center}
+
+\begin{retenir}[-- Pour $x^n$]
+On \textbf{fait descendre l'exposant}, puis on le \textbf{diminue de $1$} : $(x^5)' = 5x^4$, \quad $(x^2)' = 2x$, \quad $(x)' = 1$.
+\end{retenir}
+
+\begin{piege}
+\begin{itemize}[leftmargin=*]
+  \item La dérivée d'une \textbf{constante} est $0$ : $(7)' = 0$, et non $7$.
+  \item $(x^2)' = 2x$, et non $x$ ni $2$.
+  \item $(\mathrm{e}^x)' = \mathrm{e}^x$ : l'exponentielle ne « perd » aucun exposant. Ce n'est \textbf{pas} $x\,\mathrm{e}^{x-1}$.
+\end{itemize}
+\end{piege}
+
+% ============================================================
+\section{Opérations sur les dérivées\label{sec:operations}}
+
+\begin{theoreme}
+Soient $u$ et $v$ deux fonctions dérivables et $k$ un réel :
+\[
+(u+v)' = u' + v', \qquad (k\,u)' = k\,u', \qquad (u\,v)' = u'v + u\,v', \qquad \left(\frac{u}{v}\right)' = \frac{u'v - u\,v'}{v^2} \;\; (v \neq 0).
+\]
+\end{theoreme}
+
+\begin{retenir}[-- Pour s'en souvenir]
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Produit} : « je dérive le premier et je garde le second, \emph{plus} je garde le premier et je dérive le second ».
+  \item \textbf{Quotient} : « haut-prime fois bas, \emph{moins} haut fois bas-prime, \emph{sur} bas au carré ». Le signe $-$ et l'ordre comptent.
+\end{itemize}
+\end{retenir}
+
+\begin{exemple}[-- Somme et produit par un réel]
+$f(x) = 3x^2 - 5x + 7 \;\Rightarrow\; f'(x) = 3 \times 2x - 5 \times 1 + 0 = 6x - 5.$
+\end{exemple}
+
+\begin{exemple}[-- Produit]
+$f(x) = x^2\,\mathrm{e}^x$. On pose $u = x^2$ et $v = \mathrm{e}^x$, donc $u' = 2x$ et $v' = \mathrm{e}^x$ :
+\[
+f'(x) = 2x\,\mathrm{e}^x + x^2\,\mathrm{e}^x = (x^2 + 2x)\,\mathrm{e}^x.
+\]
+\emph{Vérification sur un cas polynomial.} $f(x) = (3x+2)(x^2-1)$. Par la formule : $f'(x) = 3(x^2-1) + (3x+2)\cdot 2x = 9x^2 + 4x - 3$. En développant d'abord, $f(x) = 3x^3 + 2x^2 - 3x - 2$, donc $f'(x) = 9x^2 + 4x - 3$ : les deux méthodes donnent le même résultat.
+\end{exemple}
+
+\begin{exemple}[-- Quotient]
+$f(x) = \dfrac{2x+1}{x-3}$. On pose $u = 2x+1$ et $v = x-3$, donc $u' = 2$ et $v' = 1$ :
+\[
+f'(x) = \frac{2\,(x-3) - (2x+1)\cdot 1}{(x-3)^2} = \frac{2x - 6 - 2x - 1}{(x-3)^2} = \frac{-7}{(x-3)^2}.
+\]
+\end{exemple}
+
+\begin{piege}
+$(u\,v)'$ n'est \textbf{pas} $u'\,v'$. Contre-exemple : avec $u = v = x$, on a $(x \cdot x)' = (x^2)' = 2x$, alors que $u'v' = 1 \times 1 = 1$.
+\end{piege}
+
+\begin{appliindus}[-- Pour la suite : charge d'un condensateur]
+Les fonctions du type $\mathrm{e}^{u(x)}$, $\ln u(x)$ ou $\bigl(u(x)\bigr)^n$ se dérivent avec trois formules, vues dans les séances suivantes :
+\[
+\bigl(u^n\bigr)' = n\,u'\,u^{n-1}, \qquad \bigl(\mathrm{e}^{u}\bigr)' = u'\,\mathrm{e}^{u}, \qquad \bigl(\ln u\bigr)' = \frac{u'}{u}.
+\]
+En particulier $(\mathrm{e}^{-2t})' = -2\,\mathrm{e}^{-2t}$. La tension de charge d'un condensateur ($E = 12\,\mathrm{V}$, constante de temps $\tau = 0{,}5\,\mathrm{s}$, comme au MOD04) est $u(t) = 12\,(1 - \mathrm{e}^{-2t})$, donc
+\[
+u'(t) = -12 \times (-2)\,\mathrm{e}^{-2t} = 24\,\mathrm{e}^{-2t}, \qquad u'(0) = 24\,\mathrm{V/s}.
+\]
+La tangente à l'origine a pour équation $y = 24\,t$. Elle atteint $12\,\mathrm{V}$ pour $t = 0{,}5\,\mathrm{s}$ : on retrouve \textbf{graphiquement} la constante de temps $\tau$.
+\end{appliindus}
+
+\begin{figbloc}
+\begin{tikzpicture}
+\begin{axis}[uimmplot, width=0.9\linewidth, height=6.4cm,
+  xlabel={$t$ (s)}, ylabel={$u(t)$ (V)},
+  xmin=0, xmax=2, ymin=0, ymax=14, xtick={0,0.5,1,1.5,2}, ytick={0,4,8,12},
+  legend pos=south east, legend cell align=left, samples=100]
+\addplot[uimmblue, very thick, domain=0:2] {12*(1-exp(-2*x))};
+\addlegendentry{$u(t) = 12\,(1 - \mathrm{e}^{-2t})$}
+\addplot[uimmred, very thick, domain=0:0.62] {24*x};
+\addlegendentry{tangente en $0$ : $y = 24\,t$}
+\addplot[uimmgray, dashed, domain=0:2] {12};
+\draw[uimmgray, dotted, thick] (axis cs:0.5,0) -- (axis cs:0.5,12);
+\addplot[only marks, mark=*, uimmred, mark size=2pt] coordinates {(0.5,12)};
+\node[anchor=north west, font=\footnotesize, uimmred] at (axis cs:0.53,10.3) {$\tau = 0{,}5\,\mathrm{s}$};
+\node[anchor=south, font=\footnotesize, uimmgray] at (axis cs:1.5,12.1) {$E = 12\,\mathrm{V}$};
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize\textit{Figure 4 -- Charge d'un condensateur : la pente à l'origine vaut $u'(0) = 24\,\mathrm{V/s}$.}}
+\end{figbloc}
+
+% ============================================================
+\section{Sens de variation et extrema\label{sec:variations}}
+
+Le signe de la dérivée indique si la grandeur \textbf{augmente} ou \textbf{diminue}.
+
+\begin{theoreme}
+Soit $f$ une fonction dérivable sur un intervalle $I$.
+\begin{itemize}
+  \item Si $f'(x) > 0$ pour tout $x \in I$, alors $f$ est \textbf{strictement croissante} sur $I$.
+  \item Si $f'(x) < 0$ pour tout $x \in I$, alors $f$ est \textbf{strictement décroissante} sur $I$.
+  \item Si $f'(x) = 0$ pour tout $x \in I$, alors $f$ est \textbf{constante} sur $I$.
+\end{itemize}
+\end{theoreme}
+
+\begin{definition}[-- Extremum local]
+Une fonction $f$ admet un \textbf{extremum local} (maximum ou minimum) en $x = c$ si sa dérivée $f'$ \textbf{s'annule et change de signe} en $c$.
+\end{definition}
+
+\begin{figbloc}
+\begin{tikzpicture}
+\begin{axis}[uimmplot, width=0.9\linewidth, height=6.6cm,
+  xlabel={$x$}, ylabel={$f(x)$}, xmin=-0.5, xmax=5.2, ymin=0, ymax=6.4,
+  xtick={0,1,2,3,4,5}, ytick={0,1,2,3,4,5,6}, samples=80]
+\addplot[uimmblue, very thick, domain=-0.5:5.2] {x^2/2-2*x+3};
+\addplot[uimmred, thick, domain=-0.35:1.55] {-2*x+3};
+\addplot[uimmred, thick, domain=0.9:3.1] {1};
+\addplot[uimmred, thick, domain=2.9:5.0] {2*x-5};
+\addplot[only marks, mark=*, uimmred, mark size=2pt] coordinates {(0,3) (2,1) (4,3)};
+\node[anchor=west, font=\footnotesize, uimmred, align=left] at (axis cs:0.12,3.45) {$f'(0) = -2$\\$f$ décroît};
+\node[anchor=north, font=\footnotesize, uimmred, align=center] at (axis cs:2,0.85) {$f'(2) = 0$ : minimum};
+\node[anchor=east, font=\footnotesize, uimmred, align=right] at (axis cs:3.85,3.5) {$f'(4) = 2$\\$f$ croît};
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize\textit{Figure 5 -- Courbe modèle (coût unitaire selon la taille de série). La pente de la tangente est négative, nulle, puis positive : la fonction décroît, passe par un minimum, puis croît.}}
+\end{figbloc}
+
+\begin{methode}[-- Dresser un tableau de variation]
+\begin{enumerate}
+  \item Calculer la dérivée $f'(x)$.
+  \item Résoudre $f'(x) = 0$.
+  \item Étudier le \textbf{signe} de $f'(x)$ (tableau de signes).
+  \item Conclure : $f' > 0 \Rightarrow f$ croît ; $f' < 0 \Rightarrow f$ décroît. Calculer la valeur de $f$ aux points où $f'$ s'annule.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}
+$f(x) = x^2 - 4x + 3$ (la fonction de l'exemple du MOD04). On a $f'(x) = 2x - 4$, qui s'annule en $x = 2$ et vérifie $2x - 4 > 0 \iff x > 2$.
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-\infty$ & & $2$ & & $+\infty$ \\ \hline
+$f'(x)$ & & $-$ & $0$ & $+$ & \\ \hline
+$f$ & & $\searrow$ & $-1$ & $\nearrow$ & \\ \hline
+\end{tabular}
+\end{center}
+$f$ est minimale en $x = 2$, avec $f(2) = -1$ : on retrouve le sommet $S(2\,;\,-1)$ de la parabole, sans passer par la forme canonique.
+\end{exemple}
+
+% ============================================================
+\section{Je consolide\label{sec:consolide}}
+
+\subsection{Carte mentale}
+
+\begin{center}
+\begin{tikzpicture}[mindmap, concept color=uimmblue, text=white,
+  every node/.style={concept, font=\scriptsize\bfseries, text width=2.0cm, align=center},
+  root concept/.append style={concept color=uimmblue, minimum size=2.3cm, font=\small\bfseries},
+  level 1 concept/.append style={level distance=3.7cm, sibling angle=72, minimum size=2.2cm, inner sep=1pt}]
+\node[root concept] {La dérivée $f'$}
+  child[grow=90, concept color=uimmred] {node {Pente de la tangente}}
+  child[grow=18, concept color=uimmblue!85!black] {node {Vitesse, débit, cadence}}
+  child[grow=-54, concept color=green!45!black] {node {Formulaire usuel}}
+  child[grow=-126, concept color=orange!80!black] {node {Somme, produit, quotient}}
+  child[grow=162, concept color=uimmgray] {node {Signe de $f'$ : variations}};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Moyens mnémotechniques}
+
+\begin{retenir}
+\begin{itemize}[leftmargin=*]
+  \item $f'(a)$ : \textbf{la pente de la tangente}. « Ça monte, c'est positif. Ça descend, c'est négatif. »
+  \item $x^n$ : \textbf{« l'exposant descend, puis moins un »}.
+  \item $(u\,v)'$ : \textbf{« je dérive l'un, je garde l'autre, puis je change »}.
+  \item $\left(\dfrac{u}{v}\right)'$ : \textbf{« haut-prime bas, moins haut bas-prime, sur bas au carré »}.
+  \item Une constante ne varie pas : \textbf{sa dérivée est $0$}.
+\end{itemize}
+\end{retenir}
+
+\subsection{Auto-test\label{sec:autotest}}
+
+Réponds sans le cours, puis compare avec les réponses de la dernière page.
+
+\begin{enumerate}
+  \item Que représente graphiquement $f'(a)$ ? \quad (A) l'ordonnée du point d'abscisse $a$ \quad (B) la pente de la tangente en $a$ \quad (C) l'aire sous la courbe.
+  \item Dériver $f(x) = x^4$.
+  \item Dériver $f(x) = x\,\mathrm{e}^x$.
+  \item Si $f'(x) > 0$ sur un intervalle, que peut-on dire de $f$ sur cet intervalle ?
+  \item $V$ est le volume d'un bac en litres et $t$ le temps en minutes. On sait que $V'(10) = -2$. Que signifie ce nombre ?
+  \item Donner l'équation de la tangente à la courbe de $f(x) = x^2$ au point d'abscisse $a = 3$.
+\end{enumerate}
+
+\subsection{Mon parcours et mon bilan\label{sec:parcours}}
+
+Après le test de positionnement, ton formateur te propose un parcours. Tu travailles à ton rythme avec le TD «~Dérivées élémentaires~» (exercices notés TD).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\rowcolors{2}{uimmlightblue!35}{white}
+\begin{tabular}{@{}p{3.6cm}p{7.2cm}p{4.4cm}@{}}
+\rowcolor{uimmblue}
+\textcolor{white}{\textbf{Parcours}} & \textcolor{white}{\textbf{Je commence par}} & \textcolor{white}{\textbf{Exercices du TD}} \\
+\textbf{1 -- Consolider} & §\ref{sec:activite} la manipulation, puis §\ref{sec:nombre-derive} nombre dérivé et tangente & TD 1 à 4 \\
+\textbf{2 -- Acquérir} & §\ref{sec:formulaire} formulaire et §\ref{sec:operations} opérations & TD 4 à 8 \\
+\textbf{3 -- Approfondir} & §\ref{sec:variations} variations, puis l'auto-test & TD 6 à 10 et exercices de synthèse (§\ref{sec:synthese}) \\
+\end{tabular}
+\end{center}
+
+\begin{remarque}[-- Mon bilan]
+Coche ce que tu sais faire. Ce que tu ne coches pas, tu le montres à ton formateur.
+\begin{itemize}[leftmargin=*, label={$\square$}]
+  \item Je lis un nombre dérivé sur un graphique et je donne son signe.
+  \item Je traduis un nombre dérivé par une phrase avec son unité.
+  \item J'écris l'équation d'une tangente.
+  \item Je dérive les fonctions du formulaire et les sommes.
+  \item Je dérive un produit et un quotient sans me tromper de signe.
+  \item Je dresse un tableau de variation simple.
+\end{itemize}
+\end{remarque}
+
+% ============================================================
+\section{Exercices de synthèse (niveaux 2 et 3)\label{sec:synthese}}
+
+Ces deux exercices reprennent ceux de la version 1.0 de ce support. Les exercices de maîtrise des formules (niveau 1) sont remplacés par le TD «~Dérivées élémentaires~».
+
+\subsection*{Niveau 2 -- Étude complète d'une fonction}
+\textbf{Exercice A.} On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = x^3 - 3x^2 - 9x + 1$.
+\begin{enumerate}
+  \item Calculer la dérivée $f'(x)$. \hfill {\color{uimmred}[C01]}
+  \item Étudier le signe de $f'(x)$. \hfill {\color{uimmred}[C02]}
+  \item Dresser le tableau de variation complet de $f$. \hfill {\color{uimmred}[C02]}
+  \item Préciser les coordonnées des extrema locaux de $f$. \hfill {\color{uimmred}[C03]}
+\end{enumerate}
+
+\subsection*{Niveau 3 -- Problème d'optimisation}
+\textbf{Exercice B.} Un constructeur veut fabriquer des boîtes de conserve cylindriques d'un volume de $1$ litre ($1000\,\mathrm{cm}^3$). On cherche à minimiser la surface de métal utilisée. Cette surface est donnée par
+\[
+A(r) = 2\pi r^2 + \frac{2000}{r}, \qquad r > 0,
+\]
+où $r$ est le rayon de la base, en cm.
+\begin{enumerate}
+  \item Quel est l'objectif ? Quelle est la fonction à minimiser ? \hfill {\color{uimmred}[C01]}
+  \item Calculer la dérivée $A'(r)$. \hfill {\color{uimmred}[C01]}
+  \item Montrer que la dérivée s'annule pour $r = \sqrt[3]{\dfrac{1000}{2\pi}}$ et que cette valeur correspond à un minimum. \hfill {\color{uimmred}[C02]\,[C03]}
+\end{enumerate}
+
+% ============================================================
+\vfill
+\begin{tcolorbox}[colback=uimmlightblue!40, colframe=uimmblue, boxrule=1pt, arc=3pt,
+  title={\textbf{\textsf{Réponses de l'auto-test}}}, fonttitle=\bfseries\color{white}, coltitle=white]
+\begin{enumerate}[leftmargin=*, itemsep=1pt]
+  \item \textbf{(B)} : $f'(a)$ est la pente de la tangente à la courbe au point d'abscisse $a$ (§\ref{sec:definition}).
+  \item $f'(x) = 4x^3$ (§\ref{sec:formulaire}).
+  \item $f'(x) = \mathrm{e}^x + x\,\mathrm{e}^x = (1 + x)\,\mathrm{e}^x$ (§\ref{sec:operations}, produit).
+  \item $f$ est strictement croissante sur cet intervalle (§\ref{sec:variations}).
+  \item À $t = 10\,\mathrm{min}$, le bac se vide d'environ $2\,\mathrm{L}$ par minute (§\ref{sec:definition}).
+  \item $f'(3) = 6$ et $f(3) = 9$, donc $y = 6\,(x-3) + 9 = 6x - 9$ (§\ref{sec:tangente}).
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{center}
+\color{uimmgray}\small
+\textit{Document réalisé par le Pôle Formation UIMM -- Centre-Val de Loire}\\
+\textit{La Fabrique de l'Avenir -- S. JAUBERT}
+\end{center}
+
+\end{document}

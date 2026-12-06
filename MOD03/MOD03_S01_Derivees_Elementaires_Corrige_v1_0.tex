@@ -1,0 +1,337 @@
+% ============================================================
+% Corrigé : MOD03 S01 Dérivées élémentaires (v1.0), document formateur
+% Pôle Formation UIMM - CVDL - BTS Industriel - Mathématiques - Auteur : S. JAUBERT
+% ============================================================
+\documentclass[a4paper,11pt]{article}
+
+% ----- Encodage et langue -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% babel-french est absent sur certains postes (ex. sj-cfai03) : chargement conditionnel.
+% Sans lui, la typographie française est écrite à la main : «~texte~», ~: ~; ~? ~!
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+
+\AtBeginDocument{\renewcommand{\contentsname}{Table des matières}}
+
+% ----- Polices sans-serif -----
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ----- Mise en page -----
+\usepackage[top=3cm, bottom=2.5cm, left=2cm, right=2cm, headheight=2cm]{geometry}
+\usepackage{needspace}
+
+% ----- Mathématiques -----
+\usepackage{amsmath,amssymb,amsfonts}
+
+% ----- Graphiques et couleurs -----
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, mindmap, positioning}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+
+% ----- Boîtes colorées -----
+\usepackage[most]{tcolorbox}
+
+% ----- En-tête et pied de page -----
+\usepackage{fancyhdr}
+
+% ----- Hyperliens -----
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=uimmblue, urlcolor=uimmblue}
+
+% ----- Listes et tableaux -----
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+
+% ============================================================
+% CHARTE GRAPHIQUE UIMM
+% ============================================================
+\definecolor{uimmblue}{HTML}{005C85}
+\definecolor{uimmred}{HTML}{D31326}
+\definecolor{uimmlightblue}{HTML}{E8F1F8}
+\definecolor{uimmgray}{HTML}{333333}
+\definecolor{uimmlightgray}{HTML}{F5F5F5}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\LARGE\bfseries\color{uimmblue}}
+  {\thesection.}{0.5em}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.5pt]}]
+\titleformat{\subsection}
+  {\Large\bfseries\color{uimmblue}}
+  {\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}
+  {\large\bfseries\color{uimmblue!80!black}}
+  {\thesubsubsection.}{0.5em}{}
+
+\setlist[itemize,1]{label={\color{uimmblue}\textbullet}}
+\setlist[itemize,2]{label={\color{uimmblue}--}}
+\setlist[enumerate,1]{label={\color{uimmblue}\textbf{\arabic*.}}}
+
+% ============================================================
+% BOÎTES TCOLORBOX
+% ============================================================
+\tcbset{boxstyle/.style={boxrule=1pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=10pt, after skip=10pt, fonttitle=\bfseries\color{white}, coltitle=white}}
+
+\newtcolorbox{definition}[1][]{boxstyle,
+  colback=uimmlightblue, colframe=uimmblue, title={\textsf{Définition}~#1}}
+
+\newtcolorbox{theoreme}[1][]{boxstyle,
+  colback=uimmlightblue!50, colframe=uimmblue!80!black, boxrule=1.2pt,
+  title={\textsf{Théorème / Propriété}~#1}}
+
+\newtcolorbox{retenir}[1][]{boxstyle,
+  colback=uimmlightblue!60, colframe=uimmblue, boxrule=1.4pt,
+  title={\textsf{À retenir}~#1}}
+
+\newtcolorbox{methode}[1][]{boxstyle,
+  colback=green!5, colframe=green!50!black, title={\textsf{Méthode}~#1}}
+
+\newtcolorbox{exemple}[1][]{boxstyle,
+  colback=orange!5, colframe=orange!70!black, title={\textsf{Exemple}~#1}}
+
+\newtcolorbox{activite}[1][]{boxstyle,
+  colback=white, colframe=uimmblue!70!black, boxrule=1.4pt,
+  title={\textsf{Activité}~#1}}
+
+\newtcolorbox{remarque}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, fonttitle=\bfseries,
+  coltitle=white, title={\textsf{Remarque}~#1}}
+
+\newtcolorbox{appliindus}[1][]{boxstyle,
+  colback=uimmred!5, colframe=uimmred!80!black, boxrule=1.2pt, arc=4pt,
+  title={\textsf{$\triangleright$ Application industrielle}~#1}}
+
+\newtcolorbox{piege}[1][]{boxstyle,
+  colback=red!4, colframe=red!60!black, title={\textsf{$\bigtriangleup$ Erreur fréquente}~#1}}
+
+\newtcolorbox{avalider}[1][]{boxstyle,
+  colback=yellow!14, colframe=uimmred!85!black, boxrule=1.2pt, arc=4pt, sharp corners=south,
+  title={\textsf{$\bigstar$ Proposition à valider par le formateur}~#1}}
+
+\newtcolorbox{exo}[1]{boxstyle,
+  colback=white, colframe=uimmblue, arc=2pt, boxrule=1pt, top=5pt, bottom=8pt, before skip=10pt, after skip=8pt,
+  title={#1}}
+
+\newtcolorbox{consigne}{
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+\newtcolorbox{objectifs}[1][]{boxstyle,
+  colback=uimmlightblue!35, colframe=uimmblue, boxrule=1.2pt,
+  title={\textsf{Ce que tu sauras faire à la fin}~#1}}
+
+\newtcolorbox{tableronde}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray!80, boxrule=1pt,
+  title={\textsf{Table ronde~: trois métiers, une même idée}~#1}}
+
+% Figure + légende insécables
+\newenvironment{figbloc}{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\vspace{4pt}}
+
+% Cellule vide à remplir (tableaux d'activité)
+\newcommand{\blank}{\rule{0pt}{1.1em}\hspace{1.6cm}}
+
+% ============================================================
+% EN-TÊTE / PIED DE PAGE
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyhead[L]{\raisebox{-0.5\height}{\includegraphics[height=1.5cm]{logo_uimm_placeholder.jpg}}}
+\fancyhead[C]{%
+  \begin{minipage}{8cm}\centering
+    {\small\color{uimmblue}\textbf{Pôle Formation UIMM - CVDL}}\\
+    {\footnotesize\color{uimmgray} BTS Industriel -- Mathématiques}
+  \end{minipage}}
+\fancyhead[R]{{\small\color{uimmblue}\textbf{MOD03 -- Corrigé (formateur)}}}
+\fancyfoot[C]{%
+  {\color{uimmblue}\rule{\textwidth}{1pt}}\\[2pt]
+  {\footnotesize\color{uimmgray} Pôle Formation UIMM -- Centre-Val de Loire \hfill S. JAUBERT \hfill \thepage}}
+
+% ============================================================
+% STYLES DE GRAPHIQUES (pgfplots)
+% ============================================================
+\pgfplotsset{
+  uimmplot/.style={
+    width=\linewidth, height=6.2cm,
+    axis lines=left, grid=both, grid style={uimmlightblue!90!black, very thin},
+    tick style={uimmgray}, every axis label/.style={font=\small\color{uimmblue}},
+    tick label style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=uimmgray!40, fill=white, fill opacity=0.9, text opacity=1},
+    /pgf/number format/use comma, clip=true}
+}
+
+\titleformat{\section}{\Large\bfseries\color{uimmblue}}{}{0pt}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.2pt]}]
+\newcommand{\src}[1]{\par\vspace{2pt}\hfill{\footnotesize\color{uimmgray}\textit{Source : #1}}}
+\newcommand{\rep}[1]{\textbf{\color{uimmblue}#1}}
+\newcommand{\repm}[1]{\ensuremath{\color{uimmblue}#1}}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=uimmblue, colframe=uimmblue, sharp corners, boxrule=0pt,
+  left=14pt, right=14pt, top=10pt, bottom=10pt]
+{\color{white}\LARGE\bfseries Corrigé -- Dérivées élémentaires}\\[4pt]
+{\color{white}\large MOD03 -- S01 Introduction : TD et exercices de synthèse (document formateur)}
+\end{tcolorbox}
+
+\vspace{4pt}
+\begin{remarque}[-- Comment lire les sources]
+Chaque réponse renvoie à la pièce du dossier remis aux stagiaires, au paragraphe et à la page.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\bfseries\color{uimmblue}}l@{\hspace{12pt}}l@{}}
+P1 & Cours « MOD03 S01 Introduction -- Rappel sur la dérivation » (v2.0, 12 pages) \\
+P2 & TD « Dérivées élémentaires » (v1.0, 5 pages) \\
+P3 & Test de positionnement « Dérivation » (v1.0, 2 pages) \\
+P4 & MOD04 Cours « Fonctions classiques » (v1.1) \\
+\end{tabular}
+\end{center}
+Cette numérotation de pièces est celle de ce corrigé. Adapte-la si ton dossier stagiaire en utilise une autre.
+\end{remarque}
+
+\section{Comprendre le nombre dérivé}
+
+\begin{exo}{Exercice 1 -- Du taux moyen au nombre dérivé}
+\textbf{1.} On a $d(3) = 0{,}4 \times 9 = 3{,}6\,\mathrm{m}$.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{uimmlightblue}
+$h$ (s) & $d(3+h)$ (m) & $d(3+h) - d(3)$ (m) & taux (m/s) \\
+\hline
+$1$ & $6{,}4$ & $2{,}8$ & $2{,}8$ \\ \hline
+$0{,}1$ & $3{,}844$ & $0{,}244$ & $2{,}44$ \\ \hline
+$0{,}01$ & $3{,}62404$ & $0{,}02404$ & $2{,}404$ \\ \hline
+\end{tabular}
+\end{center}
+\textbf{2.} La vitesse moyenne se rapproche de $\repm{2{,}4\,\mathrm{m/s}}$.\\
+\textbf{3.} $d(3+h) = 0{,}4\,(9 + 6h + h^2) = 3{,}6 + 2{,}4h + 0{,}4h^2$. Donc $d(3+h) - d(3) = 2{,}4h + 0{,}4h^2$ et le taux vaut $2{,}4 + 0{,}4h$. Quand $h \to 0$, il tend vers $2{,}4$ : $\repm{d'(3) = 2{,}4\,\mathrm{m/s}}$.
+\src{P1 §2 (activité 1), p. 2--3 ; §3.1 définition, p. 4 ; P2 p. 1}
+\end{exo}
+
+\begin{exo}{Exercice 2 -- Lire un nombre dérivé sur un graphique}
+\textbf{1.} Tangente en $A$ : elle passe par $(0\,;\,1)$ et $(2\,;\,5)$, pente $\dfrac{5-1}{2-0} = 2$. Tangente en $B$ : horizontale (points $(1\,;\,3)$ et $(3\,;\,3)$), pente $0$. Tangente en $C$ : elle passe par $(2\,;\,5)$ et $(4\,;\,1)$, pente $\dfrac{1-5}{4-2} = -2$.\\
+\rep{$f'(0) = 2$, \quad $f'(2) = 0$, \quad $f'(4) = -2$.}\\
+\textbf{2.} En $A$ : $f$ croissante. En $B$ : $f$ « à plat ». En $C$ : $f$ décroissante.\\
+\textbf{3.} En $B$ la tangente est horizontale et la courbe passe de la montée à la descente : c'est un \rep{maximum local} (ici $f(2) = 3$).
+\src{P1 §3.1 « Sens graphique » p. 4 ; méthode « Lire un nombre dérivé sur un graphique » p. 5 ; P2 p. 2}
+\end{exo}
+
+\begin{exo}{Exercice 3 -- Traduire en phrases d'atelier}
+\textbf{1.} À $t = 5\,\mathrm{s}$, le chariot avance à environ $0{,}8\,\mathrm{m/s}$.\\
+\textbf{2.} À $t = 12\,\mathrm{min}$, le bac se vide d'environ $4\,\mathrm{L}$ par minute.\\
+\textbf{3.} À $t = 3\,\mathrm{h}$, la production est d'environ $45$ pièces par heure.\\
+\textbf{4.} À $t = 20\,\mathrm{min}$, la pièce refroidit d'environ $1{,}5$\,\textdegree C par minute.\\
+\textbf{5.} $p'(8) = 0{,}2$ (bar par seconde).
+\src{P1 §3.1 méthode « Traduire un nombre dérivé en phrase » p. 4 ; unité de la dérivée, p. 2 ; P2 p. 2}
+\end{exo}
+
+\section{Dériver}
+
+\begin{exo}{Exercice 4 -- Dériver des polynômes}
+\textbf{1.} $f'(x) = 0$. \quad \textbf{2.} $f'(x) = -4$. \quad \textbf{3.} $f'(x) = 4x^3$. \quad \textbf{4.} $f'(x) = 6x - 4$.\\
+\textbf{5.} $f'(x) = 6x^2 - 10x + 6$. \quad \textbf{6.} $f'(x) = x + 2$.\\
+\textbf{7.} $C'(q) = 0{,}04\,q + 5$ et $C'(100) = 0{,}04 \times 100 + 5 = \repm{9}$. À $100$ pièces, produire une pièce de plus coûte environ $9$\,\texteuro{} de plus (coût marginal, en \texteuro{} par pièce).
+\src{P1 §4 formulaire et §5 somme, p. 5--7 ; P2 p. 3}
+\end{exo}
+
+\begin{exo}{Exercice 5 -- Utiliser le formulaire}
+\textbf{1.} $f'(x) = 3\,\mathrm{e}^x - 2$, sur $\mathbb{R}$. \quad \textbf{2.} $f'(x) = \dfrac{5}{x} + 2x$, sur $]0\,;\,+\infty[$.\\
+\textbf{3.} $f'(x) = 4 \times \dfrac{1}{2\sqrt{x}} = \dfrac{2}{\sqrt{x}}$, sur $]0\,;\,+\infty[$. \quad \textbf{4.} $f'(x) = -\dfrac{1}{x^2} + 1$, sur $\mathbb{R}^*$.\\
+\textbf{5.} $f'(x) = 2\cos x + 3\sin x$, sur $\mathbb{R}$. \quad \textbf{6.} $f'(x) = 3x^2 - \dfrac{6}{x^2}$, sur $\mathbb{R}^*$.
+\src{P1 §4 tableau du formulaire, p. 5 ; §5 somme et produit par un réel, p. 6--7 ; P2 p. 3}
+\end{exo}
+
+\begin{exo}{Exercice 6 -- Dériver un produit}
+\textbf{1.} $u = x^2$, $v = \mathrm{e}^x$, $u' = 2x$, $v' = \mathrm{e}^x$. $f'(x) = 2x\,\mathrm{e}^x + x^2\,\mathrm{e}^x = x\,(2 + x)\,\mathrm{e}^x$.\\
+\textbf{2.} $u = 3x+2$, $v = x^2-1$, $u' = 3$, $v' = 2x$. $f'(x) = 3(x^2-1) + (3x+2)(2x) = 9x^2 + 4x - 3$. Vérification : $f(x) = 3x^3 + 2x^2 - 3x - 2$, donc $f'(x) = 9x^2 + 4x - 3$.\\
+\textbf{3.} $u = x$, $v = \ln x$. $f'(x) = \ln x + x \times \dfrac{1}{x} = \ln x + 1$, pour $x > 0$.\\
+\textbf{4.} $u = x$, $v = \sin x$. $f'(x) = \sin x + x\cos x$.
+\src{P1 §5 théorème, p. 6 ; exemple « Produit », p. 7 ; P2 p. 3}
+\end{exo}
+
+\begin{exo}{Exercice 7 -- Dériver un quotient}
+\textbf{1.} $u = 2x+1$, $v = x-3$, $u' = 2$, $v' = 1$. $f'(x) = \dfrac{2(x-3) - (2x+1)}{(x-3)^2} = \dfrac{-7}{(x-3)^2}$, pour $x \neq 3$.\\
+\textbf{2.} $u = x$, $v = x^2+1$, $u' = 1$, $v' = 2x$. $f'(x) = \dfrac{(x^2+1) - 2x^2}{(x^2+1)^2} = \dfrac{1 - x^2}{(x^2+1)^2}$, sur $\mathbb{R}$.\\
+\textbf{3.} $u = \mathrm{e}^x$, $v = x$. $f'(x) = \dfrac{x\,\mathrm{e}^x - \mathrm{e}^x}{x^2} = \dfrac{(x-1)\,\mathrm{e}^x}{x^2}$, pour $x \neq 0$.
+\src{P1 §5 théorème, p. 6 ; exemple « Quotient », p. 7 ; P2 p. 4}
+\end{exo}
+
+\section{Utiliser la dérivée}
+
+\begin{exo}{Exercice 8 -- Équation d'une tangente}
+Formule : $y = f'(a)\,(x - a) + f(a)$.\\
+\textbf{1.} $f(2) = -1$, $f'(x) = 2x - 3$, $f'(2) = 1$. $y = (x-2) - 1 = \repm{x - 3}$.\\
+\textbf{2.} $f(2) = \dfrac{1}{2}$, $f'(x) = -\dfrac{1}{x^2}$, $f'(2) = -\dfrac{1}{4}$. $y = -\dfrac{1}{4}(x-2) + \dfrac{1}{2} = \repm{-\dfrac{x}{4} + 1}$.\\
+\textbf{3.} $f(0) = 1$, $f'(0) = 1$. $y = \repm{x + 1}$.
+\src{P1 §3.2 méthode « Équation de la tangente », p. 4 ; P2 p. 4}
+\end{exo}
+
+\begin{exo}{Exercice 9 -- Bac de récupération d'huile}
+\textbf{1.} $V'(t) = -t + 6$.\\
+\textbf{2.} $V'(t) > 0$ pour $t < 6$, $V'(6) = 0$, $V'(t) < 0$ pour $t > 6$.\\
+\textbf{3.} Tableau de variation :
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$t$ (min) & $0$ & & $6$ & & $12$ \\ \hline
+$V'(t)$ & & $+$ & $0$ & $-$ & \\ \hline
+$V$ (L) & $0$ & $\nearrow$ & $18$ & $\searrow$ & $0$ \\ \hline
+\end{tabular}
+\end{center}
+\textbf{4.} Le volume est maximal à $t = 6\,\mathrm{min}$ et vaut $V(6) = -18 + 36 = \repm{18\,\mathrm{L}}$.\\
+\textbf{5.} $V'(2) = 4$ : à $t = 2\,\mathrm{min}$, le bac se remplit d'environ $4\,\mathrm{L/min}$. $V'(9) = -3$ : à $t = 9\,\mathrm{min}$, le bac se vide d'environ $3\,\mathrm{L/min}$.
+\src{P1 §6 p. 8 ; méthode « Dresser un tableau de variation », p. 9 ; P2 p. 4}
+\end{exo}
+
+\begin{exo}{Exercice 10 -- Charge d'un condensateur}
+\textbf{1.} $u(t) = 12 - 12\,\mathrm{e}^{-2t}$, donc $u'(t) = -12 \times (-2\,\mathrm{e}^{-2t}) = 24\,\mathrm{e}^{-2t}$.\\
+\textbf{2.} $u'(0) = 24\,\mathrm{V/s}$ : c'est la vitesse de montée de la tension à l'instant initial.\\
+\textbf{3.} $u(0) = 0$, donc la tangente en $0$ est $y = 24\,t$.\\
+\textbf{4.} $24\,t = 12 \iff t = 0{,}5\,\mathrm{s}$. Avec $u(t) = 12\,(1 - \mathrm{e}^{-t/\tau})$, on lit $\tau = \dfrac{1}{2} = 0{,}5\,\mathrm{s}$ : la tangente à l'origine atteint $12\,\mathrm{V}$ exactement à $t = \tau$.\\
+\textbf{5.} $\mathrm{e}^{-2t} > 0$ pour tout $t$, donc $u'(t) > 0$ : $u$ est strictement croissante, la tension monte toujours.
+\src{P1 §3.2 p. 4 ; §6 p. 8 ; P4 exercice 6 (même forme avec $\tau = 0{,}5\,\mathrm{s}$), p. 11 ; P2 p. 5}
+\end{exo}
+
+\needspace{9cm}
+\section{Exercices de synthèse du cours (P1, §8)}
+
+\begin{exo}{Exercice A -- Étude complète de $f(x) = x^3 - 3x^2 - 9x + 1$}
+\textbf{1.} $f'(x) = 3x^2 - 6x - 9 = 3\,(x^2 - 2x - 3) = 3\,(x-3)(x+1)$.\\
+\textbf{2.} Les racines sont $-1$ et $3$. Le trinôme est positif à l'extérieur des racines : $f'(x) > 0$ sur $]-\infty\,;\,-1[ \,\cup\, ]3\,;\,+\infty[$ et $f'(x) < 0$ sur $]-1\,;\,3[$.\\
+\textbf{3.} $f(-1) = -1 - 3 + 9 + 1 = 6$ et $f(3) = 27 - 27 - 27 + 1 = -26$.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\infty$ & & $-1$ & & $3$ & & $+\infty$ \\ \hline
+$f'(x)$ & & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+$f$ & & $\nearrow$ & $6$ & $\searrow$ & $-26$ & $\nearrow$ & \\ \hline
+\end{tabular}
+\end{center}
+\textbf{4.} Maximum local en $(-1\,;\,6)$, minimum local en $(3\,;\,-26)$.
+\src{P1 §6 p. 8 ; méthode p. 9 ; énoncé §8, p. 11}
+\end{exo}
+
+\begin{exo}{Exercice B -- Boîte de conserve de surface minimale}
+\textbf{1.} Objectif : minimiser la surface de métal. Fonction à minimiser : $A(r) = 2\pi r^2 + \dfrac{2000}{r}$, pour $r > 0$.\\
+\textbf{2.} $A'(r) = 4\pi r - \dfrac{2000}{r^2} = \dfrac{4\pi r^3 - 2000}{r^2}$.\\
+\textbf{3.} $A'(r) = 0 \iff 4\pi r^3 = 2000 \iff r^3 = \dfrac{1000}{2\pi}$, soit $r_0 = \sqrt[3]{\dfrac{1000}{2\pi}} \approx 5{,}42\,\mathrm{cm}$. Comme $r^2 > 0$, $A'(r)$ a le signe de $4\pi r^3 - 2000$ : négatif pour $r < r_0$, positif pour $r > r_0$. La fonction décroît puis croît : $r_0$ donne un \rep{minimum}, $A(r_0) \approx 553{,}6\,\mathrm{cm}^2$.\\
+\textit{Pour aller plus loin.} La hauteur correspondante vaut $h = \dfrac{1000}{\pi r_0^2} \approx 10{,}84\,\mathrm{cm}$, soit $h = 2r_0$ : la boîte optimale est aussi haute que large.
+\src{P1 §4 dérivée de $1/x$, p. 5 ; §6 p. 8 ; énoncé §8, p. 11}
+\end{exo}
+
+\vfill
+\begin{center}\color{uimmgray}\small
+\textit{Pôle Formation UIMM -- Centre-Val de Loire $\bullet$ S. JAUBERT}
+\end{center}
+
+\end{document}

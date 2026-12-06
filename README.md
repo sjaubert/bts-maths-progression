@@ -225,8 +225,7 @@ Pôle Formation UIMM Centre-Val de Loire. Programme de mathématiques des BTS in
 - Rappel et étude des fonctions classiques : fonctions quadratiques (forme canonique, sommet, variations, signe).
 - Fractions rationnelles : domaine de définition, simplification, équations et inéquations.
 - Fonctions logarithme népérien et exponentielle : propriétés algébriques, équations, variations.
-- Fonctions circulaires (sin, cos, tan) et réciproques (arcsin, arccos, arctan) : périodicité, parité, équations trigonométriques simples.
-- Fonctions hyperboliques (sinh, cosh, tanh) et réciproques (argsinh, argcosh, argtanh).
+- Fonctions circulaires (sin, cos, tan) et arctangente : périodicité, parité, équations trigonométriques simples.
 
 **Capacités attendues**
 
@@ -236,17 +235,14 @@ Pôle Formation UIMM Centre-Val de Loire. Programme de mathématiques des BTS in
 - Représenter et exploiter graphiquement ces fonctions (à la main ou via logiciel).
 - Utiliser sin, cos, tan (périodicité, parité, valeurs remarquables).
 - Résoudre des équations trigonométriques simples.
-- Définir et utiliser arcsin, arccos, arctan.
-- Définir sinh, cosh, tanh à partir de l'exponentielle.
-- Utiliser leurs propriétés (parité, dérivées, relation cosh²(x) - sinh²(x) = 1).
-- Définir et utiliser argsinh, argcosh, argtanh.
+- Définir et utiliser la fonction arctangente.
 
-> **Commentaires :** Module non encore inscrit au Plan de progression officiel : séquences et codes compétences proposés, à valider. Supports disponibles : cours, TD et évaluation.
+> **Commentaires :** Supports disponibles : cours, TD et évaluation. Le module ne suppose pas la dérivation : elle est reprise au début du MOD03 (séquence de rappel S01).
 
 **Ressources** ([ouvrir le dossier MOD04](https://github.com/sjaubert/bts-maths-progression/tree/main/MOD04))
 
-- [MOD04 Fonctions Classiques Cours v1 0](MOD04/MOD04_Fonctions_Classiques_Cours_v1_0.pdf)
-- [MOD04 Fonctions Classiques TD v1 0](MOD04/MOD04_Fonctions_Classiques_TD_v1_0.pdf)
+- [MOD04 Fonctions Classiques Cours v1 1](MOD04/MOD04_Fonctions_Classiques_Cours_v1_1.pdf)
+- [MOD04 Fonctions Classiques TD v1 1](MOD04/MOD04_Fonctions_Classiques_TD_v1_1.pdf)
 - [MOD04 Fonctions Classiques Evaluation v1 0](MOD04/MOD04_Fonctions_Classiques_Evaluation_v1_0.pdf)
 
 [Retour au sommaire](#sommaire)
@@ -273,12 +269,13 @@ Pôle Formation UIMM Centre-Val de Loire. Programme de mathématiques des BTS in
 - Déterminer un développement limité en 0 à l'aide d'un logiciel.
 - Exploiter un DL pour donner l’équation de la tangente.
 
-> **Commentaires :** Ce module vient en complément du module « Fonctions d’une variable réelle ». On privilégie des exemples issus de problématiques professionnelles.
+> **Commentaires :** Ce module vient en complément du module « Fonctions d’une variable réelle ». On privilégie des exemples issus de problématiques professionnelles. La séquence de rappel S01 Introduction (nombre dérivé, tangente, formulaire, opérations) précède le module : test de positionnement, cours et TD.
 
 **Ressources** ([ouvrir le dossier MOD03](https://github.com/sjaubert/bts-maths-progression/tree/main/MOD03))
 
-- [MOD03 Calcul Différentiel](MOD03/MOD03___Calcul_Diff%C3%A9rentiel.pdf)
-- [MOD03 S01 Introduction Derivation Cours TD v1 0](MOD03/MOD03_S01_Introduction_Derivation_Cours_TD_v1_0.pdf)
+- [MOD03 Calcul Differentiel v1 1](MOD03/MOD03_Calcul_Differentiel_v1_1.pdf)
+- [MOD03 S01 Introduction Derivation Cours v2 0](MOD03/MOD03_S01_Introduction_Derivation_Cours_v2_0.pdf)
+- [MOD03 S01 Derivees Elementaires TD v1 0](MOD03/MOD03_S01_Derivees_Elementaires_TD_v1_0.pdf)
 - [MOD03 S01 Optimisation 1 Variable Cours](MOD03/MOD03_S01_Optimisation_1_Variable_Cours.pdf)
 - [MOD03 S01 Optimisation 1 Variable TD v2 0](MOD03/MOD03_S01_Optimisation_1_Variable_TD_v2_0.pdf)
 - [MOD03 S01 Optimisation Synthese Cours TD v1 0](MOD03/MOD03_S01_Optimisation_Synthese_Cours_TD_v1_0.pdf)
