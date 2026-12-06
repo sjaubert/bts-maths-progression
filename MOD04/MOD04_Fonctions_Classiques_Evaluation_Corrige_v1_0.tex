@@ -1,0 +1,278 @@
+% ============================================================
+% Corrigé : MOD04 Fonctions classiques, évaluation v1.1 (corrigé v1.0), document formateur
+% Pôle Formation UIMM - CVDL - BTS Industriel - Mathématiques - Auteur : S. JAUBERT
+% ============================================================
+\documentclass[a4paper,11pt]{article}
+
+% ----- Encodage et langue -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% babel-french est absent sur certains postes (ex. sj-cfai03) : chargement conditionnel.
+% Sans lui, la typographie française est écrite à la main : «~texte~», ~: ~; ~? ~!
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+
+\AtBeginDocument{\renewcommand{\contentsname}{Table des matières}}
+
+% ----- Polices sans-serif -----
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ----- Mise en page -----
+\usepackage[top=3cm, bottom=2.5cm, left=2cm, right=2cm, headheight=2cm]{geometry}
+\usepackage{needspace}
+
+% ----- Mathématiques -----
+\usepackage{amsmath,amssymb,amsfonts}
+
+% ----- Graphiques et couleurs -----
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, mindmap, positioning}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+
+% ----- Boîtes colorées -----
+\usepackage[most]{tcolorbox}
+
+% ----- En-tête et pied de page -----
+\usepackage{fancyhdr}
+
+% ----- Hyperliens -----
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=uimmblue, urlcolor=uimmblue}
+
+% ----- Listes et tableaux -----
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+
+% ============================================================
+% CHARTE GRAPHIQUE UIMM
+% ============================================================
+\definecolor{uimmblue}{HTML}{005C85}
+\definecolor{uimmred}{HTML}{D31326}
+\definecolor{uimmlightblue}{HTML}{E8F1F8}
+\definecolor{uimmgray}{HTML}{333333}
+\definecolor{uimmlightgray}{HTML}{F5F5F5}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\LARGE\bfseries\color{uimmblue}}
+  {\thesection.}{0.5em}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.5pt]}]
+\titleformat{\subsection}
+  {\Large\bfseries\color{uimmblue}}
+  {\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}
+  {\large\bfseries\color{uimmblue!80!black}}
+  {\thesubsubsection.}{0.5em}{}
+
+\setlist[itemize,1]{label={\color{uimmblue}\textbullet}}
+\setlist[itemize,2]{label={\color{uimmblue}--}}
+\setlist[enumerate,1]{label={\color{uimmblue}\textbf{\arabic*.}}}
+
+% ============================================================
+% BOÎTES TCOLORBOX
+% ============================================================
+\tcbset{boxstyle/.style={boxrule=1pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=10pt, after skip=10pt, fonttitle=\bfseries\color{white}, coltitle=white}}
+
+\newtcolorbox{definition}[1][]{boxstyle,
+  colback=uimmlightblue, colframe=uimmblue, title={\textsf{Définition}~#1}}
+
+\newtcolorbox{theoreme}[1][]{boxstyle,
+  colback=uimmlightblue!50, colframe=uimmblue!80!black, boxrule=1.2pt,
+  title={\textsf{Théorème / Propriété}~#1}}
+
+\newtcolorbox{retenir}[1][]{boxstyle,
+  colback=uimmlightblue!60, colframe=uimmblue, boxrule=1.4pt,
+  title={\textsf{À retenir}~#1}}
+
+\newtcolorbox{methode}[1][]{boxstyle,
+  colback=green!5, colframe=green!50!black, title={\textsf{Méthode}~#1}}
+
+\newtcolorbox{exemple}[1][]{boxstyle,
+  colback=orange!5, colframe=orange!70!black, title={\textsf{Exemple}~#1}}
+
+\newtcolorbox{activite}[1][]{boxstyle,
+  colback=white, colframe=uimmblue!70!black, boxrule=1.4pt,
+  title={\textsf{Activité}~#1}}
+
+\newtcolorbox{remarque}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, fonttitle=\bfseries,
+  coltitle=white, title={\textsf{Remarque}~#1}}
+
+\newtcolorbox{appliindus}[1][]{boxstyle,
+  colback=uimmred!5, colframe=uimmred!80!black, boxrule=1.2pt, arc=4pt,
+  title={\textsf{$\triangleright$ Application industrielle}~#1}}
+
+\newtcolorbox{piege}[1][]{boxstyle,
+  colback=red!4, colframe=red!60!black, title={\textsf{$\bigtriangleup$ Erreur fréquente}~#1}}
+
+\newtcolorbox{avalider}[1][]{boxstyle,
+  colback=yellow!14, colframe=uimmred!85!black, boxrule=1.2pt, arc=4pt, sharp corners=south,
+  title={\textsf{$\bigstar$ Proposition à valider par le formateur}~#1}}
+
+\newtcolorbox{exo}[1]{boxstyle,
+  colback=white, colframe=uimmblue, arc=2pt, boxrule=1pt, top=5pt, bottom=8pt, before skip=10pt, after skip=8pt,
+  title={#1}}
+
+\newtcolorbox{consigne}{
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+\newtcolorbox{objectifs}[1][]{boxstyle,
+  colback=uimmlightblue!35, colframe=uimmblue, boxrule=1.2pt,
+  title={\textsf{Ce que tu sauras faire à la fin}~#1}}
+
+\newtcolorbox{tableronde}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray!80, boxrule=1pt,
+  title={\textsf{Table ronde~: trois métiers, une même idée}~#1}}
+
+% Figure + légende insécables
+\newenvironment{figbloc}{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\vspace{4pt}}
+
+% Cellule vide à remplir (tableaux d'activité)
+\newcommand{\blank}{\rule{0pt}{1.1em}\hspace{1.6cm}}
+
+% ============================================================
+% EN-TÊTE / PIED DE PAGE
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyhead[L]{\raisebox{-0.5\height}{\includegraphics[height=1.5cm]{logo_uimm_placeholder.jpg}}}
+\fancyhead[C]{%
+  \begin{minipage}{8cm}\centering
+    {\small\color{uimmblue}\textbf{Pôle Formation UIMM - CVDL}}\\
+    {\footnotesize\color{uimmgray} BTS Industriel -- Mathématiques}
+  \end{minipage}}
+\fancyhead[R]{{\small\color{uimmblue}\textbf{MOD04 -- Corrigé (formateur)}}}
+\fancyfoot[C]{%
+  {\color{uimmblue}\rule{\textwidth}{1pt}}\\[2pt]
+  {\footnotesize\color{uimmgray} Pôle Formation UIMM -- Centre-Val de Loire \hfill S. JAUBERT \hfill \thepage}}
+
+% ============================================================
+% STYLES DE GRAPHIQUES (pgfplots)
+% ============================================================
+\pgfplotsset{
+  uimmplot/.style={
+    width=\linewidth, height=6.2cm,
+    axis lines=left, grid=both, grid style={uimmlightblue!90!black, very thin},
+    tick style={uimmgray}, every axis label/.style={font=\small\color{uimmblue}},
+    tick label style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=uimmgray!40, fill=white, fill opacity=0.9, text opacity=1},
+    /pgf/number format/use comma, clip=true}
+}
+
+\titleformat{\section}{\Large\bfseries\color{uimmblue}}{}{0pt}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.2pt]}]
+\newcommand{\src}[1]{\par\vspace{2pt}\hfill{\footnotesize\color{uimmgray}\textit{Source : #1}}}
+\newcommand{\rep}[1]{\textbf{\color{uimmblue}#1}}
+\newcommand{\repm}[1]{\ensuremath{\color{uimmblue}#1}}
+\newcommand{\vbar}{\ensuremath{\|}}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=uimmred, colframe=uimmred, sharp corners, boxrule=0pt,
+  left=14pt, right=14pt, top=10pt, bottom=10pt]
+{\color{white}\LARGE\bfseries Corrigé -- Évaluation MOD04}\\[4pt]
+{\color{white}\large Fonctions classiques d'une variable réelle (document formateur)}
+\end{tcolorbox}
+
+\vspace{4pt}
+\begin{remarque}[-- Comment lire ce corrigé]
+Chaque réponse renvoie à la pièce du dossier remis aux stagiaires, au paragraphe et à la page.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\bfseries\color{uimmblue}}l@{\hspace{12pt}}l@{}}
+P1 & Cours « MOD04 Fonctions classiques » (v1.1, page de garde + 11 pages) \\
+P2 & TD « Fonctions classiques » (v1.1, 4 pages) \\
+P3 & Évaluation « MOD04 » (v1.1, 2 pages) \\
+\end{tabular}
+\end{center}
+Les numéros de page sont ceux imprimés en bas de page (la page de garde du cours n'est pas numérotée). Cette numérotation de pièces est celle de ce corrigé. Adapte-la si ton dossier stagiaire en utilise une autre.
+
+L'évaluation est sans barème : elle sert à valider des compétences. Le tableau de la dernière page indique quelles questions testent quelle compétence. La décision de validation reste au formateur.
+\end{remarque}
+
+\begin{exo}{Exercice 1 -- Fonction quadratique \hfill [S01] [C01]}
+$f(x) = x^2 - 4x - 5$.\\[7pt]
+\textbf{a)} $\alpha = \dfrac{4}{2} = 2$ et $\beta = f(2) = 4 - 8 - 5 = -9$. \rep{Sommet $S(2\,;\,-9)$.} Comme $a = 1 > 0$ : \rep{$f$ décroît sur $]-\infty\,;\,2]$, puis croît sur $[2\,;\,+\infty[$} (minimum $-9$).\\[7pt]
+\textbf{b)} $\Delta = (-4)^2 - 4\times 1\times(-5) = 16 + 20 = 36$, donc $x = \dfrac{4 \pm 6}{2}$ : \rep{$x_1 = -1$ et $x_2 = 5$}. Forme factorisée : $f(x) = (x+1)(x-5)$.\\[7pt]
+\textbf{c)} $a > 0$ :
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\infty$ & & $-1$ & & $5$ & & $+\infty$ \\ \hline
+$f(x)$ & & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}
+\end{center}
+\rep{$f(x) > 0$ sur $]-\infty\,;\,-1[\,\cup\,]5\,;\,+\infty[$, $f(x) < 0$ sur $]-1\,;\,5[$.}
+\src{P1 §2.1 théorèmes « Forme canonique » et « Variations et signe », exemple « Étude complète », p. 4 ; discriminant : MOD00}
+\end{exo}
+
+\begin{exo}{Exercice 2 -- Fraction rationnelle \hfill [S01] [C02]}
+$g(x) = \dfrac{3x - 6}{x + 2} = \dfrac{3(x-2)}{x+2}$.\\[7pt]
+\textbf{a)} $x + 2 = 0 \iff x = -2$. \rep{$D_g = \mathbb{R}\setminus\{-2\}$.}\\[7pt]
+\textbf{b)} $3x - 6 = 0 \iff x = 2$, et $2 \in D_g$. \rep{$g(x) = 0 \iff x = 2$.}\\[7pt]
+\textbf{c)}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\infty$ & & $-2$ & & $2$ & & $+\infty$ \\ \hline
+$3x - 6$ & & $-$ & $-$ & $-$ & $0$ & $+$ & \\ \hline
+$x + 2$ & & $-$ & $0$ & $+$ & $+$ & $+$ & \\ \hline
+$g(x)$ & & $+$ & \vbar & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}
+\end{center}
+\rep{$g(x) > 0$ sur $]-\infty\,;\,-2[\,\cup\,]2\,;\,+\infty[$, $g(x) < 0$ sur $]-2\,;\,2[$.}
+\src{P1 §2.2 méthode « Étudier une fraction rationnelle » et exemple « Domaine et signe », p. 5}
+\end{exo}
+
+\begin{exo}{Exercice 3 -- Logarithme et exponentielle \hfill [S01] [C03]}
+\textbf{a)} $e^{3x} = 4 \iff 3x = \ln 4 \iff \repm{x = \dfrac{\ln 4}{3} = \dfrac{2\ln 2}{3} \approx 0{,}462}$.\\[7pt]
+\textbf{b)} $\ln(2x+1) = 0 \iff 2x + 1 = 1 \iff \repm{x = 0}$. On vérifie $2x + 1 = 1 > 0$.\\[7pt]
+\textbf{c)} On pose $X = e^x > 0$ : $X^2 - 6X + 5 = (X-1)(X-5) = 0$, donc $X = 1$ ou $X = 5$. Les deux valeurs sont strictement positives. \rep{$x = \ln 1 = 0$ ou $x = \ln 5 \approx 1{,}609$.}
+\src{P1 §2.3 théorème « Propriétés algébriques » et exemple « Résolution d'équations », p. 6 ; même méthode que P2 exercice 6, p. 3}
+\end{exo}
+
+\begin{exo}{Exercice 4 -- Trigonométrie et arctangente \hfill [S02] [C01] [C02] [C03]}
+\textbf{a)} $\cos x = \dfrac{1}{2} = \cos\dfrac{\pi}{3}$, donc $x = \dfrac{\pi}{3}$ ou $x = -\dfrac{\pi}{3} + 2\pi$. \rep{Sur $[0\,;\,2\pi[$ : $x = \dfrac{\pi}{3}$ ou $x = \dfrac{5\pi}{3}$.}\\[7pt]
+\textbf{b)} \rep{$\arctan(1) = \dfrac{\pi}{4}$ et $\arctan(\sqrt{3}) = \dfrac{\pi}{3}$.}
+\src{P1 §3.1 tableau des valeurs, p. 7 ; §3.2 théorème et exemple, p. 7 ; §3.3 exemple, p. 8. Les deux questions sont des items de restitution : les valeurs figurent dans les exemples du cours}
+\end{exo}
+
+\begin{exo}{Exercice 5 -- Arctangente en situation \hfill [S02] [C03]}
+\textbf{a)} $\dfrac{X}{R} = \dfrac{10\sqrt{3}}{30} = \dfrac{\sqrt{3}}{3} = \dfrac{1}{\sqrt{3}}$. Donc \rep{$\varphi = \arctan\!\left(\dfrac{1}{\sqrt{3}}\right) = \dfrac{\pi}{6}\,\mathrm{rad}$}, soit \rep{$30^{\circ}$}.\\[7pt]
+\textbf{b)} $\alpha = \arctan\!\left(\dfrac{0{,}9}{3}\right) = \arctan(0{,}3) \approx 0{,}291\,\mathrm{rad}$, soit \rep{$\alpha \approx 16{,}7^{\circ}$}. Calculatrice en mode degrés, ou conversion $\times\,\dfrac{180}{\pi}$.\\[7pt]
+\textbf{c)} \rep{Non.} La fonction $\arctan$ prend ses valeurs dans $\left]-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right[$, c'est-à-dire dans $]-90^{\circ}\,;\,90^{\circ}[$. Donc $\varphi < 90^{\circ} < 100^{\circ}$. Avec $R > 0$ et $X \geq 0$, on a même $0^{\circ} \leq \varphi < 90^{\circ}$.
+\src{P1 §3.3 définition, exemple (valeur $\arctan(1/\sqrt{3}) = \pi/6$) et application industrielle, p. 8 ; erreur fréquente sur le mode radians/degrés, p. 8 ; P2 exercice 10, p. 4}
+\end{exo}
+
+\needspace{12\baselineskip}
+\section{Compétences testées par question}
+
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabular}{|>{\bfseries\color{uimmblue}}c|p{9.4cm}|p{3.4cm}|}
+\hline
+\rowcolor{uimmlightblue}
+Code & Compétence (P1 p. 1) & Questions \\ \hline
+[S01] [C01] & Étudier une fonction quadratique & Exercice 1 (a, b, c) \\ \hline
+[S01] [C02] & Étudier une fraction rationnelle & Exercice 2 (a, b, c) \\ \hline
+[S01] [C03] & Utiliser les fonctions ln et exp & Exercice 3 (a, b, c) \\ \hline
+[S01] [C04] & Représenter et exploiter graphiquement ces fonctions & aucune \\ \hline
+[S02] [C01] & Utiliser sin, cos, tan (périodicité, parité, valeurs remarquables) & Exercice 4 a \\ \hline
+[S02] [C02] & Résoudre des équations trigonométriques simples & Exercice 4 a \\ \hline
+[S02] [C03] & Définir et utiliser la fonction arctangente & Exercices 4 b, 5 (a, b, c) \\ \hline
+\end{tabular}
+
+\vspace{6pt}
+\begin{remarque}
+La compétence [S01] [C04] (représentation graphique) n'est testée par aucune question de cette évaluation, comme dans la version 1.0. Elle peut être validée sur les exercices du cours ou du TD, ou par une question ajoutée à l'évaluation.
+\end{remarque}
+
+\end{document}

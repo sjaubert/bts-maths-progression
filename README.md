@@ -243,7 +243,7 @@ Pôle Formation UIMM Centre-Val de Loire. Programme de mathématiques des BTS in
 
 - [MOD04 Fonctions Classiques Cours v1 1](MOD04/MOD04_Fonctions_Classiques_Cours_v1_1.pdf)
 - [MOD04 Fonctions Classiques TD v1 1](MOD04/MOD04_Fonctions_Classiques_TD_v1_1.pdf)
-- [MOD04 Fonctions Classiques Evaluation v1 0](MOD04/MOD04_Fonctions_Classiques_Evaluation_v1_0.pdf)
+- [MOD04 Fonctions Classiques Evaluation v1 1](MOD04/MOD04_Fonctions_Classiques_Evaluation_v1_1.pdf)
 
 [Retour au sommaire](#sommaire)
 

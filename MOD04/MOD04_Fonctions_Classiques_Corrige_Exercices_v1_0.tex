@@ -1,0 +1,379 @@
+% ============================================================
+% Corrigé : MOD04 Fonctions classiques, exercices du cours et TD (v1.0), document formateur
+% Pôle Formation UIMM - CVDL - BTS Industriel - Mathématiques - Auteur : S. JAUBERT
+% ============================================================
+\documentclass[a4paper,11pt]{article}
+
+% ----- Encodage et langue -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% babel-french est absent sur certains postes (ex. sj-cfai03) : chargement conditionnel.
+% Sans lui, la typographie française est écrite à la main : «~texte~», ~: ~; ~? ~!
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+
+\AtBeginDocument{\renewcommand{\contentsname}{Table des matières}}
+
+% ----- Polices sans-serif -----
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ----- Mise en page -----
+\usepackage[top=3cm, bottom=2.5cm, left=2cm, right=2cm, headheight=2cm]{geometry}
+\usepackage{needspace}
+
+% ----- Mathématiques -----
+\usepackage{amsmath,amssymb,amsfonts}
+
+% ----- Graphiques et couleurs -----
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, mindmap, positioning}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+
+% ----- Boîtes colorées -----
+\usepackage[most]{tcolorbox}
+
+% ----- En-tête et pied de page -----
+\usepackage{fancyhdr}
+
+% ----- Hyperliens -----
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=uimmblue, urlcolor=uimmblue}
+
+% ----- Listes et tableaux -----
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+
+% ============================================================
+% CHARTE GRAPHIQUE UIMM
+% ============================================================
+\definecolor{uimmblue}{HTML}{005C85}
+\definecolor{uimmred}{HTML}{D31326}
+\definecolor{uimmlightblue}{HTML}{E8F1F8}
+\definecolor{uimmgray}{HTML}{333333}
+\definecolor{uimmlightgray}{HTML}{F5F5F5}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\LARGE\bfseries\color{uimmblue}}
+  {\thesection.}{0.5em}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.5pt]}]
+\titleformat{\subsection}
+  {\Large\bfseries\color{uimmblue}}
+  {\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}
+  {\large\bfseries\color{uimmblue!80!black}}
+  {\thesubsubsection.}{0.5em}{}
+
+\setlist[itemize,1]{label={\color{uimmblue}\textbullet}}
+\setlist[itemize,2]{label={\color{uimmblue}--}}
+\setlist[enumerate,1]{label={\color{uimmblue}\textbf{\arabic*.}}}
+
+% ============================================================
+% BOÎTES TCOLORBOX
+% ============================================================
+\tcbset{boxstyle/.style={boxrule=1pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=10pt, after skip=10pt, fonttitle=\bfseries\color{white}, coltitle=white}}
+
+\newtcolorbox{definition}[1][]{boxstyle,
+  colback=uimmlightblue, colframe=uimmblue, title={\textsf{Définition}~#1}}
+
+\newtcolorbox{theoreme}[1][]{boxstyle,
+  colback=uimmlightblue!50, colframe=uimmblue!80!black, boxrule=1.2pt,
+  title={\textsf{Théorème / Propriété}~#1}}
+
+\newtcolorbox{retenir}[1][]{boxstyle,
+  colback=uimmlightblue!60, colframe=uimmblue, boxrule=1.4pt,
+  title={\textsf{À retenir}~#1}}
+
+\newtcolorbox{methode}[1][]{boxstyle,
+  colback=green!5, colframe=green!50!black, title={\textsf{Méthode}~#1}}
+
+\newtcolorbox{exemple}[1][]{boxstyle,
+  colback=orange!5, colframe=orange!70!black, title={\textsf{Exemple}~#1}}
+
+\newtcolorbox{activite}[1][]{boxstyle,
+  colback=white, colframe=uimmblue!70!black, boxrule=1.4pt,
+  title={\textsf{Activité}~#1}}
+
+\newtcolorbox{remarque}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, fonttitle=\bfseries,
+  coltitle=white, title={\textsf{Remarque}~#1}}
+
+\newtcolorbox{appliindus}[1][]{boxstyle,
+  colback=uimmred!5, colframe=uimmred!80!black, boxrule=1.2pt, arc=4pt,
+  title={\textsf{$\triangleright$ Application industrielle}~#1}}
+
+\newtcolorbox{piege}[1][]{boxstyle,
+  colback=red!4, colframe=red!60!black, title={\textsf{$\bigtriangleup$ Erreur fréquente}~#1}}
+
+\newtcolorbox{avalider}[1][]{boxstyle,
+  colback=yellow!14, colframe=uimmred!85!black, boxrule=1.2pt, arc=4pt, sharp corners=south,
+  title={\textsf{$\bigstar$ Proposition à valider par le formateur}~#1}}
+
+\newtcolorbox{exo}[1]{boxstyle,
+  colback=white, colframe=uimmblue, arc=2pt, boxrule=1pt, top=5pt, bottom=8pt, before skip=10pt, after skip=8pt,
+  title={#1}}
+
+\newtcolorbox{consigne}{
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+\newtcolorbox{objectifs}[1][]{boxstyle,
+  colback=uimmlightblue!35, colframe=uimmblue, boxrule=1.2pt,
+  title={\textsf{Ce que tu sauras faire à la fin}~#1}}
+
+\newtcolorbox{tableronde}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray!80, boxrule=1pt,
+  title={\textsf{Table ronde~: trois métiers, une même idée}~#1}}
+
+% Figure + légende insécables
+\newenvironment{figbloc}{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\vspace{4pt}}
+
+% Cellule vide à remplir (tableaux d'activité)
+\newcommand{\blank}{\rule{0pt}{1.1em}\hspace{1.6cm}}
+
+% ============================================================
+% EN-TÊTE / PIED DE PAGE
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyhead[L]{\raisebox{-0.5\height}{\includegraphics[height=1.5cm]{logo_uimm_placeholder.jpg}}}
+\fancyhead[C]{%
+  \begin{minipage}{8cm}\centering
+    {\small\color{uimmblue}\textbf{Pôle Formation UIMM - CVDL}}\\
+    {\footnotesize\color{uimmgray} BTS Industriel -- Mathématiques}
+  \end{minipage}}
+\fancyhead[R]{{\small\color{uimmblue}\textbf{MOD04 -- Corrigé (formateur)}}}
+\fancyfoot[C]{%
+  {\color{uimmblue}\rule{\textwidth}{1pt}}\\[2pt]
+  {\footnotesize\color{uimmgray} Pôle Formation UIMM -- Centre-Val de Loire \hfill S. JAUBERT \hfill \thepage}}
+
+% ============================================================
+% STYLES DE GRAPHIQUES (pgfplots)
+% ============================================================
+\pgfplotsset{
+  uimmplot/.style={
+    width=\linewidth, height=6.2cm,
+    axis lines=left, grid=both, grid style={uimmlightblue!90!black, very thin},
+    tick style={uimmgray}, every axis label/.style={font=\small\color{uimmblue}},
+    tick label style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=uimmgray!40, fill=white, fill opacity=0.9, text opacity=1},
+    /pgf/number format/use comma, clip=true}
+}
+
+\titleformat{\section}{\Large\bfseries\color{uimmblue}}{}{0pt}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.2pt]}]
+\newcommand{\src}[1]{\par\vspace{2pt}\hfill{\footnotesize\color{uimmgray}\textit{Source : #1}}}
+\newcommand{\rep}[1]{\textbf{\color{uimmblue}#1}}
+\newcommand{\repm}[1]{\ensuremath{\color{uimmblue}#1}}
+\newcommand{\vbar}{\ensuremath{\|}}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=uimmblue, colframe=uimmblue, sharp corners, boxrule=0pt,
+  left=14pt, right=14pt, top=10pt, bottom=10pt]
+{\color{white}\LARGE\bfseries Corrigé -- Fonctions classiques}\\[4pt]
+{\color{white}\large MOD04 -- Exercices du cours et TD (document formateur)}
+\end{tcolorbox}
+
+\vspace{4pt}
+\begin{remarque}[-- Comment lire les sources]
+Chaque réponse renvoie à la pièce du dossier remis aux stagiaires, au paragraphe et à la page.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\bfseries\color{uimmblue}}l@{\hspace{12pt}}l@{}}
+P1 & Cours « MOD04 Fonctions classiques » (v1.1, page de garde + 11 pages) \\
+P2 & TD « Fonctions classiques » (v1.1, 4 pages) \\
+\end{tabular}
+\end{center}
+Les numéros de page sont ceux imprimés en bas de page (la page de garde n'est pas numérotée). Cette numérotation de pièces est celle de ce corrigé. Adapte-la si ton dossier stagiaire en utilise une autre. Les valeurs approchées sont arrondies à $10^{-3}$ près, sauf indication contraire.
+\end{remarque}
+
+% ============================================================
+\section{Partie A -- Exercices d'application du cours (P1 p. 9--10)}
+
+\begin{exo}{Cours, exercice 1 -- Fonction quadratique}
+$f(x) = -2x^2 + 8x - 5$.\\[7pt]
+\textbf{a)} $\alpha = \dfrac{-8}{2\times(-2)} = 2$ et $\beta = f(2) = -8 + 16 - 5 = 3$. \rep{Sommet $S(2\,;\,3)$.} Forme canonique : $f(x) = -2(x-2)^2 + 3$.\\[7pt]
+\textbf{b)} $a = -2 < 0$ : \rep{$f$ croît sur $]-\infty\,;\,2]$, puis décroît sur $[2\,;\,+\infty[$}. Maximum $f(2) = 3$.\\[7pt]
+\textbf{c)} $\Delta = 8^2 - 4\times(-2)\times(-5) = 64 - 40 = 24 > 0$. Racines : $x_{1,2} = \dfrac{-8 \pm 2\sqrt{6}}{-4} = 2 \mp \dfrac{\sqrt{6}}{2}$, soit $x_1 = 2 - \dfrac{\sqrt{6}}{2} \approx 0{,}775$ et $x_2 = 2 + \dfrac{\sqrt{6}}{2} \approx 3{,}225$.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\infty$ & & $x_1$ & & $x_2$ & & $+\infty$ \\ \hline
+$f(x)$ & & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}
+\end{center}
+\rep{$f(x) > 0$ sur $]x_1\,;\,x_2[$, $f(x) < 0$ à l'extérieur des racines.}
+\src{P1 §2.1 théorèmes « Forme canonique » et « Variations et signe », exemple « Étude complète », p. 4 ; discriminant : MOD00}
+\end{exo}
+
+\begin{exo}{Cours, exercice 2 -- Fraction rationnelle}
+$f(x) = \dfrac{2x - 6}{x + 1}$.\\[7pt]
+\textbf{a)} $x + 1 = 0 \iff x = -1$. \rep{$D_f = \mathbb{R}\setminus\{-1\}$.}\\[7pt]
+\textbf{b)} $2x - 6 = 0 \iff x = 3$, et $3 \in D_f$. \rep{$f(x) = 0 \iff x = 3$.}\\[7pt]
+\textbf{c)}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\infty$ & & $-1$ & & $3$ & & $+\infty$ \\ \hline
+$2x - 6$ & & $-$ & $-$ & $-$ & $0$ & $+$ & \\ \hline
+$x + 1$ & & $-$ & $0$ & $+$ & $+$ & $+$ & \\ \hline
+$f(x)$ & & $+$ & \vbar & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}
+\end{center}
+\rep{$f(x) > 0$ sur $]-\infty\,;\,-1[\,\cup\,]3\,;\,+\infty[$, $f(x) < 0$ sur $]-1\,;\,3[$.}
+\src{P1 §2.2 méthode « Étudier une fraction rationnelle » et exemple « Domaine et signe », p. 5}
+\end{exo}
+
+\begin{exo}{Cours, exercice 3 -- Logarithme et exponentielle}
+\textbf{a)} $e^{3x} = 7 \iff 3x = \ln 7 \iff \repm{x = \dfrac{\ln 7}{3} \approx 0{,}649}$.\\[7pt]
+\textbf{b)} $\ln(x+2) = 1 \iff x + 2 = e \iff \repm{x = e - 2 \approx 0{,}718}$. On vérifie $x + 2 > 0$.\\[7pt]
+\textbf{c)} On pose $X = e^x > 0$ : $X^2 - 5X + 6 = (X-2)(X-3) = 0$, donc $X = 2$ ou $X = 3$. \rep{$x = \ln 2 \approx 0{,}693$ ou $x = \ln 3 \approx 1{,}099$.}\\[7pt]
+\textbf{d)} Domaine : $x > 0$ (et $x + 6 > 0$). $2\ln x = \ln(x^2)$, donc $x^2 = x + 6$, soit $x^2 - x - 6 = (x-3)(x+2) = 0$. $x = -2$ est hors du domaine. \rep{Solution : $x = 3$.} Vérification : $2\ln 3 = \ln 9 = \ln(3+6)$.
+\src{P1 §2.3 théorème « Propriétés algébriques » et exemple « Résolution d'équations », p. 6}
+\end{exo}
+
+\begin{exo}{Cours, exercice 4 -- Trigonométrie et arctangente}
+\textbf{a)} $\sin x = \dfrac{\sqrt{2}}{2} = \sin\dfrac{\pi}{4}$, donc $x = \dfrac{\pi}{4}$ ou $x = \pi - \dfrac{\pi}{4}$. \rep{Sur $[0\,;\,2\pi[$ : $x = \dfrac{\pi}{4}$ ou $x = \dfrac{3\pi}{4}$.}\\[7pt]
+\textbf{b)} \rep{$\arctan(\sqrt{3}) = \dfrac{\pi}{3}$ et $\arctan(-1) = -\dfrac{\pi}{4}$.}
+\src{P1 §3.1 tableau des valeurs, p. 7 ; §3.2 théorème, p. 7 ; §3.3 exemple, p. 8}
+\end{exo}
+
+\begin{exo}{Cours, exercice 5 -- Déphasage et pente}
+\textbf{a)} $\varphi = \arctan\!\left(\dfrac{30}{40}\right) = \arctan(0{,}75) \approx \repm{0{,}644\,\mathrm{rad}}$, soit $0{,}6435 \times \dfrac{180}{\pi} \approx \repm{36{,}9^{\circ}}$.\\[7pt]
+\textbf{b)} $\alpha = \arctan\!\left(\dfrac{0{,}6}{3}\right) = \arctan(0{,}2) \approx 0{,}197\,\mathrm{rad} \approx \repm{11{,}3^{\circ}}$.
+\src{P1 §3.3 application industrielle, p. 8 ; erreur fréquente sur le mode radians/degrés de la calculatrice, p. 8}
+\end{exo}
+
+\begin{exo}{Cours, exercice 6 -- Synthèse industrielle}
+$u(t) = 12\,(1 - e^{-t/0{,}5}) = 12\,(1 - e^{-2t})$.\\[7pt]
+\textbf{a)} $u(0) = 12\,(1 - e^{0}) = \repm{0\,\mathrm{V}}$. Quand $t \to +\infty$, $-2t \to -\infty$ donc $e^{-2t} \to 0$ et \rep{$u(t) \to 12\,\mathrm{V}$}.\\[7pt]
+\textbf{b)} $u(t) = 10 \iff 1 - e^{-2t} = \dfrac{5}{6} \iff e^{-2t} = \dfrac{1}{6} \iff -2t = -\ln 6$. \rep{$t = \dfrac{\ln 6}{2} \approx 0{,}896\,\mathrm{s}$.}\\[7pt]
+\textbf{c)} La forme $u(t) = E\,(1 - e^{-t/\tau})$ donne \rep{$\tau = 0{,}5\,\mathrm{s}$} (et $E = 12\,\mathrm{V}$).
+\src{P1 §2.3 théorème « Variations » (limite de $e^x$ en $-\infty$) et application « Charge d'un condensateur », p. 6}
+\end{exo}
+
+% ============================================================
+\section{Partie B -- TD Fonctions classiques (P2)}
+
+\begin{exo}{TD, exercice 1 -- Forme canonique et sommet}
+$f(x) = x^2 - 6x + 5$.\\[7pt]
+\textbf{a)} $\alpha = \dfrac{6}{2} = 3$, $\beta = f(3) = 9 - 18 + 5 = -4$. \rep{$S(3\,;\,-4)$.}\\[7pt]
+\textbf{b)} \rep{$f(x) = (x-3)^2 - 4$.} Vérification : $x^2 - 6x + 9 - 4 = x^2 - 6x + 5$.\\[7pt]
+\textbf{c)} $\Delta = 36 - 20 = 16$, $x = \dfrac{6 \pm 4}{2}$ : \rep{$x_1 = 1$, $x_2 = 5$, $f(x) = (x-1)(x-5)$.}\\[7pt]
+\textbf{d)} $a = 1 > 0$ :
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\infty$ & & $1$ & & $5$ & & $+\infty$ \\ \hline
+$f(x)$ & & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}
+\end{center}
+\src{P1 §2.1 théorèmes « Forme canonique » et « Variations et signe », p. 4 ; P2 p. 1}
+\end{exo}
+
+\begin{exo}{TD, exercice 2 -- Parabole tournée vers le bas}
+$g(x) = -2x^2 + 12x - 10$.\\[7pt]
+\textbf{a)} $\alpha = \dfrac{-12}{2\times(-2)} = 3$, $\beta = g(3) = -18 + 36 - 10 = 8$. \rep{$S(3\,;\,8)$.} Comme $a = -2 < 0$ : \rep{$g$ croît sur $]-\infty\,;\,3]$ puis décroît sur $[3\,;\,+\infty[$}.\\[7pt]
+\textbf{b)} Le maximum est atteint en \rep{$x = 3$} et vaut \rep{$8$}.
+\src{P1 §2.1 théorème « Variations et signe », p. 4 ; P2 p. 1}
+\end{exo}
+
+\begin{exo}{TD, exercice 3 -- Optimisation}
+Les trois côtés clôturés sont deux largeurs $x$ et une longueur $L$ : $2x + L = 40$, donc $L = 40 - 2x$ (avec $0 < x < 20$).\\[7pt]
+\textbf{a)} \rep{$A(x) = x\,(40 - 2x) = -2x^2 + 40x$.}\\[7pt]
+\textbf{b)} $a = -2 < 0$ : le maximum est au sommet, $\alpha = \dfrac{-40}{2\times(-2)} = 10$, et $A(10) = -200 + 400 = 200$. \rep{Largeur $10\,\mathrm{m}$, longueur $40 - 20 = 20\,\mathrm{m}$, aire maximale $200\,\mathrm{m}^2$.}
+\src{P1 §2.1 application « Optimisation d'une surface » et théorème « Variations et signe », p. 4 ; P2 p. 1}
+\end{exo}
+
+\begin{exo}{TD, exercice 4 -- Domaine et signe}
+$f(x) = \dfrac{2x - 4}{x - 3}$.\\[7pt]
+\textbf{a)} $x - 3 = 0 \iff x = 3$. \rep{$D_f = \mathbb{R}\setminus\{3\}$.}\\[7pt]
+\textbf{b)} $2x - 4 = 0 \iff x = 2$, et $2 \in D_f$. \rep{$f(x) = 0 \iff x = 2$.}\\[7pt]
+\textbf{c)}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\infty$ & & $2$ & & $3$ & & $+\infty$ \\ \hline
+$2x - 4$ & & $-$ & $0$ & $+$ & $+$ & $+$ & \\ \hline
+$x - 3$ & & $-$ & $-$ & $-$ & $0$ & $+$ & \\ \hline
+$f(x)$ & & $+$ & $0$ & $-$ & \vbar & $+$ & \\ \hline
+\end{tabular}
+\end{center}
+\rep{$f(x) > 0$ sur $]-\infty\,;\,2[\,\cup\,]3\,;\,+\infty[$, $f(x) < 0$ sur $]2\,;\,3[$.}
+\src{P1 §2.2 méthode et exemple « Domaine et signe », p. 5 ; P2 p. 2}
+\end{exo}
+
+\begin{exo}{TD, exercice 5 -- Équations et inéquations}
+\textbf{a)} Valeur interdite $x = 2$. $\dfrac{x+1}{x-2} = 3 \iff x + 1 = 3(x - 2) = 3x - 6 \iff 7 = 2x$. \rep{$x = \dfrac{7}{2}$}, valeur différente de $2$ : acceptée.\\[7pt]
+\textbf{b)} Valeur interdite $x = -1$ ; le numérateur s'annule en $x = 5$.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\infty$ & & $-1$ & & $5$ & & $+\infty$ \\ \hline
+$x - 5$ & & $-$ & $-$ & $-$ & $0$ & $+$ & \\ \hline
+$x + 1$ & & $-$ & $0$ & $+$ & $+$ & $+$ & \\ \hline
+\rule{0pt}{4.2ex}$\dfrac{x-5}{x+1}$\rule[-2.4ex]{0pt}{0pt} & & $+$ & \vbar & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}
+\end{center}
+\rep{Solution : $]-1\,;\,5]$.} On exclut $-1$ (valeur interdite) et on inclut $5$ (le quotient y vaut $0$).
+\src{P1 §2.2 méthode et erreur fréquente (valeur interdite), p. 5 ; P2 p. 2}
+\end{exo}
+
+\begin{exo}{TD, exercice 6 -- Équations}
+\textbf{a)} $e^{2x} = 9 \iff 2x = \ln 9 = 2\ln 3 \iff \repm{x = \ln 3 \approx 1{,}099}$.\\[7pt]
+\textbf{b)} $\ln(3x - 1) = 2 \iff 3x - 1 = e^2 \iff \repm{x = \dfrac{e^2 + 1}{3} \approx 2{,}796}$ ($3x - 1 = e^2 > 0$ : acceptée).\\[7pt]
+\textbf{c)} $X = e^x > 0$ : $X^2 - 4X + 3 = (X-1)(X-3) = 0$, donc $X = 1$ ou $X = 3$. \rep{$x = 0$ ou $x = \ln 3$.}\\[7pt]
+\textbf{d)} Domaine : $x > 0$ et $x - 2 > 0$, donc $x > 2$. $\ln x + \ln(x-2) = \ln\big(x(x-2)\big)$, d'où $x(x-2) = 3$, soit $x^2 - 2x - 3 = (x-3)(x+1) = 0$. $x = -1$ est hors du domaine. \rep{Solution : $x = 3$.}
+\src{P1 §2.3 théorème « Propriétés algébriques » et exemple « Résolution d'équations », p. 6 ; P2 p. 3}
+\end{exo}
+
+\begin{exo}{TD, exercice 7 -- Propriétés algébriques}
+\textbf{a)} $\ln 8 - \ln 2 = \ln\dfrac{8}{2} = \ln 4 = \repm{2\ln 2 \approx 1{,}386}$.\\[7pt]
+\textbf{b)} $\ln(e^3) = 3$ et $e^{\ln 5} = 5$. \rep{Total : $8$.}\\[7pt]
+\textbf{c)} $\ln\!\left(\dfrac{1}{e^2}\right) = \ln(e^{-2}) = \repm{-2}$.
+\src{P1 §2.3 théorème « Propriétés algébriques », p. 6 ; P2 p. 3}
+\end{exo}
+
+\begin{exo}{TD, exercice 8 -- Charge d'un condensateur}
+$u(t) = 10\,(1 - e^{-t/0{,}2}) = 10\,(1 - e^{-5t})$.\\[7pt]
+\textbf{a)} $u(0) = 10\,(1 - 1) = \repm{0\,\mathrm{V}}$. Quand $t \to +\infty$, $e^{-5t} \to 0$ donc \rep{$u(t) \to 10\,\mathrm{V}$}.\\[7pt]
+\textbf{b)} $u(t) = 8 \iff 1 - e^{-5t} = 0{,}8 \iff e^{-5t} = 0{,}2 = \dfrac{1}{5} \iff -5t = -\ln 5$. \rep{$t = \dfrac{\ln 5}{5} \approx 0{,}322\,\mathrm{s}$.}
+\src{P1 §2.3 théorème « Variations » et application « Charge d'un condensateur », p. 6 ; P2 p. 3}
+\end{exo}
+
+\begin{exo}{TD, exercice 9 -- Valeurs et équations}
+\textbf{a)} $\cos\dfrac{\pi}{6} = \repm{\dfrac{\sqrt{3}}{2}}$, $\sin\dfrac{\pi}{4} = \repm{\dfrac{\sqrt{2}}{2}}$. Pour la tangente, $\tan\dfrac{\pi}{3} = \dfrac{\sin(\pi/3)}{\cos(\pi/3)} = \dfrac{\sqrt{3}/2}{1/2} = \repm{\sqrt{3}}$.\\[7pt]
+\textbf{b)} $\cos x = \dfrac{\sqrt{3}}{2} = \cos\dfrac{\pi}{6}$, donc $x = \dfrac{\pi}{6}$ ou $x = -\dfrac{\pi}{6} + 2\pi$. \rep{Sur $[0\,;\,2\pi[$ : $x = \dfrac{\pi}{6}$ ou $x = \dfrac{11\pi}{6}$.}\\[7pt]
+\textbf{c)} $\sin$ est impaire : $-\dfrac{1}{2} = \sin\!\left(-\dfrac{\pi}{6}\right)$. Donc $x = -\dfrac{\pi}{6} + 2k\pi$ ou $x = \pi - \left(-\dfrac{\pi}{6}\right) + 2k\pi = \dfrac{7\pi}{6} + 2k\pi$. \rep{Sur $[0\,;\,2\pi[$ : $x = \dfrac{7\pi}{6}$ ou $x = \dfrac{11\pi}{6}$.}
+\src{P1 §3.1 tableau et propriétés (parité), p. 7 ; §3.2 théorème, p. 7 ; P2 p. 4}
+\end{exo}
+
+\begin{exo}{TD, exercice 10 -- Arctangente, déphasage et pente}
+\textbf{a)} \rep{$\arctan(1) = \dfrac{\pi}{4}$, \quad $\arctan(\sqrt{3}) = \dfrac{\pi}{3}$, \quad $\arctan(-1) = -\dfrac{\pi}{4}$.}\\[7pt]
+\textbf{b)} $\dfrac{X}{R} = \dfrac{50}{50} = 1$, donc \rep{$\varphi = \arctan(1) = \dfrac{\pi}{4}\,\mathrm{rad}$} ($45^{\circ}$).\\[7pt]
+\textbf{c)} $\alpha = \arctan\!\left(\dfrac{1}{4}\right) \approx 0{,}245\,\mathrm{rad}$, soit \rep{$\alpha \approx 14{,}0^{\circ}$}.
+\src{P1 §3.3 exemple et application industrielle, p. 8 ; P2 p. 4. Le calcul de la question c) figure déjà en exemple dans P1 p. 8}
+\end{exo}
+
+\begin{exo}{TD, exercice 11 -- Coût moyen d'une pièce}
+$M(x) = \dfrac{2x + 200}{x}$, $x > 0$.\\[7pt]
+\textbf{a)} $M(50) = \dfrac{100 + 200}{50} = \repm{6\,\text{\texteuro}}$ par pièce. $M(200) = \dfrac{400 + 200}{200} = \repm{3\,\text{\texteuro}}$ par pièce.\\[7pt]
+\textbf{b)} $M(x) = \dfrac{2x}{x} + \dfrac{200}{x} = \repm{2 + \dfrac{200}{x}}$.\\[7pt]
+\textbf{c)} $M(x) = 3 \iff \tfrac{200}{x} = 1 \iff \repm{x = 200}$. Pour une série de $200$ pièces, le coût moyen est de $3\,\text{\texteuro}$ par pièce : le réglage de $200\,\text{\texteuro}$ pèse $1\,\text{\texteuro}$ par pièce.\\[7pt]
+\textbf{d)} Quand $x$ devient très grand, $\tfrac{200}{x}$ devient très petit (par exemple $0{,}2$ pour $x = 1000$), donc \rep{$M(x)$ se rapproche de $2\,\text{\texteuro}$} : le coût par pièce. Plus la série est grande, plus le coût de réglage est dilué.
+\src{P1 §2.2 définition, méthode (simplification) et application « Gain et fonction de transfert » (comportement aux bornes), p. 5 ; P2 p. 4. Le cours n'énonce pas la limite de $1/x$ : à faire constater sur des valeurs}
+\end{exo}
+
+\end{document}
