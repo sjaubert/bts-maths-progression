@@ -172,6 +172,43 @@
 \begin{document}
 
 % ============================================================
+% PAGE DE GARDE
+% ============================================================
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[uimmblue] (current page.north west) rectangle ([yshift=-4cm]current page.north east);
+  \node[anchor=north west] at ([xshift=2cm, yshift=-0.5cm]current page.north west)
+    {\includegraphics[height=3cm]{logo_uimm_placeholder.jpg}};
+  \node[anchor=north east, white, font=\large\bfseries] at ([xshift=-2cm, yshift=-1.5cm]current page.north east)
+    {Pôle Formation UIMM - CVDL};
+  \node[anchor=north east, white, font=\small, align=right] at ([xshift=-2cm, yshift=-2.2cm]current page.north east)
+    {BTS Industriel -- Mathématiques\\[2pt]S. Jaubert};
+  \fill[uimmred] ([yshift=-4cm]current page.north west) rectangle ([yshift=-4.4cm]current page.north east);
+  \node[anchor=center, text width=14cm, align=center] at ([yshift=-1cm]current page.center) {
+    {\fontsize{28}{34}\selectfont\bfseries\color{uimmblue} Rappel sur la dérivation}\\[20pt]
+    {\Large\color{uimmgray} Module 03 -- Calcul différentiel, séquence S01}\\[12pt]
+    {\large\color{uimmgray}\textit{Nombre dérivé, tangente, formulaire et opérations}}
+  };
+  % Petite illustration décorative : les sécantes tendent vers la tangente
+  \node[anchor=center] at ([yshift=-5.6cm]current page.center) {
+    \begin{tikzpicture}
+      \begin{axis}[hide axis, width=9.6cm, height=5.6cm, samples=80,
+        xmin=0.3, xmax=4.1, ymin=-0.2, ymax=7.2]
+        \addplot[gray!70, dashed, thick, domain=1.2:3.9] {2.8*(x-2)+2};
+        \addplot[gray!85, dashed, thick, domain=1.2:3.9] {2.4*(x-2)+2};
+        \addplot[uimmred, very thick, domain=0.9:3.9] {2*(x-2)+2};
+        \addplot[uimmblue, very thick, domain=0.3:3.7] {0.5*x^2};
+        \addplot[only marks, mark=*, uimmblue, mark size=1.8pt] coordinates {(3.6,6.48) (2.8,3.92)};
+        \addplot[only marks, mark=*, uimmred, mark size=2.4pt] coordinates {(2,2)};
+      \end{axis}
+    \end{tikzpicture}};
+  \fill[uimmblue] ([yshift=1.5cm]current page.south west) rectangle (current page.south east);
+  \node[anchor=center, white, font=\small] at ([yshift=0.75cm]current page.south) {
+    Pôle Formation UIMM -- Centre-Val de Loire $\bullet$ La Fabrique de l'Avenir};
+\end{tikzpicture}
+\end{titlepage}
+
+% ============================================================
 % EN-TÊTE DU DOCUMENT
 % ============================================================
 \begin{tcolorbox}[colback=uimmblue, colframe=uimmblue, sharp corners, boxrule=0pt,
