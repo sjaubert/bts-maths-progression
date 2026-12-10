@@ -1,0 +1,636 @@
+% ============================================================
+% TD : Fonctions classiques d'une variable réelle (version 2.0)
+% Pôle Formation UIMM - CVDL - BTS Industriel - S. JAUBERT
+% Travaux dirigés approfondis (sans corrigés) - compétences à valider
+% v2.0 : 27 exercices en contexte industriel (engrenages, optimisation, usinage), rappel du cercle trigonométrique.
+% ============================================================
+\documentclass[a4paper,11pt]{article}
+
+% ----- Encodage et langue -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% babel-french est absent sur certains postes (ex. sj-cfai03) : chargement conditionnel.
+% Sans lui, la typographie française est écrite à la main : «~texte~», ~: ~; ~? ~!
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+
+\AtBeginDocument{\renewcommand{\contentsname}{Table des matières}}
+
+% ----- Polices sans-serif -----
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ----- Mise en page -----
+\usepackage[top=3cm, bottom=2.5cm, left=2cm, right=2cm, headheight=2cm]{geometry}
+\usepackage{needspace}
+
+% ----- Mathématiques -----
+\usepackage{amsmath,amssymb,amsfonts}
+
+% ----- Graphiques et couleurs -----
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, mindmap, positioning}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+
+% ----- Boîtes colorées -----
+\usepackage[most]{tcolorbox}
+
+% ----- En-tête et pied de page -----
+\usepackage{fancyhdr}
+
+% ----- Hyperliens -----
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=uimmblue, urlcolor=uimmblue}
+
+% ----- Listes et tableaux -----
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+
+% ============================================================
+% CHARTE GRAPHIQUE UIMM
+% ============================================================
+\definecolor{uimmblue}{HTML}{005C85}
+\definecolor{uimmred}{HTML}{D31326}
+\definecolor{uimmlightblue}{HTML}{E8F1F8}
+\definecolor{uimmgray}{HTML}{333333}
+\definecolor{uimmlightgray}{HTML}{F5F5F5}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\LARGE\bfseries\color{uimmblue}}
+  {\thesection.}{0.5em}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.5pt]}]
+\titleformat{\subsection}
+  {\Large\bfseries\color{uimmblue}}
+  {\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}
+  {\large\bfseries\color{uimmblue!80!black}}
+  {\thesubsubsection.}{0.5em}{}
+
+\setlist[itemize,1]{label={\color{uimmblue}\textbullet}}
+\setlist[itemize,2]{label={\color{uimmblue}--}}
+\setlist[enumerate,1]{label={\color{uimmblue}\textbf{\arabic*.}}}
+
+% ============================================================
+% BOÎTES TCOLORBOX
+% ============================================================
+\tcbset{boxstyle/.style={boxrule=1pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=10pt, after skip=10pt, fonttitle=\bfseries\color{white}, coltitle=white}}
+
+\newtcolorbox{definition}[1][]{boxstyle,
+  colback=uimmlightblue, colframe=uimmblue, title={\textsf{Définition}~#1}}
+
+\newtcolorbox{theoreme}[1][]{boxstyle,
+  colback=uimmlightblue!50, colframe=uimmblue!80!black, boxrule=1.2pt,
+  title={\textsf{Théorème / Propriété}~#1}}
+
+\newtcolorbox{retenir}[1][]{boxstyle,
+  colback=uimmlightblue!60, colframe=uimmblue, boxrule=1.4pt,
+  title={\textsf{À retenir}~#1}}
+
+\newtcolorbox{methode}[1][]{boxstyle,
+  colback=green!5, colframe=green!50!black, title={\textsf{Méthode}~#1}}
+
+\newtcolorbox{exemple}[1][]{boxstyle,
+  colback=orange!5, colframe=orange!70!black, title={\textsf{Exemple}~#1}}
+
+\newtcolorbox{activite}[1][]{boxstyle,
+  colback=white, colframe=uimmblue!70!black, boxrule=1.4pt,
+  title={\textsf{Activité}~#1}}
+
+\newtcolorbox{remarque}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, fonttitle=\bfseries,
+  coltitle=white, title={\textsf{Remarque}~#1}}
+
+\newtcolorbox{appliindus}[1][]{boxstyle,
+  colback=uimmred!5, colframe=uimmred!80!black, boxrule=1.2pt, arc=4pt,
+  title={\textsf{$\triangleright$ Application industrielle}~#1}}
+
+\newtcolorbox{piege}[1][]{boxstyle,
+  colback=red!4, colframe=red!60!black, title={\textsf{$\bigtriangleup$ Erreur fréquente}~#1}}
+
+\newtcolorbox{avalider}[1][]{boxstyle,
+  colback=yellow!14, colframe=uimmred!85!black, boxrule=1.2pt, arc=4pt, sharp corners=south,
+  title={\textsf{$\bigstar$ Proposition à valider par le formateur}~#1}}
+
+\newtcolorbox{exo}[1]{boxstyle,
+  colback=white, colframe=uimmblue, arc=2pt, boxrule=1pt, top=5pt, bottom=8pt, before skip=10pt, after skip=8pt,
+  title={#1}}
+
+\newtcolorbox{consigne}{
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+\newtcolorbox{objectifs}[1][]{boxstyle,
+  colback=uimmlightblue!35, colframe=uimmblue, boxrule=1.2pt,
+  title={\textsf{Ce que tu sauras faire à la fin}~#1}}
+
+\newtcolorbox{tableronde}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray!80, boxrule=1pt,
+  title={\textsf{Table ronde~: trois métiers, une même idée}~#1}}
+
+% Figure + légende insécables
+\newenvironment{figbloc}{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\vspace{4pt}}
+
+% Cellule vide à remplir (tableaux d'activité)
+\newcommand{\blank}{\rule{0pt}{1.1em}\hspace{1.6cm}}
+
+% ============================================================
+% EN-TÊTE / PIED DE PAGE
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyhead[L]{\raisebox{-0.5\height}{\includegraphics[height=1.5cm]{logo_uimm_placeholder.jpg}}}
+\fancyhead[C]{%
+  \begin{minipage}{8cm}\centering
+    {\small\color{uimmblue}\textbf{Pôle Formation UIMM - CVDL}}\\
+    {\footnotesize\color{uimmgray} BTS Industriel -- Mathématiques}
+  \end{minipage}}
+\fancyhead[R]{{\small\color{uimmblue}\textbf{MOD04 -- TD}}}
+\fancyfoot[C]{%
+  {\color{uimmblue}\rule{\textwidth}{1pt}}\\[2pt]
+  {\footnotesize\color{uimmgray} Pôle Formation UIMM -- Centre-Val de Loire \hfill S. JAUBERT \hfill \thepage}\\[1pt]
+  {\scriptsize\color{uimmgray}\texttt{000 BTS progression\textbackslash{}MOD04\textbackslash{}MOD04\_Fonctions\_Classiques\_TD\_v2\_0.pdf}}}
+
+% ============================================================
+% STYLES DE GRAPHIQUES (pgfplots)
+% ============================================================
+\pgfplotsset{
+  uimmplot/.style={
+    width=\linewidth, height=6.2cm,
+    axis lines=left, grid=both, grid style={uimmlightblue!90!black, very thin},
+    tick style={uimmgray}, every axis label/.style={font=\small\color{uimmblue}},
+    tick label style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=uimmgray!40, fill=white, fill opacity=0.9, text opacity=1},
+    /pgf/number format/use comma, clip=true}
+}
+
+\titleformat{\section}{\Large\bfseries\color{uimmblue}}{}{0pt}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.2pt]}]
+\setlist[enumerate]{itemsep=1.5pt, topsep=3pt, parsep=0pt, partopsep=0pt}
+\newcommand{\etoiles}[1]{\ensuremath{\ifcase#1\or\bigstar\or\bigstar\bigstar\or\bigstar\bigstar\bigstar\fi}}
+\newcommand{\blankc}{\rule{0pt}{2.1em}\hspace{1.4cm}}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=uimmblue, colframe=uimmblue, sharp corners, boxrule=0pt,
+  left=14pt, right=14pt, top=10pt, bottom=10pt]
+{\color{white}\LARGE\bfseries Travaux Dirigés -- MOD04}\\[4pt]
+{\color{white}\large Fonctions classiques d'une variable réelle : calcul et applications industrielles}
+\end{tcolorbox}
+
+\vspace{2pt}
+\noindent\begin{tabular}{@{}>{\bfseries\color{uimmblue}}l@{\hspace{10pt}}p{12.5cm}@{}}
+Séquences : & [S01] Fonctions classiques \quad [S02] Circulaires et arctangente \\
+\end{tabular}
+
+\begin{consigne}
+\textbf{Consignes.} Détailler les calculs, préciser les domaines de définition et donner les unités. Les angles sont en radians, sauf indication contraire. Calculatrice autorisée pour les valeurs approchées (arrondir à $10^{-3}$ près, sauf indication contraire).\\[3pt]
+\textbf{Niveaux.} \etoiles{1} fondamental \quad \etoiles{2} standard \quad \etoiles{3} approfondissement. Les exercices \etoiles{3} s'adressent à ceux qui avancent vite.
+\end{consigne}
+
+% ============================================================
+\section{Partie A -- Fonctions quadratiques \hfill {\normalsize\color{uimmred}[S01]\,[C01]}}
+
+\begin{exo}{Exercice 1 -- Échauffement : forme canonique, racines, signe \hfill \etoiles{1}}
+Soit $f(x) = x^2 - 6x + 5$ et $g(x) = -2x^2 + 12x - 10$.
+\begin{enumerate}[label=\alph*)]
+  \item Pour $f$ : déterminer le sommet, la forme canonique, les racines et la forme factorisée.
+  \item Dresser le tableau de signes de $f$.
+  \item Pour $g$ : déterminer le sommet et le sens de variation. Pour quelle valeur de $x$ la fonction $g$ est-elle maximale ? Que vaut ce maximum ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 2 -- Zone de stockage clôturée \hfill \etoiles{2}}
+On dispose de $40\,\mathrm{m}$ de grillage pour délimiter une zone de stockage rectangulaire contre un mur de l'atelier : trois côtés sont à clôturer. On note $x$ la largeur (en m), perpendiculaire au mur.
+\begin{enumerate}[label=\alph*)]
+  \item Exprimer la longueur $L$ en fonction de $x$, puis l'aire $A(x)$. Dans quel intervalle varie $x$ ?
+  \item Déterminer la largeur qui maximise l'aire et l'aire maximale.
+  \item On exige une aire d'au moins $150\,\mathrm{m}^2$. Pour quelles valeurs de $x$ est-ce possible ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 3 -- Puissance utile d'un générateur \hfill \etoiles{2}}
+Un générateur de force électromotrice $E = 24\,\mathrm{V}$ et de résistance interne $r = 0{,}6\,\Omega$ débite un courant d'intensité $I$ (en A). Sa puissance utile (en W) vaut $P(I) = E\,I - r\,I^2$.
+\begin{enumerate}[label=\alph*)]
+  \item Montrer que $P(I) = -0{,}6\,I^2 + 24\,I$.
+  \item Pour quelle intensité la puissance utile est-elle maximale ? Quelle est cette puissance ?
+  \item Pour quelles intensités a-t-on $P(I) \geq 180\,\mathrm{W}$ ?
+  \item Peut-on obtenir $300\,\mathrm{W}$ ? Justifier avec le discriminant.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 4 -- Bénéfice d'une série de pièces \hfill \etoiles{2}}
+Pour une série de $x$ pièces ($0 \leq x \leq 600$), le bénéfice de l'atelier (en euros) est $B(x) = -0{,}01\,x^2 + 6\,x - 500$.
+\begin{enumerate}[label=\alph*)]
+  \item Résoudre $B(x) = 0$. Que représentent ces deux valeurs pour l'atelier ?
+  \item Dresser le tableau de signes de $B$. Pour quelles tailles de série l'atelier gagne-t-il de l'argent ?
+  \item Quelle taille de série maximise le bénéfice ? Quel est ce bénéfice maximal ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 5 -- Câble de manutention : recherche de paramètres \hfill \etoiles{3}}
+Un câble tendu entre deux points est assimilé à une parabole d'équation $y = f(x) = ax^2 + bx + c$ ($x$ : abscisse horizontale en m, $y$ : hauteur en m). Il est fixé en $A(0\,;\,6)$ et $B(8\,;\,6)$, et son point le plus bas est à $5\,\mathrm{m}$ du sol.
+\begin{enumerate}[label=\alph*)]
+  \item Justifier que le sommet de la parabole a pour abscisse $4$. En déduire que $f(x) = a(x-4)^2 + 5$.
+  \item Utiliser le point $A$ pour déterminer $a$. Donner ensuite $b$ et $c$.
+  \item Quelle est la hauteur du câble à $2\,\mathrm{m}$ de $A$ ?
+  \item Sur quelle portion le câble est-il à moins de $5{,}5\,\mathrm{m}$ du sol ? Donner les valeurs exactes, puis approchées.
+\end{enumerate}
+\end{exo}
+
+% ============================================================
+\section{Partie B -- Fractions rationnelles \hfill {\normalsize\color{uimmred}[S01]\,[C02]}}
+
+\begin{exo}{Exercice 6 -- Domaine, signe, équation, inéquation \hfill \etoiles{1}}
+Soit $f(x) = \dfrac{2x - 4}{x - 3}$.
+\begin{enumerate}[label=\alph*)]
+  \item Déterminer le domaine de définition. Résoudre $f(x) = 0$.
+  \item Étudier le signe de $f(x)$.
+  \item Résoudre $f(x) = 3$.
+  \item Résoudre $f(x) \leq 1$ (indication : ramener l'inéquation à un seul quotient).
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 7 -- Vitesse moyenne d'un chariot \hfill \etoiles{2}}
+Un chariot de manutention effectue un aller-retour sur une distance $d$. À l'aller, il roule à $v_1 = 1{,}5\,\mathrm{m/s}$. Au retour, il roule à $v_2$ (en m/s).
+\begin{enumerate}[label=\alph*)]
+  \item Montrer que la vitesse moyenne sur l'aller-retour vaut $v_{\mathrm{moy}}(v_2) = \dfrac{3\,v_2}{1{,}5 + v_2}$. (Indication : durée totale $= \dfrac{d}{v_1} + \dfrac{d}{v_2}$.)
+  \item Calculer $v_{\mathrm{moy}}$ pour $v_2 = 0{,}75\,\mathrm{m/s}$.
+  \item Quelle vitesse de retour $v_2$ faut-il pour obtenir $v_{\mathrm{moy}} = 1{,}2\,\mathrm{m/s}$ ?
+  \item Peut-on atteindre $v_{\mathrm{moy}} = 3\,\mathrm{m/s}$ ? Justifier.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 8 -- Deux machines en parallèle \hfill \etoiles{2}}
+La machine A usine un lot de pièces en $6\,\mathrm{h}$. La machine B met $x$ heures pour le même lot. En travaillant ensemble, les deux machines mettent $T(x)$ heures, avec $\dfrac{1}{T} = \dfrac{1}{6} + \dfrac{1}{x}$.
+\begin{enumerate}[label=\alph*)]
+  \item Montrer que $T(x) = \dfrac{6x}{6 + x}$ pour $x > 0$.
+  \item Calculer $T(12)$.
+  \item Quelle valeur de $x$ donne $T(x) = 2{,}4\,\mathrm{h}$ ?
+  \item Montrer que $T(x) < 6$ pour tout $x > 0$. Interpréter.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 9 -- Coût moyen d'une pièce \hfill \etoiles{2}}
+Une machine a un coût de réglage de $200$~\texteuro{} par série et un coût de $2$~\texteuro{} par pièce produite. Pour une série de $x$ pièces, le coût moyen par pièce vaut $M(x) = \dfrac{2x + 200}{x}$, $x > 0$.
+\begin{enumerate}[label=\alph*)]
+  \item Calculer $M(50)$ et $M(200)$.
+  \item Montrer que $M(x) = 2 + \dfrac{200}{x}$.
+  \item Résoudre $M(x) = 3$. Interpréter le résultat.
+  \item Résoudre $M(x) \leq 2{,}5$. Que signifie ce résultat pour la taille des séries ?
+  \item Que devient $M(x)$ quand $x$ devient très grand ? Interpréter.
+\end{enumerate}
+\end{exo}
+
+% ============================================================
+\section{Partie C -- Trains d'engrenages \hfill {\normalsize\color{uimmred}[S01]\,[C01]\,[C02]\,[C04]}}
+
+\begin{retenir}[-- Trains d'engrenages (pertes négligées)]
+\begin{itemize}[leftmargin=14pt, itemsep=1pt, topsep=2pt]
+  \item Une roue de $Z$ dents et de module $m$ (en mm) a pour diamètre primitif $d = m\,Z$.
+  \item Deux roues extérieures en contact ont le même module. Leur \textbf{entraxe} est $a = \dfrac{d_1 + d_2}{2} = \dfrac{m\,(Z_1 + Z_2)}{2}$. Elles tournent en sens opposés.
+  \item Roue menante $1$, roue menée $2$ : $\dfrac{N_2}{N_1} = \dfrac{Z_1}{Z_2}$ ($N$ : fréquence de rotation en tr/min). Pour un train à plusieurs étages, on multiplie les rapports de chaque étage.
+  \item Conversions : $f = \dfrac{N}{60}$ (Hz) et $\omega = 2\pi f = \dfrac{\pi N}{30}$ (rad/s).
+  \item \textbf{Fréquence d'engrènement} (analyse vibratoire) : $f_e = \dfrac{Z\,N}{60}$ (Hz). Elle est la même pour les deux roues d'un même engrenage.
+\end{itemize}
+\end{retenir}
+
+\begin{exo}{Exercice 10 -- Réducteur à un étage \hfill \etoiles{1}}
+Un moteur tourne à $N_e = 1500\,\mathrm{tr/min}$. Il entraîne un pignon de $Z_1 = 20$ dents, en prise avec une roue de $Z_2 = 80$ dents. Le module est $m = 2{,}5\,\mathrm{mm}$.
+\begin{enumerate}[label=\alph*)]
+  \item Calculer le rapport $\dfrac{N_s}{N_e}$ puis la fréquence de rotation de sortie $N_s$ (en tr/min).
+  \item Donner $N_s$ en Hz, puis la vitesse angulaire de sortie $\omega_s$ (valeur exacte en rad/s, puis approchée).
+  \item Calculer les diamètres primitifs $d_1$ et $d_2$ et l'entraxe $a$.
+  \item Calculer la fréquence d'engrènement avec le pignon, puis avec la roue. Que constate-t-on ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 11 -- Choix du nombre de dents de la roue \hfill \etoiles{2}}
+Le moteur ($N_e = 1500\,\mathrm{tr/min}$) entraîne un pignon de $Z_1 = 20$ dents. On cherche le nombre de dents $Z_2$ de la roue. La fréquence de sortie est alors $N_s(Z_2) = \dfrac{30\,000}{Z_2}$, représentée ci-dessous.
+\begin{figbloc}
+\begin{tikzpicture}
+\begin{axis}[uimmplot, width=0.78\linewidth, height=5.2cm,
+  xlabel={$Z_2$ (nombre de dents)}, ylabel={$N_s$ (tr/min)},
+  xmin=20, xmax=160, ymin=0, ymax=1500,
+  xtick={20,40,...,160}, ytick={0,250,...,1500}, minor tick num=0, samples=80]
+\addplot[uimmblue, very thick, domain=20:160]{30000/x};
+\end{axis}
+\end{tikzpicture}
+\end{figbloc}
+\begin{enumerate}[label=\alph*)]
+  \item Retrouver la formule $N_s(Z_2) = \dfrac{30\,000}{Z_2}$. Quel est le domaine de définition de $N_s$ en pratique ?
+  \item Calculer $N_s(40)$, $N_s(60)$, $N_s(100)$ et $N_s(150)$.
+  \item Lire sur le graphique le nombre de dents $Z_2$ qui donne $N_s = 250\,\mathrm{tr/min}$, puis le retrouver par le calcul.
+  \item Résoudre $N_s(Z_2) \leq 250$. Que signifie ce résultat pour le choix de la roue ?
+  \item Quelle roue donne exactement $N_s = 375\,\mathrm{tr/min}$ ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 12 -- Réducteur à deux étages \hfill \etoiles{2}}
+Un moteur à $N_e = 1500\,\mathrm{tr/min}$ entraîne un réducteur à deux étages. Étage 1 : pignon $Z_1 = 20$, roue $Z_2 = 60$. Étage 2 : pignon $Z_3 = 18$ (monté sur l'arbre de la roue $Z_2$), roue $Z_4 = 72$.
+\begin{enumerate}[label=\alph*)]
+  \item Calculer la fréquence de rotation $N_i$ de l'arbre intermédiaire, puis la fréquence de sortie $N_s$.
+  \item Calculer le rapport de transmission global $\dfrac{N_s}{N_e}$. L'arbre de sortie tourne-t-il dans le sens du moteur ou en sens inverse ?
+  \item Donner $N_e$, $N_i$ et $N_s$ en Hz.
+  \item Calculer la fréquence d'engrènement de chaque étage. Vérifier avec les deux roues de l'étage 2.
+  \item On veut $N_s = 100\,\mathrm{tr/min}$ en changeant uniquement la roue $Z_4$. Quel nombre de dents faut-il ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 13 -- Entraxe imposé : choix des nombres de dents \hfill \etoiles{3}}
+Un carter impose l'entraxe $a = 90\,\mathrm{mm}$ pour un engrenage de module $m = 2\,\mathrm{mm}$. On note $Z_1$ le nombre de dents du pignon et $Z_2$ celui de la roue.
+\begin{enumerate}[label=\alph*)]
+  \item Montrer que $Z_1 + Z_2 = 90$. En déduire que le rapport $r = \dfrac{Z_1}{Z_2}$ s'écrit $r(Z_1) = \dfrac{Z_1}{90 - Z_1}$. Quel est le domaine de définition de $r$ ?
+  \item Déterminer $Z_1$ et $Z_2$ pour obtenir exactement $r = \dfrac{1}{4}$.
+  \item Résoudre $r(Z_1) \leq \dfrac{1}{2}$ sur le domaine de $r$.
+  \item On souhaite $r = 0{,}3$. Résoudre $r(Z_1) = 0{,}3$. Le résultat n'étant pas entier, comparer $r(20)$, $r(21)$ et $r(22)$ et choisir le couple $(Z_1\,;\,Z_2)$ le plus proche de $0{,}3$. Quelle fréquence de sortie obtient-on avec $N_e = 1500\,\mathrm{tr/min}$ ?
+  \item Pour éviter l'interférence de taillage, on impose $Z_1 \geq 17$. Avec la condition $r \leq \dfrac{1}{2}$, combien de couples $(Z_1\,;\,Z_2)$ sont possibles ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 14 -- Moteur et réducteur : puissance maximale \hfill \etoiles{3}}
+La caractéristique d'un moteur donne son couple en fonction de sa vitesse angulaire $\omega$ (en rad/s) : $C(\omega) = 8\left(1 - \dfrac{\omega}{100\pi}\right)$ en N$\cdot$m, pour $0 \leq \omega \leq 100\pi$. La puissance mécanique est $P(\omega) = C(\omega)\,\omega$ (en W).
+\begin{enumerate}[label=\alph*)]
+  \item Montrer que $P(\omega) = 8\,\omega - \dfrac{2}{25\pi}\,\omega^2$.
+  \item Déterminer la vitesse angulaire $\omega_{\mathrm{opt}}$ qui maximise la puissance, la puissance maximale (valeur exacte puis approchée) et la fréquence de rotation correspondante en tr/min.
+  \item Ce moteur fonctionne à $\omega_{\mathrm{opt}}$ et entraîne un pignon de $Z_1 = 20$ dents. La charge doit tourner à $300\,\mathrm{tr/min}$. Quel nombre de dents $Z_2$ faut-il ? Quel est l'entraxe pour $m = 2\,\mathrm{mm}$ ?
+  \item Calculer le couple moteur à $\omega_{\mathrm{opt}}$, puis le couple disponible sur l'arbre de sortie (pertes négligées : la puissance se conserve).
+\end{enumerate}
+\end{exo}
+
+% ============================================================
+\clearpage
+\section{Partie D -- Logarithme et exponentielle \hfill {\normalsize\color{uimmred}[S01]\,[C03]\,[C04]}}
+
+\begin{exo}{Exercice 15 -- Équations et propriétés de $\ln$ et $\exp$ \hfill \etoiles{1}}
+Résoudre dans $\mathbb{R}$ :
+\begin{enumerate}[label=\alph*)]
+  \item $e^{2x} = 9$
+  \item $\ln(3x - 1) = 2$
+  \item $e^{2x} - 4e^x + 3 = 0$ (poser $X = e^x$)
+  \item $\ln(x) + \ln(x - 2) = \ln(3)$
+\end{enumerate}
+Simplifier :
+\begin{enumerate}[label=\alph*), resume]
+  \item $\ln 8 - \ln 2$ \qquad f) $\ln(e^3) + e^{\ln 5}$ \qquad g) $\ln\!\left(\dfrac{1}{e^2}\right)$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 16 -- Charge d'un condensateur \hfill \etoiles{2}}
+La tension d'un condensateur en charge vaut $u(t) = 10\,(1 - e^{-t/0{,}2})$ ($u$ en V, $t$ en s).
+\begin{enumerate}[label=\alph*)]
+  \item Calculer $u(0)$ et la limite de $u$ en $+\infty$.
+  \item À quel instant la tension atteint-elle $8\,\mathrm{V}$ ?
+  \item Calculer $u(0{,}2)$. Quel pourcentage de la valeur finale cela représente-t-il ?
+  \item À quel instant la tension atteint-elle $99\,\%$ de sa valeur finale ? Exprimer ce temps en fonction de la constante de temps $\tau = 0{,}2\,\mathrm{s}$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 17 -- Échauffement d'un réducteur \hfill \etoiles{2}}
+Après le démarrage à froid d'un réducteur, la température de son carter (en $^{\circ}$C) est $T(t) = 20 + 60\,(1 - e^{-t/900})$, où $t$ est en secondes. Sa courbe est tracée ci-dessous ; la droite en pointillés est une asymptote.
+\begin{figbloc}
+\begin{tikzpicture}
+\begin{axis}[uimmplot, width=0.8\linewidth, height=5cm,
+  xlabel={$t$ (s)}, ylabel={$T$ ($^{\circ}$C)},
+  xmin=0, xmax=3600, ymin=15, ymax=85,
+  xtick={0,600,...,3600}, ytick={20,30,...,80}, minor tick num=0, samples=80]
+\addplot[uimmblue, very thick, domain=0:3600]{20+60*(1-exp(-x/900))};
+\addplot[uimmred, dashed, domain=0:3600]{80};
+\end{axis}
+\end{tikzpicture}
+\end{figbloc}
+\begin{enumerate}[label=\alph*)]
+  \item Calculer $T(0)$ et la limite de $T$ en $+\infty$. La température peut-elle atteindre $80\,^{\circ}$C ? Justifier.
+  \item Lire sur la courbe l'instant où $T = 60\,^{\circ}$C, puis le calculer.
+  \item À quel instant la température atteint-elle $70\,^{\circ}$C ? Donner la réponse en secondes, puis en minutes.
+  \item Une alarme se déclenche à $75\,^{\circ}$C. Au bout de combien de temps (en minutes) ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 18 -- Courroie et poulie \hfill \etoiles{2}}
+Pour une courroie qui s'enroule sur une poulie, les tensions des deux brins vérifient $\dfrac{T_1}{T_2} = e^{f\theta}$, où $f$ est le coefficient de frottement et $\theta$ l'angle d'enroulement (en rad). On prend $f = 0{,}35$.
+\begin{enumerate}[label=\alph*)]
+  \item Pour $\theta = \pi$ (enroulement de $180^{\circ}$) et $T_2 = 200\,\mathrm{N}$, calculer $T_1$, puis l'effort transmis $T_1 - T_2$.
+  \item Quel angle d'enroulement faut-il pour obtenir $\dfrac{T_1}{T_2} = 4$ ? Donner le résultat en radians, puis en degrés.
+  \item Un essai donne $\dfrac{T_1}{T_2} = 2{,}5$ pour $\theta = 150^{\circ}$. Retrouver le coefficient de frottement $f$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 19 -- Durée de vie d'un outil (loi de Taylor) \hfill \etoiles{3}}
+En usinage, la vitesse de coupe $V$ (en m/min) et la durée de vie de l'outil $T$ (en min) vérifient la loi de Taylor $V\,T^{\,n} = C$, où $n$ et $C$ sont deux constantes. Deux essais donnent : $V_1 = 200\,\mathrm{m/min}$ pour $T_1 = 5\,\mathrm{min}$, et $V_2 = 100\,\mathrm{m/min}$ pour $T_2 = 80\,\mathrm{min}$.
+\begin{enumerate}[label=\alph*)]
+  \item En passant aux logarithmes, montrer que $n = \dfrac{\ln(V_1/V_2)}{\ln(T_2/T_1)}$. Calculer $n$.
+  \item Calculer $C$ (valeur approchée).
+  \item Quelle est la durée de vie de l'outil à $V = 150\,\mathrm{m/min}$ ?
+  \item Quelle vitesse de coupe permet d'obtenir une durée de vie de $30\,\mathrm{min}$ ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 20 -- Amortissement d'une vibration \hfill \etoiles{2}}
+Sur le signal d'un capteur de vibrations, deux crêtes successives ont pour amplitudes $8{,}0\,\mathrm{mm}$ puis $6{,}4\,\mathrm{mm}$, séparées de $0{,}25\,\mathrm{s}$. L'enveloppe du signal décroît selon $A(t) = A_0\,e^{-\lambda t}$ ($\lambda > 0$, $t$ en s).
+\begin{enumerate}[label=\alph*)]
+  \item Montrer que $\dfrac{6{,}4}{8{,}0} = e^{-0{,}25\,\lambda}$.
+  \item En déduire $\lambda$ (valeur approchée en $\mathrm{s}^{-1}$).
+  \item Au bout de combien de temps l'amplitude des crêtes, partie de $8{,}0\,\mathrm{mm}$, est-elle inférieure à $1\,\mathrm{mm}$ ?
+\end{enumerate}
+\end{exo}
+
+% ============================================================
+\clearpage
+\section{Partie E -- Fonctions circulaires et arctangente \hfill {\normalsize\color{uimmred}[S02]\,[C01]\,[C02]\,[C03]}}
+
+\subsection*{Rappel : le cercle trigonométrique}
+
+\begin{retenir}[-- Le cercle trigonométrique]
+Le cercle de centre $O$ et de rayon $1$ se parcourt dans le sens direct (sens inverse des aiguilles d'une montre) à partir du point $(1\,;\,0)$. À l'angle $x$ (en radians) correspond le point $M(x) = (\cos x\,;\,\sin x)$. Conversion : $180^{\circ} = \pi\,\mathrm{rad}$, donc $x_{\mathrm{rad}} = x_{\mathrm{deg}} \times \dfrac{\pi}{180}$.
+\end{retenir}
+
+\begin{figbloc}
+\begin{tikzpicture}[font=\small]
+\def\R{3.8}
+\fill[uimmlightblue!60] (0,0) circle (\R);
+\draw[-{Stealth}, uimmgray] (-\R-0.2,0) -- (\R+0.25,0);
+\draw[-{Stealth}, uimmgray] (0,-\R-0.2) -- (0,\R+0.25);
+\draw[uimmblue, very thick] (0,0) circle (\R);
+\foreach \a/\rad in {0/{0},30/{\dfrac{\pi}{6}},45/{\dfrac{\pi}{4}},60/{\dfrac{\pi}{3}},90/{\dfrac{\pi}{2}},120/{\dfrac{2\pi}{3}},135/{\dfrac{3\pi}{4}},150/{\dfrac{5\pi}{6}},180/{\pi},210/{\dfrac{7\pi}{6}},225/{\dfrac{5\pi}{4}},240/{\dfrac{4\pi}{3}},270/{\dfrac{3\pi}{2}},300/{\dfrac{5\pi}{3}},315/{\dfrac{7\pi}{4}},330/{\dfrac{11\pi}{6}}}{
+  \fill[uimmred] (\a:\R) circle (2pt);
+  \node[align=center, font=\small, text=uimmblue, inner sep=1pt] at (\a:{\R+0.75}) {$\rad$\\[3pt]{\scriptsize\color{uimmgray}$\a^\circ$}};
+}
+\foreach \a in {30,45,60}{
+  \draw[uimmgray!60, thin] (0,0) -- (\a:\R);
+  \draw[uimmred!70, dashed, thin] (\a:\R) -- ({\R*cos(\a)},0);
+  \draw[uimmred!70, dashed, thin] (\a:\R) -- (0,{\R*sin(\a)});
+}
+\node[font=\scriptsize, text=uimmred, anchor=north] at ({\R*cos(60)},-0.03) {$1/2$};
+\node[font=\scriptsize, text=uimmred, anchor=north] at ({\R*cos(45)},-0.36) {$\sqrt2/2$};
+\node[font=\scriptsize, text=uimmred, anchor=north] at ({\R*cos(30)},-0.03) {$\sqrt3/2$};
+\node[font=\scriptsize, text=uimmred, anchor=east] at (-0.04,{\R*sin(30)}) {$1/2$};
+\node[font=\scriptsize, text=uimmred, anchor=east] at (-0.04,{\R*sin(45)}) {$\sqrt2/2$};
+\node[font=\scriptsize, text=uimmred, anchor=east] at (-0.04,{\R*sin(60)}) {$\sqrt3/2$};
+\end{tikzpicture}
+
+{\footnotesize\textit{L'abscisse d'un point du cercle est $\cos x$, son ordonnée est $\sin x$ (valeurs lues en rouge pour le premier quadrant).}}
+\end{figbloc}
+
+\begin{center}
+\renewcommand{\arraystretch}{2.1}
+\rowcolors{2}{uimmlightblue!30}{white}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\rowcolor{uimmblue}
+\textcolor{white}{$x$} & \textcolor{white}{$0$} & \textcolor{white}{$\pi/6$} & \textcolor{white}{$\pi/4$} & \textcolor{white}{$\pi/3$} & \textcolor{white}{$\pi/2$} \\
+\hline
+$\cos x$ & $1$ & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{1}{2}$ & $0$ \\
+\hline
+$\sin x$ & $0$ & $\dfrac{1}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{\sqrt{3}}{2}$ & $1$ \\
+\hline
+$\tan x$ & $0$ & $\dfrac{\sqrt{3}}{3}$ & $1$ & $\sqrt{3}$ & non définie \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{theoreme}[-- Angles associés (symétries du cercle)]
+\begin{minipage}[c]{0.50\linewidth}
+\centering
+\begin{tikzpicture}[font=\small]
+\def\R{1.9} \def\A{30}
+\fill[uimmlightblue!60] (0,0) circle (\R);
+\draw[-{Stealth}, uimmgray] (-\R-0.2,0) -- (\R+0.25,0);
+\draw[-{Stealth}, uimmgray] (0,-\R-0.2) -- (0,\R+0.25);
+\draw[uimmblue, very thick] (0,0) circle (\R);
+\draw[uimmred!70, dashed] (\A:\R) -- (180-\A:\R) -- (180+\A:\R) -- (-\A:\R) -- cycle;
+\fill[uimmred] (\A:\R) circle (2pt) (180-\A:\R) circle (2pt) (180+\A:\R) circle (2pt) (-\A:\R) circle (2pt);
+\node[anchor=west, font=\scriptsize, text=uimmblue] at (\A:\R+0.1) {$M(x)$};
+\node[anchor=east, font=\scriptsize, text=uimmblue] at (180-\A:\R+0.1) {$M(\pi-x)$};
+\node[anchor=east, font=\scriptsize, text=uimmblue] at (180+\A:\R+0.1) {$M(\pi+x)$};
+\node[anchor=west, font=\scriptsize, text=uimmblue] at (-\A:\R+0.1) {$M(-x)$};
+\draw[uimmblue, thick, -{Stealth}] (0.9,0) arc (0:\A:0.9);
+\node[font=\scriptsize, text=uimmblue] at (15:1.2) {$x$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}
+\renewcommand{\arraystretch}{1.5}
+$\begin{array}{ll}
+\cos(-x) = \cos x & \sin(-x) = -\sin x\\
+\cos(\pi - x) = -\cos x & \sin(\pi - x) = \sin x\\
+\cos(\pi + x) = -\cos x & \sin(\pi + x) = -\sin x
+\end{array}$
+
+\smallskip
+Les angles $x$ et $x + 2k\pi$ ($k \in \mathbb{Z}$) donnent le même point.
+\end{minipage}
+\end{theoreme}
+
+\begin{methode}[-- Résoudre $\cos x = a$ ou $\sin x = a$ avec le cercle]
+\begin{enumerate}[leftmargin=14pt, label=\arabic*.]
+  \item Trouver dans le tableau l'angle de référence $\alpha \in \left[0\,;\,\frac{\pi}{2}\right]$ dont le cosinus ou le sinus vaut $|a|$.
+  \item Sur le cercle, repérer les deux points qui ont la même abscisse (pour $\cos$) ou la même ordonnée (pour $\sin$) que $a$ : ils sont symétriques l'un de l'autre.
+  \item Lire leurs angles dans l'intervalle demandé. Dans $\mathbb{R}$, ajouter $2k\pi$.
+\end{enumerate}
+\textit{Exemple :} $\sin x = -\dfrac{1}{2}$ sur $[0\,;\,2\pi[$. L'angle de référence est $\dfrac{\pi}{6}$. Le sinus est négatif : points sous l'axe horizontal, d'angles $\pi + \dfrac{\pi}{6} = \dfrac{7\pi}{6}$ et $2\pi - \dfrac{\pi}{6} = \dfrac{11\pi}{6}$.
+\end{methode}
+
+\begin{retenir}[-- Fréquence de rotation et arctangente]
+Pour un solide qui tourne à $N$ tr/min : $f = \dfrac{N}{60}$ (Hz), $T = \dfrac{1}{f}$ (s), $\omega = 2\pi f = \dfrac{\pi N}{30}$ (rad/s). Un point à la distance $R$ de l'axe, repéré par l'angle $\omega t$ à partir de l'horizontale, a pour hauteur $y(t) = R \sin(\omega t)$.\\
+$\arctan y$ est l'angle de $\left]-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right[$ dont la tangente vaut $y$. Attention : si le point du cercle est dans le demi-plan de gauche ($\cos < 0$), l'angle cherché est $\arctan\!\left(\dfrac{\sin}{\cos}\right) + \pi$ (à $2\pi$ près).
+\end{retenir}
+
+\begin{exo}{Exercice 21 -- Lire le cercle \hfill \etoiles{1}}
+\begin{enumerate}[label=\alph*)]
+  \item Compléter le tableau avec des valeurs exactes (utiliser le cercle et les angles associés).
+\end{enumerate}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{uimmlightblue}
+$x$ & $\dfrac{2\pi}{3}$ & $\dfrac{3\pi}{4}$ & $\dfrac{5\pi}{6}$ & $\dfrac{7\pi}{6}$ & $\dfrac{5\pi}{4}$ & $\dfrac{5\pi}{3}$ & $\dfrac{7\pi}{4}$ & $-\dfrac{\pi}{3}$ \\
+\hline
+$\cos x$ & \blankc & \blankc & \blankc & \blankc & \blankc & \blankc & \blankc & \blankc \\
+\hline
+$\sin x$ & \blankc & \blankc & \blankc & \blankc & \blankc & \blankc & \blankc & \blankc \\
+\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=\alph*)]
+  \setcounter{enumi}{1}
+  \item Convertir en radians (fractions de $\pi$) : $45^{\circ}$, $120^{\circ}$, $210^{\circ}$, $330^{\circ}$. Convertir en degrés : $\dfrac{5\pi}{6}$, $\dfrac{7\pi}{4}$, $\dfrac{\pi}{12}$.
+  \item Calculer $\arctan(1)$, $\arctan(\sqrt{3})$ et $\arctan\!\left(-\dfrac{1}{\sqrt{3}}\right)$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 22 -- Équations trigonométriques \hfill \etoiles{2}}
+Résoudre :
+\begin{enumerate}[label=\alph*)]
+  \item $\cos x = -\dfrac{1}{2}$ sur $[0\,;\,2\pi[$
+  \item $\sin x = -\dfrac{\sqrt{3}}{2}$ sur $[0\,;\,2\pi[$
+  \item $2\cos x - \sqrt{2} = 0$ sur $[-\pi\,;\,\pi]$
+  \item $\sin x = \dfrac{1}{2}$ dans $\mathbb{R}$
+  \item $2\sin^2 x - \sin x - 1 = 0$ sur $[0\,;\,2\pi[$ (poser $X = \sin x$)
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 23 -- Fréquence de rotation et pas angulaire d'une roue \hfill \etoiles{2}}
+\begin{enumerate}[label=\alph*)]
+  \item Un moteur tourne à $N = 1500\,\mathrm{tr/min}$. Calculer sa fréquence $f$ (Hz), sa période $T$ (s) et sa vitesse angulaire $\omega$ (valeur exacte puis approchée en rad/s).
+\end{enumerate}
+Une roue dentée de $Z = 24$ dents tourne à $N = 300\,\mathrm{tr/min}$.
+\begin{enumerate}[label=\alph*)]
+  \setcounter{enumi}{1}
+  \item Calculer l'angle entre deux dents consécutives, en radians (fraction de $\pi$) puis en degrés.
+  \item Calculer la durée entre le passage de deux dents consécutives (en ms), puis la fréquence d'engrènement $f_e$.
+  \item En $0{,}05\,\mathrm{s}$, quel angle la roue parcourt-elle (en rad, puis en degrés) ? Combien de dents ont défilé ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 24 -- Point d'une roue en rotation \hfill \etoiles{2}}
+Un goujon est fixé sur la jante d'une roue de rayon $R = 60\,\mathrm{mm}$, qui tourne à $N = 150\,\mathrm{tr/min}$. À $t = 0$, le goujon est sur l'horizontale passant par le centre. Sa hauteur par rapport à cette horizontale est $y(t) = 60\sin(5\pi t)$ (en mm, $t$ en s).
+\begin{enumerate}[label=\alph*)]
+  \item Vérifier que la vitesse angulaire vaut $5\pi\,\mathrm{rad/s}$. Donner la période $T$ et la fréquence $f$.
+  \item Calculer $y(0{,}05)$ (valeur exacte, puis approchée).
+  \item À quels instants de $[0\,;\,T[$ le goujon est-il à $+30\,\mathrm{mm}$ ? À $-30\,\mathrm{mm}$ ?
+  \item À quel instant de $[0\,;\,T[$ atteint-il sa hauteur maximale ? Que vaut-elle ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 25 -- Capteur d'angle de type résolveur \hfill \etoiles{3}}
+Un résolveur délivre deux tensions qui dépendent de l'angle $\theta$ de l'arbre : $V_s = V_0\sin\theta$ et $V_c = V_0\cos\theta$, avec $V_0 = 10\,\mathrm{V}$. Pour retrouver $\theta$, le système calcule $\arctan\!\left(\dfrac{V_s}{V_c}\right)$.
+\begin{enumerate}[label=\alph*)]
+  \item Calculer $V_s$ et $V_c$ pour $\theta = \dfrac{\pi}{3}$.
+  \item On mesure $V_s = 5\,\mathrm{V}$ et $V_c = 5\sqrt{3}\,\mathrm{V}$. Déterminer $\theta$.
+  \item On mesure $V_s = 5\,\mathrm{V}$ et $V_c = -5\sqrt{3}\,\mathrm{V}$. Calculer $\arctan\!\left(\dfrac{V_s}{V_c}\right)$. Cette valeur est-elle l'angle de l'arbre ? Placer le point sur le cercle et en déduire $\theta \in [0\,;\,2\pi[$.
+  \item Même question pour $V_s = V_c = -5\sqrt{2}\,\mathrm{V}$.
+  \item Énoncer une règle qui donne $\theta$ à partir de $\arctan\!\left(\dfrac{V_s}{V_c}\right)$ selon le signe de $V_c$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Exercice 26 -- Arctangente en atelier \hfill \etoiles{2}}
+\begin{enumerate}[label=\alph*)]
+  \item Une bobine de résistance $R = 20\,\Omega$ et d'inductance $L = 0{,}1\,\mathrm{H}$ est alimentée à $f = 50\,\mathrm{Hz}$. Calculer sa réactance $X = L\,\omega$ avec $\omega = 2\pi f$, puis son déphasage $\varphi = \arctan\!\left(\dfrac{X}{R}\right)$ en radians et en degrés.
+  \item En tournage conique, le demi-angle $\alpha$ du cône vérifie $\tan\alpha = \dfrac{D - d}{2L}$. Calculer $\alpha$ pour $D = 44\,\mathrm{mm}$, $d = 36\,\mathrm{mm}$ et $L = 40\,\mathrm{mm}$.
+  \item On veut un cône de demi-angle $15^{\circ}$ sur $L = 40\,\mathrm{mm}$ avec $d = 30\,\mathrm{mm}$. Calculer le grand diamètre $D$.
+  \item Un convoyeur monte de $1{,}2\,\mathrm{m}$ sur une longueur horizontale de $5\,\mathrm{m}$. Calculer son angle avec l'horizontale (en degrés, au dixième) et sa pente en pourcentage.
+\end{enumerate}
+\end{exo}
+
+% ============================================================
+\clearpage
+\section{Partie F -- Synthèse \hfill {\normalsize\color{uimmred}[S01]\,[C02]\,[C03]}}
+
+\begin{exo}{Exercice 27 -- Démarrage d'un convoyeur \hfill \etoiles{3}}
+Au démarrage d'un convoyeur, la fréquence de rotation du moteur est $N_m(t) = 1500\,(1 - e^{-t/0{,}8})$ (en tr/min, $t$ en s). Un réducteur à un étage (pignon $Z_1 = 20$ dents, roue $Z_2 = 100$ dents) entraîne un tambour de rayon $R = 0{,}05\,\mathrm{m}$ monté sur l'arbre de la roue.
+\begin{enumerate}[label=\alph*)]
+  \item Montrer que la fréquence de rotation du tambour est $N_s(t) = 300\,(1 - e^{-t/0{,}8})$. Quelle est sa valeur en régime établi ?
+  \item À quel instant le tambour atteint-il $270\,\mathrm{tr/min}$ ($90\,\%$ du régime établi) ?
+  \item Quelle est alors la fréquence d'engrènement du réducteur ?
+  \item La vitesse linéaire de la bande est $v = \omega_s\,R$. Calculer $v$ en régime établi (valeur exacte puis approchée en m/s).
+  \item À quel instant la bande atteint-elle $1{,}2\,\mathrm{m/s}$ ?
+\end{enumerate}
+\end{exo}
+
+\end{document}

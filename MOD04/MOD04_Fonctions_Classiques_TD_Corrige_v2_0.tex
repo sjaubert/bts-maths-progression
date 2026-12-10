@@ -1,0 +1,489 @@
+% ============================================================
+% Corrigé du TD : Fonctions classiques d'une variable réelle (version 2.0)
+% Pôle Formation UIMM - CVDL - BTS Industriel - S. JAUBERT
+% Document formateur - corrigé détaillé avec sources (P1 cours, P2 TD)
+% ============================================================
+\documentclass[a4paper,11pt]{article}
+
+% ----- Encodage et langue -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% babel-french est absent sur certains postes (ex. sj-cfai03) : chargement conditionnel.
+% Sans lui, la typographie française est écrite à la main : «~texte~», ~: ~; ~? ~!
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+
+\AtBeginDocument{\renewcommand{\contentsname}{Table des matières}}
+
+% ----- Polices sans-serif -----
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ----- Mise en page -----
+\usepackage[top=3cm, bottom=2.5cm, left=2cm, right=2cm, headheight=2cm]{geometry}
+\usepackage{needspace}
+
+% ----- Mathématiques -----
+\usepackage{amsmath,amssymb,amsfonts}
+
+% ----- Graphiques et couleurs -----
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, mindmap, positioning}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+
+% ----- Boîtes colorées -----
+\usepackage[most]{tcolorbox}
+
+% ----- En-tête et pied de page -----
+\usepackage{fancyhdr}
+
+% ----- Hyperliens -----
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=uimmblue, urlcolor=uimmblue}
+
+% ----- Listes et tableaux -----
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+
+% ============================================================
+% CHARTE GRAPHIQUE UIMM
+% ============================================================
+\definecolor{uimmblue}{HTML}{005C85}
+\definecolor{uimmred}{HTML}{D31326}
+\definecolor{uimmlightblue}{HTML}{E8F1F8}
+\definecolor{uimmgray}{HTML}{333333}
+\definecolor{uimmlightgray}{HTML}{F5F5F5}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\LARGE\bfseries\color{uimmblue}}
+  {\thesection.}{0.5em}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.5pt]}]
+\titleformat{\subsection}
+  {\Large\bfseries\color{uimmblue}}
+  {\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}
+  {\large\bfseries\color{uimmblue!80!black}}
+  {\thesubsubsection.}{0.5em}{}
+
+\setlist[itemize,1]{label={\color{uimmblue}\textbullet}}
+\setlist[itemize,2]{label={\color{uimmblue}--}}
+\setlist[enumerate,1]{label={\color{uimmblue}\textbf{\arabic*.}}}
+
+% ============================================================
+% BOÎTES TCOLORBOX
+% ============================================================
+\tcbset{boxstyle/.style={boxrule=1pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=10pt, after skip=10pt, fonttitle=\bfseries\color{white}, coltitle=white}}
+
+\newtcolorbox{definition}[1][]{boxstyle,
+  colback=uimmlightblue, colframe=uimmblue, title={\textsf{Définition}~#1}}
+
+\newtcolorbox{theoreme}[1][]{boxstyle,
+  colback=uimmlightblue!50, colframe=uimmblue!80!black, boxrule=1.2pt,
+  title={\textsf{Théorème / Propriété}~#1}}
+
+\newtcolorbox{retenir}[1][]{boxstyle,
+  colback=uimmlightblue!60, colframe=uimmblue, boxrule=1.4pt,
+  title={\textsf{À retenir}~#1}}
+
+\newtcolorbox{methode}[1][]{boxstyle,
+  colback=green!5, colframe=green!50!black, title={\textsf{Méthode}~#1}}
+
+\newtcolorbox{exemple}[1][]{boxstyle,
+  colback=orange!5, colframe=orange!70!black, title={\textsf{Exemple}~#1}}
+
+\newtcolorbox{activite}[1][]{boxstyle,
+  colback=white, colframe=uimmblue!70!black, boxrule=1.4pt,
+  title={\textsf{Activité}~#1}}
+
+\newtcolorbox{remarque}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, fonttitle=\bfseries,
+  coltitle=white, title={\textsf{Remarque}~#1}}
+
+\newtcolorbox{appliindus}[1][]{boxstyle,
+  colback=uimmred!5, colframe=uimmred!80!black, boxrule=1.2pt, arc=4pt,
+  title={\textsf{$\triangleright$ Application industrielle}~#1}}
+
+\newtcolorbox{piege}[1][]{boxstyle,
+  colback=red!4, colframe=red!60!black, title={\textsf{$\bigtriangleup$ Erreur fréquente}~#1}}
+
+\newtcolorbox{avalider}[1][]{boxstyle,
+  colback=yellow!14, colframe=uimmred!85!black, boxrule=1.2pt, arc=4pt, sharp corners=south,
+  title={\textsf{$\bigstar$ Proposition à valider par le formateur}~#1}}
+
+\newtcolorbox{exo}[1]{boxstyle,
+  colback=white, colframe=uimmblue, arc=2pt, boxrule=1pt, top=5pt, bottom=8pt, before skip=10pt, after skip=8pt,
+  title={#1}}
+
+\newtcolorbox{consigne}{
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+\newtcolorbox{objectifs}[1][]{boxstyle,
+  colback=uimmlightblue!35, colframe=uimmblue, boxrule=1.2pt,
+  title={\textsf{Ce que tu sauras faire à la fin}~#1}}
+
+\newtcolorbox{tableronde}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray!80, boxrule=1pt,
+  title={\textsf{Table ronde~: trois métiers, une même idée}~#1}}
+
+% Figure + légende insécables
+\newenvironment{figbloc}{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\vspace{4pt}}
+
+% Cellule vide à remplir (tableaux d'activité)
+\newcommand{\blank}{\rule{0pt}{1.1em}\hspace{1.6cm}}
+
+% ============================================================
+% EN-TÊTE / PIED DE PAGE
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyhead[L]{\raisebox{-0.5\height}{\includegraphics[height=1.5cm]{logo_uimm_placeholder.jpg}}}
+\fancyhead[C]{%
+  \begin{minipage}{8cm}\centering
+    {\small\color{uimmblue}\textbf{Pôle Formation UIMM - CVDL}}\\
+    {\footnotesize\color{uimmgray} BTS Industriel -- Mathématiques}
+  \end{minipage}}
+\fancyhead[R]{{\small\color{uimmblue}\textbf{MOD04 -- TD corrigé}}}
+\fancyfoot[C]{%
+  {\color{uimmblue}\rule{\textwidth}{1pt}}\\[2pt]
+  {\footnotesize\color{uimmgray} Pôle Formation UIMM -- Centre-Val de Loire \hfill S. JAUBERT \hfill \thepage}\\[1pt]
+  {\scriptsize\color{uimmgray}\texttt{000 BTS progression\textbackslash{}MOD04\textbackslash{}MOD04\_Fonctions\_Classiques\_TD\_Corrige\_v2\_0.pdf}}}
+
+% ============================================================
+% STYLES DE GRAPHIQUES (pgfplots)
+% ============================================================
+\pgfplotsset{
+  uimmplot/.style={
+    width=\linewidth, height=6.2cm,
+    axis lines=left, grid=both, grid style={uimmlightblue!90!black, very thin},
+    tick style={uimmgray}, every axis label/.style={font=\small\color{uimmblue}},
+    tick label style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=uimmgray!40, fill=white, fill opacity=0.9, text opacity=1},
+    /pgf/number format/use comma, clip=true}
+}
+
+\titleformat{\section}{\Large\bfseries\color{uimmblue}}{}{0pt}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.2pt]}]
+\newcommand{\src}[1]{\par\vspace{2pt}\hfill{\footnotesize\color{uimmgray}\textit{Source : #1}}}
+\newcommand{\rep}[1]{\textbf{\color{uimmblue}#1}}
+\newcommand{\repm}[1]{\ensuremath{\color{uimmblue}#1}}
+\newcommand{\vbar}{\ensuremath{\|}}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=uimmblue, colframe=uimmblue, sharp corners, boxrule=0pt,
+  left=14pt, right=14pt, top=10pt, bottom=10pt]
+{\color{white}\LARGE\bfseries Corrigé -- TD Fonctions classiques}\\[4pt]
+{\color{white}\large MOD04 -- TD approfondi v2.0 (document formateur)}
+\end{tcolorbox}
+
+\vspace{4pt}
+\begin{remarque}[-- Comment lire les sources]
+Chaque réponse renvoie à la pièce du dossier remis aux stagiaires et à la page.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\bfseries\color{uimmblue}}l@{\hspace{12pt}}l@{}}
+P1 & Cours « MOD04 Fonctions classiques » (v1.1, page de garde + 11 pages) \\
+P2 & TD « Fonctions classiques » (v2.0, 12 pages) \\
+\end{tabular}
+\end{center}
+Les numéros de page sont ceux imprimés en bas de page (la page de garde du cours n'est pas numérotée). Les formules d'engrenages, de courroie et de loi de Taylor ne figurent pas dans le cours : elles sont données dans les rappels et les énoncés du TD (P2). Les données industrielles sont illustratives. Les valeurs approchées sont arrondies à $10^{-3}$ près, sauf indication contraire.
+\end{remarque}
+
+% ============================================================
+\section{Partie A -- Fonctions quadratiques}
+
+\begin{exo}{Exercice 1 -- Forme canonique, racines, signe}
+\textbf{a)} Pour $f(x) = x^2 - 6x + 5$ : $\alpha = \dfrac{6}{2} = 3$ et $\beta = f(3) = 9 - 18 + 5 = -4$. \rep{Sommet $S(3\,;\,-4)$, forme canonique $f(x) = (x-3)^2 - 4$.} $\Delta = 36 - 20 = 16$, donc $x = \dfrac{6 \pm 4}{2}$. \rep{Racines $1$ et $5$, $f(x) = (x-1)(x-5)$.}\\[7pt]
+\textbf{b)}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\infty$ & & $1$ & & $5$ & & $+\infty$ \\ \hline
+$f(x)$ & & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}
+\end{center}
+\rep{$f(x) > 0$ sur $]-\infty\,;\,1[\,\cup\,]5\,;\,+\infty[$, $f(x) < 0$ sur $]1\,;\,5[$.}\\[7pt]
+\textbf{c)} Pour $g(x) = -2x^2 + 12x - 10$ : $\alpha = \dfrac{-12}{-4} = 3$ et $\beta = g(3) = -18 + 36 - 10 = 8$. \rep{Sommet $S(3\,;\,8)$.} Comme $a = -2 < 0$, \rep{$g$ croît sur $]-\infty\,;\,3]$, puis décroît sur $[3\,;\,+\infty[$ : maximum $8$ atteint en $x = 3$.}
+\src{P1 §2.1 théorèmes « Forme canonique » et « Variations et signe », exemple « Étude complète », p. 4 ; énoncé P2 p. 1}
+\end{exo}
+
+\begin{exo}{Exercice 2 -- Zone de stockage clôturée}
+\textbf{a)} Le grillage couvre deux largeurs et une longueur : $2x + L = 40$, donc \rep{$L = 40 - 2x$} et \rep{$A(x) = x(40 - 2x) = -2x^2 + 40x$}. On a $x > 0$ et $L > 0$, soit \rep{$x \in\, ]0\,;\,20[$}.\\[7pt]
+\textbf{b)} $a = -2 < 0$, donc le maximum est au sommet : $\alpha = \dfrac{-40}{-4} = 10$ et $A(10) = -200 + 400 = 200$. \rep{Largeur $10\,\mathrm{m}$ (donc $L = 20\,\mathrm{m}$), aire maximale $200\,\mathrm{m}^2$.}\\[7pt]
+\textbf{c)} $-2x^2 + 40x \geq 150 \iff x^2 - 20x + 75 \leq 0$. $\Delta = 400 - 300 = 100$, racines $\dfrac{20 \pm 10}{2} = 5$ et $15$. Le trinôme est négatif entre les racines : \rep{$x \in [5\,;\,15]$}.
+\src{P1 §2.1 théorème « Variations et signe », p. 4 ; énoncé P2 p. 1}
+\end{exo}
+
+\begin{exo}{Exercice 3 -- Puissance utile d'un générateur}
+\textbf{a)} $P(I) = E\,I - r\,I^2 = 24\,I - 0{,}6\,I^2$, soit \rep{$P(I) = -0{,}6\,I^2 + 24\,I$}.\\[7pt]
+\textbf{b)} $a = -0{,}6 < 0$ et $\alpha = \dfrac{-24}{2\times(-0{,}6)} = 20$. $P(20) = 480 - 240 = 240$. \rep{Puissance maximale $240\,\mathrm{W}$ pour $I = 20\,\mathrm{A}$.}\\[7pt]
+\textbf{c)} $-0{,}6\,I^2 + 24\,I - 180 \geq 0 \iff I^2 - 40\,I + 300 \leq 0$ (division par $-0{,}6$, le sens change). $\Delta = 1600 - 1200 = 400$, racines $\dfrac{40 \pm 20}{2} = 10$ et $30$. \rep{$I \in [10\,;\,30]$ (en A).}\\[7pt]
+\textbf{d)} $-0{,}6\,I^2 + 24\,I - 300 = 0$ a pour discriminant $\Delta = 576 - 720 = -144 < 0$. \rep{Aucune solution : $300\,\mathrm{W}$ est impossible} (le maximum est $240\,\mathrm{W}$).
+\src{P1 §2.1 théorème « Variations et signe », p. 4 ; discriminant : MOD00 ; énoncé P2 p. 1}
+\end{exo}
+
+\begin{exo}{Exercice 4 -- Bénéfice d'une série de pièces}
+\textbf{a)} $\Delta = 36 - 4\times(-0{,}01)\times(-500) = 36 - 20 = 16$. $x = \dfrac{-6 \pm 4}{-0{,}02}$, soit \rep{$x = 100$ ou $x = 500$}. Ce sont les tailles de série pour lesquelles le bénéfice est nul : à $100$ pièces l'atelier couvre ses coûts (seuil de rentabilité), à $500$ pièces le bénéfice redevient nul dans ce modèle.\\[7pt]
+\textbf{b)}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $0$ & & $100$ & & $500$ & & $600$ \\ \hline
+$B(x)$ & & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}
+\end{center}
+\rep{L'atelier gagne de l'argent pour $x \in\, ]100\,;\,500[$.}\\[7pt]
+\textbf{c)} $\alpha = \dfrac{-6}{-0{,}02} = 300$ et $B(300) = -900 + 1800 - 500 = 400$. \rep{Série de $300$ pièces, bénéfice maximal $400$~\texteuro{}.}
+\src{P1 §2.1 théorème « Variations et signe », p. 4 ; discriminant : MOD00 ; énoncé P2 p. 2}
+\end{exo}
+
+\begin{exo}{Exercice 5 -- Câble de manutention}
+\textbf{a)} $A(0\,;\,6)$ et $B(8\,;\,6)$ ont la même ordonnée : ils sont symétriques par rapport à l'axe de la parabole, qui a pour équation $x = \dfrac{0 + 8}{2} = 4$. \rep{Le sommet a pour abscisse $4$.} Son ordonnée est $5$ (point le plus bas), donc \rep{$f(x) = a(x-4)^2 + 5$}.\\[7pt]
+\textbf{b)} $f(0) = 6 \iff 16\,a + 5 = 6 \iff \repm{a = \dfrac{1}{16}}$. Développement : $f(x) = \dfrac{x^2 - 8x + 16}{16} + 5 = \dfrac{x^2}{16} - \dfrac{x}{2} + 6$. \rep{$b = -\dfrac{1}{2}$ et $c = 6$.}\\[7pt]
+\textbf{c)} $f(2) = \dfrac{(-2)^2}{16} + 5 = 0{,}25 + 5$. \rep{Hauteur $5{,}25\,\mathrm{m}$.}\\[7pt]
+\textbf{d)} $f(x) \leq 5{,}5 \iff \dfrac{(x-4)^2}{16} \leq 0{,}5 \iff (x-4)^2 \leq 8 \iff |x - 4| \leq 2\sqrt{2}$. \rep{$x \in \left[4 - 2\sqrt{2}\,;\,4 + 2\sqrt{2}\right] \approx [1{,}172\,;\,6{,}828]$ (en m).}
+\src{P1 §2.1 théorème « Forme canonique », p. 4 ; énoncé P2 p. 2}
+\end{exo}
+
+% ============================================================
+\section{Partie B -- Fractions rationnelles}
+
+\begin{exo}{Exercice 6 -- Domaine, signe, équation, inéquation}
+$f(x) = \dfrac{2x-4}{x-3}$.\\[7pt]
+\textbf{a)} $x - 3 = 0 \iff x = 3$ : \rep{$D_f = \mathbb{R}\setminus\{3\}$}. $f(x) = 0 \iff 2x - 4 = 0 \iff \repm{x = 2}$ ($2 \in D_f$).\\[7pt]
+\textbf{b)}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\infty$ & & $2$ & & $3$ & & $+\infty$ \\ \hline
+$2x - 4$ & & $-$ & $0$ & $+$ & $+$ & $+$ & \\ \hline
+$x - 3$ & & $-$ & $-$ & $-$ & $0$ & $+$ & \\ \hline
+$f(x)$ & & $+$ & $0$ & $-$ & \vbar & $+$ & \\ \hline
+\end{tabular}
+\end{center}
+\rep{$f(x) > 0$ sur $]-\infty\,;\,2[\,\cup\,]3\,;\,+\infty[$, $f(x) < 0$ sur $]2\,;\,3[$.}\\[7pt]
+\textbf{c)} $\dfrac{2x-4}{x-3} = 3 \iff 2x - 4 = 3(x - 3) \iff 2x - 4 = 3x - 9 \iff \repm{x = 5}$ ($5 \neq 3$).\\[7pt]
+\textbf{d)} $f(x) \leq 1 \iff \dfrac{2x-4}{x-3} - 1 \leq 0 \iff \dfrac{x - 1}{x - 3} \leq 0$. Le quotient est négatif entre les racines $1$ et $3$, et la valeur interdite $3$ est exclue : \rep{$x \in [1\,;\,3[$}.
+\src{P1 §2.2 méthode « Étudier une fraction rationnelle » et exemple « Domaine et signe », p. 5 ; énoncé P2 p. 2}
+\end{exo}
+
+\begin{exo}{Exercice 7 -- Vitesse moyenne d'un chariot}
+\textbf{a)} Distance totale $2d$, durée totale $\dfrac{d}{1{,}5} + \dfrac{d}{v_2}$. Donc $v_{\mathrm{moy}} = \dfrac{2d}{\dfrac{d}{1{,}5} + \dfrac{d}{v_2}} = \dfrac{2}{\dfrac{1}{1{,}5} + \dfrac{1}{v_2}} = \dfrac{2}{\dfrac{v_2 + 1{,}5}{1{,}5\,v_2}} = \repm{\dfrac{3\,v_2}{1{,}5 + v_2}}$.\\[7pt]
+\textbf{b)} $v_{\mathrm{moy}}(0{,}75) = \dfrac{2{,}25}{2{,}25} = \repm{1\,\mathrm{m/s}}$.\\[7pt]
+\textbf{c)} $\dfrac{3\,v_2}{1{,}5 + v_2} = 1{,}2 \iff 3\,v_2 = 1{,}8 + 1{,}2\,v_2 \iff 1{,}8\,v_2 = 1{,}8 \iff \repm{v_2 = 1\,\mathrm{m/s}}$.\\[7pt]
+\textbf{d)} $\dfrac{3\,v_2}{1{,}5 + v_2} = 3 \iff 3\,v_2 = 4{,}5 + 3\,v_2 \iff 0 = 4{,}5$, ce qui est impossible. \rep{On ne peut pas atteindre $3\,\mathrm{m/s}$} : l'aller dure déjà $\dfrac{d}{1{,}5}$, donc $v_{\mathrm{moy}} < 3\,\mathrm{m/s}$ quelle que soit la vitesse de retour. Cette valeur est une limite, jamais atteinte.
+\src{P1 §2.2 exemple « Domaine et signe » et méthode « Étudier une fraction rationnelle », p. 5 ; énoncé P2 p. 2}
+\end{exo}
+
+\begin{exo}{Exercice 8 -- Deux machines en parallèle}
+\textbf{a)} $\dfrac{1}{T} = \dfrac{1}{6} + \dfrac{1}{x} = \dfrac{x + 6}{6x}$, donc \rep{$T(x) = \dfrac{6x}{6 + x}$}.\\[7pt]
+\textbf{b)} $T(12) = \dfrac{72}{18} = \repm{4\,\mathrm{h}}$.\\[7pt]
+\textbf{c)} $\dfrac{6x}{6 + x} = 2{,}4 \iff 6x = 14{,}4 + 2{,}4\,x \iff 3{,}6\,x = 14{,}4 \iff \repm{x = 4\,\mathrm{h}}$.\\[7pt]
+\textbf{d)} $T(x) < 6 \iff 6x < 6(6 + x) \iff 0 < 36$, ce qui est vrai pour tout $x > 0$ (le dénominateur $6 + x$ est positif). \rep{Travailler à deux est toujours plus rapide que la machine A seule ($6\,\mathrm{h}$), quelle que soit la machine B.}
+\src{P1 §2.2 méthode « Étudier une fraction rationnelle », p. 5 ; énoncé P2 p. 3}
+\end{exo}
+
+\begin{exo}{Exercice 9 -- Coût moyen d'une pièce}
+\textbf{a)} $M(50) = \dfrac{100 + 200}{50} = \repm{6}$~\texteuro{} par pièce. $M(200) = \dfrac{400 + 200}{200} = \repm{3}$~\texteuro{} par pièce.\\[7pt]
+\textbf{b)} $\dfrac{2x + 200}{x} = \dfrac{2x}{x} + \dfrac{200}{x} = \repm{2 + \dfrac{200}{x}}$.\\[7pt]
+\textbf{c)} $2 + \dfrac{200}{x} = 3 \iff \dfrac{200}{x} = 1 \iff \repm{x = 200}$. Une série de $200$ pièces ramène le coût moyen à $3$~\texteuro{}.\\[7pt]
+\textbf{d)} $2 + \dfrac{200}{x} \leq 2{,}5 \iff \dfrac{200}{x} \leq 0{,}5 \iff x \geq 400$ (car $x > 0$). \rep{Il faut des séries d'au moins $400$ pièces.}\\[7pt]
+\textbf{e)} Quand $x$ devient très grand, $\dfrac{200}{x}$ tend vers $0$ : \rep{$M(x)$ tend vers $2$~\texteuro{}}, le coût unitaire. Le coût de réglage se dilue dans la série mais le coût moyen ne descend jamais sous $2$~\texteuro{}.
+\src{P1 §2.2 méthode « Étudier une fraction rationnelle », p. 5 ; énoncé P2 p. 3}
+\end{exo}
+
+% ============================================================
+\section{Partie C -- Trains d'engrenages}
+
+\begin{exo}{Exercice 10 -- Réducteur à un étage}
+\textbf{a)} $\dfrac{N_s}{N_e} = \dfrac{Z_1}{Z_2} = \dfrac{20}{80} = \repm{\dfrac{1}{4}}$, donc $N_s = \dfrac{1500}{4} = \repm{375\,\mathrm{tr/min}}$.\\[7pt]
+\textbf{b)} $f_s = \dfrac{375}{60} = \repm{6{,}25\,\mathrm{Hz}}$. $\omega_s = \dfrac{\pi \times 375}{30} = \repm{12{,}5\,\pi\,\mathrm{rad/s} \approx 39{,}270\,\mathrm{rad/s}}$.\\[7pt]
+\textbf{c)} $d_1 = 2{,}5 \times 20 = \repm{50\,\mathrm{mm}}$, $d_2 = 2{,}5 \times 80 = \repm{200\,\mathrm{mm}}$, $a = \dfrac{50 + 200}{2} = \repm{125\,\mathrm{mm}}$.\\[7pt]
+\textbf{d)} Pignon : $f_e = \dfrac{20 \times 1500}{60} = 500\,\mathrm{Hz}$. Roue : $f_e = \dfrac{80 \times 375}{60} = 500\,\mathrm{Hz}$. \rep{Les deux valeurs sont égales : $500\,\mathrm{Hz}$.} C'est logique, car chaque dent du pignon engrène avec une dent de la roue.
+\src{P2 p. 3, encadré « Trains d'engrenages » (formules $d = mZ$, $a$, $N_2/N_1$, $f$, $\omega$, $f_e$) ; énoncé P2 p. 4}
+\end{exo}
+
+\begin{exo}{Exercice 11 -- Choix du nombre de dents de la roue}
+\textbf{a)} $N_s = N_e\,\dfrac{Z_1}{Z_2} = \dfrac{1500 \times 20}{Z_2} = \repm{\dfrac{30\,000}{Z_2}}$. En pratique $Z_2$ est un entier non nul. Pour réduire la vitesse il faut $Z_2 > Z_1 = 20$ ; le graphique couvre $Z_2 \in [20\,;\,160]$.\\[7pt]
+\textbf{b)} $N_s(40) = \repm{750}$, $N_s(60) = \repm{500}$, $N_s(100) = \repm{300}$, $N_s(150) = \repm{200}$ (en tr/min).\\[7pt]
+\textbf{c)} Lecture : la courbe passe à $250\,\mathrm{tr/min}$ pour $Z_2 = 120$. Calcul : $\dfrac{30\,000}{Z_2} = 250 \iff \repm{Z_2 = 120}$.\\[7pt]
+\textbf{d)} $\dfrac{30\,000}{Z_2} \leq 250 \iff Z_2 \geq 120$ (car $Z_2 > 0$). \rep{Pour descendre à $250\,\mathrm{tr/min}$ ou moins, il faut une roue d'au moins $120$ dents.}\\[7pt]
+\textbf{e)} $\dfrac{30\,000}{Z_2} = 375 \iff \repm{Z_2 = 80}$ (c'est la roue de l'exercice 10).
+\src{P2 p. 3, encadré « Trains d'engrenages » ; P1 §2.2 méthode « Étudier une fraction rationnelle », p. 5 ; graphique P2 p. 4}
+\end{exo}
+
+\begin{exo}{Exercice 12 -- Réducteur à deux étages}
+\textbf{a)} $N_i = 1500 \times \dfrac{20}{60} = \repm{500\,\mathrm{tr/min}}$ et $N_s = 500 \times \dfrac{18}{72} = \repm{125\,\mathrm{tr/min}}$.\\[7pt]
+\textbf{b)} $\dfrac{N_s}{N_e} = \dfrac{20}{60} \times \dfrac{18}{72} = \dfrac{1}{3} \times \dfrac{1}{4} = \repm{\dfrac{1}{12}}$ (on retrouve $\dfrac{1500}{12} = 125$). Chaque contact extérieur inverse le sens, il y en a deux : \rep{l'arbre de sortie tourne dans le sens du moteur}.\\[7pt]
+\textbf{c)} $N_e = 25\,\mathrm{Hz}$, $N_i = \dfrac{500}{60} = \dfrac{25}{3} \approx 8{,}333\,\mathrm{Hz}$, $N_s = \dfrac{125}{60} = \dfrac{25}{12} \approx 2{,}083\,\mathrm{Hz}$.\\[7pt]
+\textbf{d)} Étage 1 : $f_e = \dfrac{20 \times 1500}{60} = \repm{500\,\mathrm{Hz}}$ (vérification avec la roue : $\dfrac{60 \times 500}{60} = 500$). Étage 2 : $f_e = \dfrac{18 \times 500}{60} = \repm{150\,\mathrm{Hz}}$ (vérification : $\dfrac{72 \times 125}{60} = 150$).\\[7pt]
+\textbf{e)} $N_s = 500 \times \dfrac{18}{Z_4} = 100 \iff Z_4 = \dfrac{500 \times 18}{100} = \repm{90\ \text{dents}}$.
+\src{P2 p. 3, encadré « Trains d'engrenages » (rapports multipliés, sens inversé à chaque contact extérieur) ; énoncé P2 p. 5}
+\end{exo}
+
+\begin{exo}{Exercice 13 -- Entraxe imposé : choix des nombres de dents}
+\textbf{a)} $a = \dfrac{m(Z_1 + Z_2)}{2} = \dfrac{2(Z_1 + Z_2)}{2} = Z_1 + Z_2 = 90$. Donc $Z_2 = 90 - Z_1$ et \rep{$r(Z_1) = \dfrac{Z_1}{90 - Z_1}$}. Il faut $Z_1 > 0$ et $Z_2 = 90 - Z_1 > 0$ : \rep{$D_r =\, ]0\,;\,90[$} (et $Z_1$ entier).\\[7pt]
+\textbf{b)} $\dfrac{Z_1}{90 - Z_1} = \dfrac{1}{4} \iff 4\,Z_1 = 90 - Z_1 \iff Z_1 = 18$. \rep{$Z_1 = 18$ et $Z_2 = 72$.}\\[7pt]
+\textbf{c)} Comme $90 - Z_1 > 0$ : $\dfrac{Z_1}{90 - Z_1} \leq \dfrac{1}{2} \iff 2\,Z_1 \leq 90 - Z_1 \iff 3\,Z_1 \leq 90$. \rep{$Z_1 \in\, ]0\,;\,30]$.}\\[7pt]
+\textbf{d)} $\dfrac{Z_1}{90 - Z_1} = 0{,}3 \iff Z_1 = 27 - 0{,}3\,Z_1 \iff 1{,}3\,Z_1 = 27 \iff Z_1 = \dfrac{270}{13} \approx 20{,}77$ : pas entier. On compare :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$Z_1$ & $20$ & $21$ & $22$ \\ \hline
+$r(Z_1)$ & $0{,}2857$ & $0{,}3043$ & $0{,}3235$ \\ \hline
+Écart à $0{,}3$ & $0{,}0143$ & $0{,}0043$ & $0{,}0235$ \\ \hline
+\end{tabular}
+\end{center}
+\rep{Meilleur choix : $Z_1 = 21$ et $Z_2 = 69$}, soit $r \approx 0{,}304$. Alors $N_s = 1500 \times \dfrac{21}{69} \approx \repm{456{,}5\,\mathrm{tr/min}}$.\\[7pt]
+\textbf{e)} $Z_1 \geq 17$ et $Z_1 \leq 30$ : $Z_1 \in \{17, 18, \dots, 30\}$, soit $30 - 17 + 1 = \repm{14\ \text{couples}}$ (de $(17\,;\,73)$ à $(30\,;\,60)$).
+\src{P2 p. 3, encadré « Trains d'engrenages » (entraxe) ; P1 §2.2 méthode « Étudier une fraction rationnelle », p. 5 ; énoncé P2 p. 5}
+\end{exo}
+
+\begin{exo}{Exercice 14 -- Moteur et réducteur : puissance maximale}
+\textbf{a)} $P(\omega) = 8\left(1 - \dfrac{\omega}{100\pi}\right)\omega = 8\,\omega - \dfrac{8}{100\pi}\,\omega^2 = \repm{8\,\omega - \dfrac{2}{25\pi}\,\omega^2}$.\\[7pt]
+\textbf{b)} Trinôme avec $a = -\dfrac{2}{25\pi} < 0$ : le maximum est au sommet, $\omega_{\mathrm{opt}} = \dfrac{-8}{2 \times \left(-\dfrac{2}{25\pi}\right)} = \dfrac{8 \times 25\pi}{4} = \repm{50\pi\,\mathrm{rad/s} \approx 157{,}080\,\mathrm{rad/s}}$. $P_{\max} = 8 \times 50\pi - \dfrac{2}{25\pi}(50\pi)^2 = 400\pi - 200\pi = \repm{200\pi\,\mathrm{W} \approx 628{,}319\,\mathrm{W}}$. Fréquence de rotation : $N = \dfrac{30\,\omega}{\pi} = \repm{1500\,\mathrm{tr/min}}$.\\[7pt]
+\textbf{c)} $\dfrac{N_s}{N_m} = \dfrac{300}{1500} = \dfrac{1}{5} = \dfrac{20}{Z_2}$, donc \rep{$Z_2 = 100$}. Entraxe : $a = \dfrac{2(20 + 100)}{2} = \repm{120\,\mathrm{mm}}$.\\[7pt]
+\textbf{d)} $C(50\pi) = 8\left(1 - \dfrac{1}{2}\right) = \repm{4\,\mathrm{N\cdot m}}$ (on retrouve $P = 4 \times 50\pi = 200\pi$). Sans pertes, $C_s\,\omega_s = C_m\,\omega_m$, donc $C_s = 4 \times 5 = \repm{20\,\mathrm{N\cdot m}}$ : le réducteur divise la vitesse par $5$ et multiplie le couple par $5$.
+\src{P1 §2.1 théorème « Variations et signe », p. 4 ; P2 p. 3, encadré « Trains d'engrenages » ; énoncé P2 p. 5}
+\end{exo}
+
+% ============================================================
+\section{Partie D -- Logarithme et exponentielle}
+
+\begin{exo}{Exercice 15 -- Équations et propriétés de $\ln$ et $\exp$}
+\textbf{a)} $e^{2x} = 9 \iff 2x = \ln 9 = 2\ln 3 \iff \repm{x = \ln 3 \approx 1{,}099}$.\\[7pt]
+\textbf{b)} $\ln(3x - 1) = 2 \iff 3x - 1 = e^2 \iff \repm{x = \dfrac{e^2 + 1}{3} \approx 2{,}796}$ (on a bien $3x - 1 = e^2 > 0$).\\[7pt]
+\textbf{c)} Avec $X = e^x > 0$ : $X^2 - 4X + 3 = (X - 1)(X - 3) = 0$, donc $X = 1$ ou $X = 3$. \rep{$x = 0$ ou $x = \ln 3$.}\\[7pt]
+\textbf{d)} Domaine : $x > 0$ et $x - 2 > 0$, soit $x > 2$. $\ln x + \ln(x-2) = \ln\big(x(x-2)\big) = \ln 3$ donne $x^2 - 2x - 3 = (x - 3)(x + 1) = 0$. $x = -1$ est hors du domaine : \rep{$x = 3$}.\\[7pt]
+\textbf{e)} $\ln 8 - \ln 2 = \ln 4 = \repm{2\ln 2}$.\\[7pt]
+\textbf{f)} $\ln(e^3) + e^{\ln 5} = 3 + 5 = \repm{8}$.\\[7pt]
+\textbf{g)} $\ln\!\left(\dfrac{1}{e^2}\right) = \ln(e^{-2}) = \repm{-2}$.
+\src{P1 §2.3 théorème « Propriétés algébriques » et exemple « Résolution d'équations », p. 6 ; énoncé P2 p. 6}
+\end{exo}
+
+\begin{exo}{Exercice 16 -- Charge d'un condensateur}
+\textbf{a)} $u(0) = 10(1 - e^0) = \repm{0\,\mathrm{V}}$. Quand $t \to +\infty$, $e^{-t/0{,}2} \to 0$ : \rep{$u \to 10\,\mathrm{V}$}.\\[7pt]
+\textbf{b)} $10(1 - e^{-5t}) = 8 \iff e^{-5t} = 0{,}2 \iff -5t = -\ln 5 \iff \repm{t = \dfrac{\ln 5}{5} \approx 0{,}322\,\mathrm{s}}$.\\[7pt]
+\textbf{c)} $u(0{,}2) = 10(1 - e^{-1}) \approx \repm{6{,}321\,\mathrm{V}}$, soit \rep{$63{,}2\,\%$} de la valeur finale.\\[7pt]
+\textbf{d)} $1 - e^{-5t} = 0{,}99 \iff e^{-5t} = 0{,}01 \iff t = \dfrac{\ln 100}{5} \approx \repm{0{,}921\,\mathrm{s}}$. En fonction de $\tau = 0{,}2\,\mathrm{s}$ : $t = \tau\ln 100 \approx 4{,}6\,\tau$.
+\src{P1 §2.3 théorème « Propriétés algébriques » et charge d'un condensateur, p. 6 ; énoncé P2 p. 6}
+\end{exo}
+
+\begin{exo}{Exercice 17 -- Échauffement d'un réducteur}
+\textbf{a)} $T(0) = 20 + 60(1 - 1) = \repm{20\,^{\circ}\mathrm{C}}$. Quand $t \to +\infty$ : $T \to 20 + 60 = \repm{80\,^{\circ}\mathrm{C}}$. Comme $e^{-t/900} > 0$ pour tout $t$, on a $T(t) < 80$ : \rep{la température n'atteint jamais $80\,^{\circ}\mathrm{C}$} (asymptote).\\[7pt]
+\textbf{b)} Lecture : environ $1000\,\mathrm{s}$. Calcul : $60(1 - e^{-t/900}) = 40 \iff e^{-t/900} = \dfrac{1}{3} \iff \repm{t = 900\ln 3 \approx 989\,\mathrm{s}}$ ($\approx 16{,}5\,\mathrm{min}$).\\[7pt]
+\textbf{c)} $60(1 - e^{-t/900}) = 50 \iff e^{-t/900} = \dfrac{1}{6} \iff \repm{t = 900\ln 6 \approx 1613\,\mathrm{s} \approx 26{,}9\,\mathrm{min}}$.\\[7pt]
+\textbf{d)} $60(1 - e^{-t/900}) = 55 \iff e^{-t/900} = \dfrac{1}{12} \iff \repm{t = 900\ln 12 \approx 2236\,\mathrm{s} \approx 37{,}3\,\mathrm{min}}$.
+\src{P1 §2.3 théorème « Propriétés algébriques » et exemple « Résolution d'équations », p. 6 ; énoncé et courbe P2 p. 6}
+\end{exo}
+
+\begin{exo}{Exercice 18 -- Courroie et poulie}
+\textbf{a)} $\dfrac{T_1}{T_2} = e^{0{,}35\pi} \approx 3{,}003$, donc $T_1 \approx 3{,}003 \times 200 \approx \repm{600{,}6\,\mathrm{N}}$. Effort transmis : $T_1 - T_2 \approx \repm{400{,}6\,\mathrm{N}}$.\\[7pt]
+\textbf{b)} $e^{0{,}35\,\theta} = 4 \iff 0{,}35\,\theta = \ln 4 \iff \theta = \dfrac{\ln 4}{0{,}35} \approx \repm{3{,}961\,\mathrm{rad}}$, soit $3{,}961 \times \dfrac{180}{\pi} \approx \repm{226{,}9^{\circ}}$.\\[7pt]
+\textbf{c)} $\theta = 150^{\circ} = \dfrac{5\pi}{6}\,\mathrm{rad} \approx 2{,}618\,\mathrm{rad}$. $e^{f\theta} = 2{,}5 \iff f = \dfrac{\ln 2{,}5}{\theta} \approx \dfrac{0{,}9163}{2{,}618} \approx \repm{0{,}350}$.
+\src{P2 p. 7, énoncé (relation $T_1/T_2 = e^{f\theta}$) ; P1 §2.3 théorème « Propriétés algébriques », p. 6 ; conversion degrés/radians : P2 p. 8}
+\end{exo}
+
+\begin{exo}{Exercice 19 -- Durée de vie d'un outil (loi de Taylor)}
+\textbf{a)} $V_1 T_1^{\,n} = V_2 T_2^{\,n} \iff \dfrac{V_1}{V_2} = \left(\dfrac{T_2}{T_1}\right)^n$. En passant aux logarithmes : $\ln\dfrac{V_1}{V_2} = n\ln\dfrac{T_2}{T_1}$, d'où \rep{$n = \dfrac{\ln(V_1/V_2)}{\ln(T_2/T_1)}$}. Ici $n = \dfrac{\ln 2}{\ln 16} = \dfrac{\ln 2}{4\ln 2} = \repm{\dfrac{1}{4}}$.\\[7pt]
+\textbf{b)} $C = V_1 T_1^{\,n} = 200 \times 5^{1/4} \approx \repm{299{,}07}$ (vérification : $100 \times 80^{1/4} \approx 299{,}07$).\\[7pt]
+\textbf{c)} $T^{1/4} = \dfrac{C}{V}$, donc $T = \left(\dfrac{200 \times 5^{1/4}}{150}\right)^4 = \left(\dfrac{4}{3}\right)^4 \times 5 = \dfrac{1280}{81} \approx \repm{15{,}8\,\mathrm{min}}$.\\[7pt]
+\textbf{d)} $V = \dfrac{C}{T^{1/4}} = \dfrac{200 \times 5^{1/4}}{30^{1/4}} = \dfrac{200}{6^{1/4}} \approx \repm{127{,}8\,\mathrm{m/min}}$.
+\src{P2 p. 7, énoncé (loi $V\,T^n = C$) ; P1 §2.3 théorème « Propriétés algébriques » ($\ln(a^n) = n\ln a$, $\ln(a/b)$), p. 6}
+\end{exo}
+
+\begin{exo}{Exercice 20 -- Amortissement d'une vibration}
+\textbf{a)} Les deux crêtes sont à $t$ et $t + 0{,}25$. Le rapport des amplitudes est $\dfrac{A_0\,e^{-\lambda(t + 0{,}25)}}{A_0\,e^{-\lambda t}} = e^{-0{,}25\lambda}$, et $\dfrac{6{,}4}{8{,}0} = 0{,}8$. \rep{Donc $\dfrac{6{,}4}{8{,}0} = e^{-0{,}25\lambda}$.}\\[7pt]
+\textbf{b)} $-0{,}25\,\lambda = \ln 0{,}8 \iff \lambda = \dfrac{\ln 1{,}25}{0{,}25} \approx \repm{0{,}893\,\mathrm{s^{-1}}}$.\\[7pt]
+\textbf{c)} $8\,e^{-\lambda t} < 1 \iff e^{-\lambda t} < \dfrac{1}{8} \iff t > \dfrac{\ln 8}{\lambda} \approx \repm{2{,}330\,\mathrm{s}}$. Remarque : sur les crêtes elles-mêmes ($8 \times 0{,}8^k$ mm, une toutes les $0{,}25\,\mathrm{s}$), la première sous $1\,\mathrm{mm}$ est la dixième après celle de $8\,\mathrm{mm}$, à $2{,}5\,\mathrm{s}$ ($0{,}859\,\mathrm{mm}$).
+\src{P1 §2.3 théorème « Propriétés algébriques » et exemple « Résolution d'équations », p. 6 ; énoncé P2 p. 7}
+\end{exo}
+
+% ============================================================
+\clearpage
+\section{Partie E -- Fonctions circulaires et arctangente}
+
+\begin{exo}{Exercice 21 -- Lire le cercle}
+\textbf{a)}
+\begin{center}
+\renewcommand{\arraystretch}{2.5}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $\dfrac{2\pi}{3}$ & $\dfrac{3\pi}{4}$ & $\dfrac{5\pi}{6}$ & $\dfrac{7\pi}{6}$ & $\dfrac{5\pi}{4}$ & $\dfrac{5\pi}{3}$ & $\dfrac{7\pi}{4}$ & $-\dfrac{\pi}{3}$ \\ \hline
+$\cos x$ & \repm{-\dfrac{1}{2}} & \repm{-\dfrac{\sqrt{2}}{2}} & \repm{-\dfrac{\sqrt{3}}{2}} & \repm{-\dfrac{\sqrt{3}}{2}} & \repm{-\dfrac{\sqrt{2}}{2}} & \repm{\dfrac{1}{2}} & \repm{\dfrac{\sqrt{2}}{2}} & \repm{\dfrac{1}{2}} \\ \hline
+$\sin x$ & \repm{\dfrac{\sqrt{3}}{2}} & \repm{\dfrac{\sqrt{2}}{2}} & \repm{\dfrac{1}{2}} & \repm{-\dfrac{1}{2}} & \repm{-\dfrac{\sqrt{2}}{2}} & \repm{-\dfrac{\sqrt{3}}{2}} & \repm{-\dfrac{\sqrt{2}}{2}} & \repm{-\dfrac{\sqrt{3}}{2}} \\ \hline
+\end{tabular}
+\end{center}
+Méthode : on se ramène à l'angle de référence du premier quadrant, puis on lit le signe sur le cercle. Exemple : $\dfrac{5\pi}{6} = \pi - \dfrac{\pi}{6}$, donc $\cos = -\cos\dfrac{\pi}{6}$ et $\sin = \sin\dfrac{\pi}{6}$.\\[7pt]
+\textbf{b)} $45^{\circ} = \repm{\dfrac{\pi}{4}}$, $120^{\circ} = \repm{\dfrac{2\pi}{3}}$, $210^{\circ} = \repm{\dfrac{7\pi}{6}}$, $330^{\circ} = \repm{\dfrac{11\pi}{6}}$. Et $\dfrac{5\pi}{6} = \repm{150^{\circ}}$, $\dfrac{7\pi}{4} = \repm{315^{\circ}}$, $\dfrac{\pi}{12} = \repm{15^{\circ}}$.\\[7pt]
+\textbf{c)} \rep{$\arctan(1) = \dfrac{\pi}{4}$, $\arctan(\sqrt{3}) = \dfrac{\pi}{3}$, $\arctan\!\left(-\dfrac{1}{\sqrt{3}}\right) = -\dfrac{\pi}{6}$} (l'arctangente est impaire et son résultat est dans $\left]-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right[$).
+\src{P2 p. 8 (cercle et tableau des valeurs) et p. 9 (angles associés) ; P1 §3.1 tableau des valeurs, p. 7 ; §3.3 arctangente, p. 8}
+\end{exo}
+
+\begin{exo}{Exercice 22 -- Équations trigonométriques}
+\textbf{a)} $\cos x = -\dfrac{1}{2}$ : angle de référence $\dfrac{\pi}{3}$, cosinus négatif, donc $x = \pi - \dfrac{\pi}{3}$ ou $x = \pi + \dfrac{\pi}{3}$. \rep{$x = \dfrac{2\pi}{3}$ ou $x = \dfrac{4\pi}{3}$.}\\[7pt]
+\textbf{b)} $\sin x = -\dfrac{\sqrt{3}}{2}$ : angle de référence $\dfrac{\pi}{3}$, sinus négatif, donc $x = \pi + \dfrac{\pi}{3}$ ou $x = 2\pi - \dfrac{\pi}{3}$. \rep{$x = \dfrac{4\pi}{3}$ ou $x = \dfrac{5\pi}{3}$.}\\[7pt]
+\textbf{c)} $2\cos x - \sqrt{2} = 0 \iff \cos x = \dfrac{\sqrt{2}}{2}$. Sur $[-\pi\,;\,\pi]$ : \rep{$x = -\dfrac{\pi}{4}$ ou $x = \dfrac{\pi}{4}$.}\\[7pt]
+\textbf{d)} $\sin x = \dfrac{1}{2}$ : \rep{$x = \dfrac{\pi}{6} + 2k\pi$ ou $x = \dfrac{5\pi}{6} + 2k\pi$, $k \in \mathbb{Z}$.}\\[7pt]
+\textbf{e)} Avec $X = \sin x$ : $2X^2 - X - 1 = 0$, $\Delta = 1 + 8 = 9$, $X = \dfrac{1 \pm 3}{4}$, soit $X = 1$ ou $X = -\dfrac{1}{2}$. $\sin x = 1 \iff x = \dfrac{\pi}{2}$. $\sin x = -\dfrac{1}{2} \iff x = \dfrac{7\pi}{6}$ ou $\dfrac{11\pi}{6}$. \rep{$S = \left\{\dfrac{\pi}{2}\,;\,\dfrac{7\pi}{6}\,;\,\dfrac{11\pi}{6}\right\}$.}
+\src{P1 §3.2 théorème et exemple « $\cos x = \tfrac{1}{2}$ », p. 7 ; P2 p. 9, encadrés « Angles associés » et « Méthode »}
+\end{exo}
+
+\begin{exo}{Exercice 23 -- Fréquence de rotation et pas angulaire d'une roue}
+\textbf{a)} $f = \dfrac{1500}{60} = \repm{25\,\mathrm{Hz}}$, $T = \dfrac{1}{25} = \repm{0{,}04\,\mathrm{s}}$, $\omega = 2\pi \times 25 = \repm{50\pi\,\mathrm{rad/s} \approx 157{,}080\,\mathrm{rad/s}}$.\\[7pt]
+\textbf{b)} $\dfrac{2\pi}{24} = \repm{\dfrac{\pi}{12}\,\mathrm{rad} = 15^{\circ}}$.\\[7pt]
+\textbf{c)} À $300\,\mathrm{tr/min}$ : $f = 5\,\mathrm{Hz}$, un tour dure $0{,}2\,\mathrm{s}$. Entre deux dents : $\dfrac{0{,}2}{24} = \dfrac{1}{120}\,\mathrm{s} \approx \repm{8{,}33\,\mathrm{ms}}$. \rep{$f_e = \dfrac{24 \times 300}{60} = 120\,\mathrm{Hz}$} (c'est bien l'inverse de $\dfrac{1}{120}\,\mathrm{s}$).\\[7pt]
+\textbf{d)} $\omega = 2\pi \times 5 = 10\pi\,\mathrm{rad/s}$. En $0{,}05\,\mathrm{s}$ : $10\pi \times 0{,}05 = \repm{\dfrac{\pi}{2}\,\mathrm{rad} = 90^{\circ}}$. Nombre de dents : $\dfrac{90}{15} = \repm{6\ \text{dents}}$ (ou $f_e \times 0{,}05 = 6$).
+\src{P2 p. 3, encadré « Trains d'engrenages » ($f_e$) et p. 9, encadré « Fréquence de rotation et arctangente » ; énoncé P2 p. 10}
+\end{exo}
+
+\begin{exo}{Exercice 24 -- Point d'une roue en rotation}
+\textbf{a)} $\omega = \dfrac{\pi N}{30} = \dfrac{150\pi}{30} = \repm{5\pi\,\mathrm{rad/s}}$. $T = \dfrac{2\pi}{5\pi} = \repm{0{,}4\,\mathrm{s}}$ et $f = \dfrac{1}{T} = \repm{2{,}5\,\mathrm{Hz}}$ (on retrouve $\dfrac{150}{60}$).\\[7pt]
+\textbf{b)} $y(0{,}05) = 60\sin\!\left(5\pi \times 0{,}05\right) = 60\sin\dfrac{\pi}{4} = \repm{30\sqrt{2} \approx 42{,}426\,\mathrm{mm}}$.\\[7pt]
+\textbf{c)} Sur $[0\,;\,0{,}4[$, l'angle $5\pi t$ décrit $[0\,;\,2\pi[$. $y = 30 \iff \sin(5\pi t) = \dfrac{1}{2} \iff 5\pi t = \dfrac{\pi}{6}$ ou $\dfrac{5\pi}{6}$ : \rep{$t = \dfrac{1}{30} \approx 0{,}033\,\mathrm{s}$ ou $t = \dfrac{1}{6} \approx 0{,}167\,\mathrm{s}$.} $y = -30 \iff \sin(5\pi t) = -\dfrac{1}{2} \iff 5\pi t = \dfrac{7\pi}{6}$ ou $\dfrac{11\pi}{6}$ : \rep{$t = \dfrac{7}{30} \approx 0{,}233\,\mathrm{s}$ ou $t = \dfrac{11}{30} \approx 0{,}367\,\mathrm{s}$.}\\[7pt]
+\textbf{d)} Maximum quand $\sin(5\pi t) = 1$, soit $5\pi t = \dfrac{\pi}{2}$ : \rep{$t = 0{,}1\,\mathrm{s}$, hauteur $60\,\mathrm{mm}$} (c'est le rayon).
+\src{P2 p. 9, encadrés « Fréquence de rotation et arctangente » et « Méthode » ; P1 §3.1 tableau des valeurs et §3.2 théorème, p. 7 ; énoncé P2 p. 11}
+\end{exo}
+
+\begin{exo}{Exercice 25 -- Capteur d'angle de type résolveur}
+\textbf{a)} $V_s = 10\sin\dfrac{\pi}{3} = \repm{5\sqrt{3} \approx 8{,}660\,\mathrm{V}}$ et $V_c = 10\cos\dfrac{\pi}{3} = \repm{5\,\mathrm{V}}$.\\[7pt]
+\textbf{b)} $\dfrac{V_s}{V_c} = \dfrac{5}{5\sqrt{3}} = \dfrac{1}{\sqrt{3}}$, donc $\arctan\dfrac{1}{\sqrt{3}} = \dfrac{\pi}{6}$. $V_c > 0$ : \rep{$\theta = \dfrac{\pi}{6}$.}\\[7pt]
+\textbf{c)} $\dfrac{V_s}{V_c} = -\dfrac{1}{\sqrt{3}}$ et $\arctan\!\left(-\dfrac{1}{\sqrt{3}}\right) = -\dfrac{\pi}{6}$. \rep{Ce n'est pas l'angle de l'arbre} : $V_c < 0$ et $V_s > 0$, le point est dans le deuxième quadrant, alors que $\arctan$ renvoie un angle du demi-plan de droite. On ajoute $\pi$ : \rep{$\theta = -\dfrac{\pi}{6} + \pi = \dfrac{5\pi}{6}$.} Contrôle : $10\cos\dfrac{5\pi}{6} = -5\sqrt{3}$ et $10\sin\dfrac{5\pi}{6} = 5$.\\[7pt]
+\textbf{d)} $\dfrac{V_s}{V_c} = 1$ et $\arctan 1 = \dfrac{\pi}{4}$. $V_c < 0$ (et $V_s < 0$) : le point est dans le troisième quadrant. \rep{$\theta = \dfrac{\pi}{4} + \pi = \dfrac{5\pi}{4}$.}\\[7pt]
+\textbf{e)} \rep{Si $V_c > 0$ : $\theta = \arctan\dfrac{V_s}{V_c}$ (on ajoute $2\pi$ si l'on veut $\theta \in [0\,;\,2\pi[$ et que $V_s < 0$). Si $V_c < 0$ : $\theta = \arctan\dfrac{V_s}{V_c} + \pi$.} Si $V_c = 0$, le quotient n'existe pas : $\theta = \dfrac{\pi}{2}$ pour $V_s > 0$ et $\theta = \dfrac{3\pi}{2}$ pour $V_s < 0$.
+\src{P1 §3.3 arctangente, p. 8 ; P2 p. 9, encadré « Fréquence de rotation et arctangente » ; P2 p. 8, cercle ; énoncé P2 p. 11}
+\end{exo}
+
+\begin{exo}{Exercice 26 -- Arctangente en atelier}
+\textbf{a)} $\omega = 2\pi \times 50 = 100\pi\,\mathrm{rad/s}$, $X = 0{,}1 \times 100\pi = \repm{10\pi \approx 31{,}416\,\Omega}$. $\varphi = \arctan\dfrac{10\pi}{20} = \arctan\dfrac{\pi}{2} \approx \repm{1{,}004\,\mathrm{rad} \approx 57{,}5^{\circ}}$.\\[7pt]
+\textbf{b)} $\tan\alpha = \dfrac{44 - 36}{2 \times 40} = 0{,}1$, donc $\alpha = \arctan 0{,}1 \approx 0{,}0997\,\mathrm{rad} = \repm{5{,}71^{\circ}}$.\\[7pt]
+\textbf{c)} $D = d + 2L\tan\alpha = 30 + 2 \times 40 \times \tan 15^{\circ} \approx 30 + 80 \times 0{,}2679 \approx \repm{51{,}4\,\mathrm{mm}}$.\\[7pt]
+\textbf{d)} $\tan\beta = \dfrac{1{,}2}{5} = 0{,}24$, donc $\beta = \arctan 0{,}24 \approx \repm{13{,}5^{\circ}}$. Pente : $\dfrac{1{,}2}{5} = \repm{24\,\%}$.
+\src{P1 §3.3 exemples, application industrielle et piège du mode de la calculatrice (radians ou degrés), p. 8 ; énoncé P2 p. 11}
+\end{exo}
+
+% ============================================================
+\clearpage
+\section{Partie F -- Synthèse}
+
+\begin{exo}{Exercice 27 -- Démarrage d'un convoyeur}
+\textbf{a)} Le rapport est $\dfrac{Z_1}{Z_2} = \dfrac{20}{100} = \dfrac{1}{5}$ et le tambour est sur l'arbre de la roue : $N_s(t) = \dfrac{1500}{5}\left(1 - e^{-t/0{,}8}\right) = \repm{300\left(1 - e^{-t/0{,}8}\right)}$. En régime établi : \rep{$300\,\mathrm{tr/min}$}.\\[7pt]
+\textbf{b)} $300\left(1 - e^{-t/0{,}8}\right) = 270 \iff e^{-t/0{,}8} = 0{,}1 \iff \repm{t = 0{,}8\ln 10 \approx 1{,}842\,\mathrm{s}}$.\\[7pt]
+\textbf{c)} À cet instant $N_m = 5 \times 270 = 1350\,\mathrm{tr/min}$. $f_e = \dfrac{20 \times 1350}{60} = \repm{450\,\mathrm{Hz}}$ (vérification avec la roue : $\dfrac{100 \times 270}{60} = 450$).\\[7pt]
+\textbf{d)} $\omega_s = \dfrac{\pi \times 300}{30} = 10\pi\,\mathrm{rad/s}$ et $v = 10\pi \times 0{,}05 = \repm{\dfrac{\pi}{2}\,\mathrm{m/s} \approx 1{,}571\,\mathrm{m/s}}$.\\[7pt]
+\textbf{e)} $v(t) = \dfrac{\pi}{2}\left(1 - e^{-t/0{,}8}\right) = 1{,}2 \iff e^{-t/0{,}8} = 1 - \dfrac{2{,}4}{\pi} \approx 0{,}236$, donc \rep{$t = -0{,}8\ln\!\left(1 - \dfrac{2{,}4}{\pi}\right) \approx 1{,}155\,\mathrm{s}$}.
+\src{P2 p. 3, encadré « Trains d'engrenages » ; P1 §2.3 théorème « Propriétés algébriques » et charge d'un condensateur (même modèle $1 - e^{-t/\tau}$), p. 6 ; énoncé P2 p. 12}
+\end{exo}
+
+\end{document}
