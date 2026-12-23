@@ -1,0 +1,306 @@
+% ============================================================
+% Corrigé du DS : Fonctions quadratiques, les bases, BTS ATI et CRSA (version 1.0)
+% Pôle Formation UIMM - CVDL - S. JAUBERT
+% Document formateur - corrigé détaillé, barème par type de points et sources
+% ============================================================
+\documentclass[a4paper,11pt]{article}
+
+% ----- Encodage et langue -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% babel-french est absent sur certains postes (ex. sj-cfai03) : chargement conditionnel.
+% Sans lui, la typographie française est écrite à la main : «~texte~», ~: ~; ~? ~!
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+
+\AtBeginDocument{\renewcommand{\contentsname}{Table des matières}}
+
+% ----- Polices sans-serif -----
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ----- Mise en page -----
+\usepackage[top=3cm, bottom=2.5cm, left=2cm, right=2cm, headheight=2cm]{geometry}
+\usepackage{needspace}
+
+% ----- Mathématiques -----
+\usepackage{amsmath,amssymb,amsfonts}
+
+% ----- Graphiques et couleurs -----
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, mindmap, positioning}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+
+% ----- Boîtes colorées -----
+\usepackage[most]{tcolorbox}
+
+% ----- En-tête et pied de page -----
+\usepackage{fancyhdr}
+
+% ----- Hyperliens -----
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=uimmblue, urlcolor=uimmblue}
+
+% ----- Listes et tableaux -----
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+
+% ============================================================
+% CHARTE GRAPHIQUE UIMM
+% ============================================================
+\definecolor{uimmblue}{HTML}{005C85}
+\definecolor{uimmred}{HTML}{D31326}
+\definecolor{uimmlightblue}{HTML}{E8F1F8}
+\definecolor{uimmgray}{HTML}{333333}
+\definecolor{uimmlightgray}{HTML}{F5F5F5}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\LARGE\bfseries\color{uimmblue}}
+  {\thesection.}{0.5em}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.5pt]}]
+\titleformat{\subsection}
+  {\Large\bfseries\color{uimmblue}}
+  {\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}
+  {\large\bfseries\color{uimmblue!80!black}}
+  {\thesubsubsection.}{0.5em}{}
+
+\setlist[itemize,1]{label={\color{uimmblue}\textbullet}}
+\setlist[itemize,2]{label={\color{uimmblue}--}}
+\setlist[enumerate,1]{label={\color{uimmblue}\textbf{\arabic*.}}}
+
+% ============================================================
+% BOÎTES TCOLORBOX
+% ============================================================
+\tcbset{boxstyle/.style={boxrule=1pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=10pt, after skip=10pt, fonttitle=\bfseries\color{white}, coltitle=white}}
+
+\newtcolorbox{definition}[1][]{boxstyle,
+  colback=uimmlightblue, colframe=uimmblue, title={\textsf{Définition}~#1}}
+
+\newtcolorbox{theoreme}[1][]{boxstyle,
+  colback=uimmlightblue!50, colframe=uimmblue!80!black, boxrule=1.2pt,
+  title={\textsf{Théorème / Propriété}~#1}}
+
+\newtcolorbox{retenir}[1][]{boxstyle,
+  colback=uimmlightblue!60, colframe=uimmblue, boxrule=1.4pt,
+  title={\textsf{À retenir}~#1}}
+
+\newtcolorbox{methode}[1][]{boxstyle,
+  colback=green!5, colframe=green!50!black, title={\textsf{Méthode}~#1}}
+
+\newtcolorbox{exemple}[1][]{boxstyle,
+  colback=orange!5, colframe=orange!70!black, title={\textsf{Exemple}~#1}}
+
+\newtcolorbox{activite}[1][]{boxstyle,
+  colback=white, colframe=uimmblue!70!black, boxrule=1.4pt,
+  title={\textsf{Activité}~#1}}
+
+\newtcolorbox{remarque}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, fonttitle=\bfseries,
+  coltitle=white, title={\textsf{Remarque}~#1}}
+
+\newtcolorbox{appliindus}[1][]{boxstyle,
+  colback=uimmred!5, colframe=uimmred!80!black, boxrule=1.2pt, arc=4pt,
+  title={\textsf{$\triangleright$ Application industrielle}~#1}}
+
+\newtcolorbox{piege}[1][]{boxstyle,
+  colback=red!4, colframe=red!60!black, title={\textsf{$\bigtriangleup$ Erreur fréquente}~#1}}
+
+\newtcolorbox{avalider}[1][]{boxstyle,
+  colback=yellow!14, colframe=uimmred!85!black, boxrule=1.2pt, arc=4pt, sharp corners=south,
+  title={\textsf{$\bigstar$ Proposition à valider par le formateur}~#1}}
+
+\newtcolorbox{exo}[1]{boxstyle,
+  colback=white, colframe=uimmblue, arc=2pt, boxrule=1pt, top=5pt, bottom=8pt, before skip=10pt, after skip=8pt,
+  title={#1}}
+
+\newtcolorbox{consigne}{
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+\newtcolorbox{objectifs}[1][]{boxstyle,
+  colback=uimmlightblue!35, colframe=uimmblue, boxrule=1.2pt,
+  title={\textsf{Ce que tu sauras faire à la fin}~#1}}
+
+\newtcolorbox{tableronde}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray!80, boxrule=1pt,
+  title={\textsf{Table ronde~: trois métiers, une même idée}~#1}}
+
+% Figure + légende insécables
+\newenvironment{figbloc}{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\vspace{4pt}}
+
+% Cellule vide à remplir (tableaux d'activité)
+\newcommand{\blank}{\rule{0pt}{1.1em}\hspace{1.6cm}}
+
+% ============================================================
+% EN-TÊTE / PIED DE PAGE
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyhead[L]{\raisebox{-0.5\height}{\includegraphics[height=1.5cm]{logo_uimm_placeholder.jpg}}}
+\fancyhead[C]{%
+  \begin{minipage}{8cm}\centering
+    {\small\color{uimmblue}\textbf{Pôle Formation UIMM - CVDL}}\\
+    {\footnotesize\color{uimmgray} BTS Industriel -- Mathématiques}
+  \end{minipage}}
+\fancyhead[R]{{\small\color{uimmblue}\textbf{MOD04 -- DS ATI-CRSA corrigé}}}
+\fancyfoot[C]{%
+  {\color{uimmblue}\rule{\textwidth}{1pt}}\\[2pt]
+  {\footnotesize\color{uimmgray} Pôle Formation UIMM -- Centre-Val de Loire \hfill S. JAUBERT \hfill \thepage}\\[1pt]
+  {\scriptsize\color{uimmgray}\texttt{000 BTS progression\textbackslash{}MOD04\textbackslash{}MOD04\_Fonctions\_Quadratiques\_DS\_ATI\_CRSA\_Corrige\_v1\_0.pdf}}}
+
+% ============================================================
+% STYLES DE GRAPHIQUES (pgfplots)
+% ============================================================
+\pgfplotsset{
+  uimmplot/.style={
+    width=\linewidth, height=6.2cm,
+    axis lines=left, grid=both, grid style={uimmlightblue!90!black, very thin},
+    tick style={uimmgray}, every axis label/.style={font=\small\color{uimmblue}},
+    tick label style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=uimmgray!40, fill=white, fill opacity=0.9, text opacity=1},
+    /pgf/number format/use comma, clip=true}
+}
+
+
+\titleformat{\section}{\Large\bfseries\color{uimmblue}}{}{0pt}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.2pt]}]
+\newcommand{\src}[1]{\par\vspace{2pt}\hfill{\footnotesize\color{uimmgray}\textit{Source : #1}}}
+\newcommand{\rep}[1]{\textbf{\color{uimmblue}#1}}
+\newcommand{\repm}[1]{\ensuremath{\color{uimmblue}#1}}
+\newcommand{\pts}[1]{{\small\color{uimmred}\textbf{\mbox{(#1)}}}}
+\newcommand{\bareme}[1]{\par\vspace{1pt}{\footnotesize\color{uimmred}\textit{Barème : #1}}}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=uimmblue, colframe=uimmblue, sharp corners, boxrule=0pt,
+  left=14pt, right=14pt, top=10pt, bottom=10pt]
+{\color{white}\LARGE\bfseries Corrigé -- DS Fonctions quadratiques : les bases}\\[4pt]
+{\color{white}\large BTS ATI et CRSA, groupe regroupé (document formateur)}
+\end{tcolorbox}
+
+\vspace{4pt}
+\begin{remarque}[-- Comment lire les sources et le barème]
+Chaque réponse renvoie à la pièce du dossier et à la page imprimée.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\bfseries\color{uimmblue}}l@{\hspace{12pt}}l@{}}
+Sujet & DS « Fonctions quadratiques : les bases », ATI et CRSA (rappel de cours en page 1) \\
+P1 & Cours « MOD04 Fonctions classiques » (v1.1, page de garde + 11 pages) \\
+C0 & Cours « MOD00 Calculs fondamentaux » (v1.0, 18 pages) \\
+T0 & TD « MOD00 Calculs fondamentaux » (v1.0, 5 pages) \\
+\end{tabular}
+\end{center}
+Le barème détaille, pour chaque question, trois types de points : \textbf{formule} (la méthode est posée avec les bons nombres, même si le calcul est faux ensuite), \textbf{calcul} (le résultat numérique est exact), \textbf{interprétation} (lecture du résultat, choix de la solution, conclusion avec unité). Une erreur de calcul n'est pénalisée qu'une fois : la suite est notée juste si elle est cohérente avec la valeur fausse.
+\end{remarque}
+
+\begin{exo}{Exercice 1 -- Calcul numérique : signes et fractions \hfill 4 points}
+Chaque ligne vaut 0,5 pt, attribué si le résultat est exact et, pour une fraction, simplifié.
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\footnotesize
+\begin{tabular}{|c|p{6.8cm}|p{5.6cm}|c|}
+\hline
+ & \textbf{Calcul détaillé et résultat} & \textbf{Erreurs fréquentes} & \textbf{Réf.} \\ \hline
+\textbf{a)} & $(-6)^2 = (-6) \times (-6) = 36$ et $-6^2 = -(6 \times 6) = -36$. & Écrire $36$ pour les deux, ou $-36$ pour les deux. & C0 p. 6 \\ \hline
+\textbf{b)} & $-3 - (-7) + 2 \times (-4) = -3 + 7 - 8 = -4$. & $-3 - (-7) = -10$ (soustraire un négatif pris pour une soustraction simple) ; priorité de $\times$ oubliée. & C0 p. 6 \\ \hline
+\textbf{c)} & $\dfrac{3}{5} - \dfrac{7}{10} = \dfrac{6}{10} - \dfrac{7}{10} = -\dfrac{1}{10}$. & Soustraire numérateurs et dénominateurs : $\dfrac{3 - 7}{5 - 10} = \dfrac{4}{5}$. & C0 p. 8 \\ \hline
+\textbf{d)} & $\left(-\dfrac{3}{2}\right)^2 = \dfrac{(-3)^2}{2^2} = \dfrac{9}{4}$. & $-\dfrac{9}{4}$ (signe) ; $\dfrac{9}{2}$ (carré du numérateur seul). & C0 p. 6 et 8 \\ \hline
+\textbf{e)} & $\dfrac{2}{3} \div \left(-\dfrac{4}{9}\right) = \dfrac{2}{3} \times \left(-\dfrac{9}{4}\right) = -\dfrac{18}{12} = -\dfrac{3}{2}$. & Ne pas inverser ; oublier le signe ; ne pas simplifier $-\dfrac{18}{12}$. & C0 p. 8 \\ \hline
+\textbf{f)} & $\dfrac{-(-10)}{2 \times (-4)} = \dfrac{10}{-8} = -\dfrac{5}{4}$. & $\dfrac{5}{4}$ (signe du dénominateur oublié) ; $-\dfrac{10}{8}$ non simplifié. & C0 p. 6 et 8 \\ \hline
+\textbf{g)} & $(-2)^2 - 4 \times (-1) \times (-3) = 4 - 4 \times 3 = 4 - 12 = -8$. & $4 + 12 = 16$ (produit $(-1) \times (-3)$ pris négatif) ; $-4 - 12$ (carré pris négatif). & C0 p. 6 \\ \hline
+\textbf{h)} & $3 \times \dfrac{4}{9} - \dfrac{8}{3} - 1 = \dfrac{4}{3} - \dfrac{8}{3} - \dfrac{3}{3} = -\dfrac{7}{3}$. & Carré pris négatif ($-\dfrac{4}{9}$) ; mise au même dénominateur oubliée ($1$ laissé de côté). & C0 p. 6 et 8 \\ \hline
+\end{tabular}
+\end{center}
+\bareme{0,5 pt par ligne, soit 4 pts de calcul. Ligne a) : les deux valeurs sont exigées.}
+\src{Rappel du sujet, p. 1 ; C0 §3.1 et §3.2, p. 6 (signes, priorités, « $-3^2 = -9$ ») ; C0 §4.1 à §4.3, p. 8 (fractions) ; T0 exercice 4, p. 2 et exercice 7, p. 3}
+\end{exo}
+
+\begin{exo}{Exercice 2 -- Étude de $f(x) = 2x^2 - 5x - 3$ \hfill 6 points}
+\textbf{a)} $a = 2$, $b = -5$, $c = -3$. $\Delta = b^2 - 4ac = (-5)^2 - 4 \times 2 \times (-3) = 25 + 24 = 49$. \rep{$\Delta = 49$}, donc $\sqrt{\Delta} = 7$. \hfill \pts{1 pt}\\
+\bareme{0,5 pt formule : $a$, $b$, $c$ identifiés et $\Delta = b^2 - 4ac$ écrit avec les bons nombres ; 0,5 pt calcul : $\Delta = 49$.}\\
+{\footnotesize\color{uimmgray}\textit{Source : Rappel du sujet, p. 1 ; C0 §7.1, p. 13 ; C0 p. 6 (règles des signes)}}\\[4pt]
+\textbf{b)} $x_1 = \dfrac{-(-5) - 7}{2 \times 2} = \dfrac{5 - 7}{4} = -\dfrac{1}{2}$ et $x_2 = \dfrac{5 + 7}{4} = 3$. \rep{Racines : $-\dfrac{1}{2}$ et $3$.} \hfill \pts{1,5 pt}\\
+\bareme{0,5 pt formule : $x = (-b \pm \sqrt{\Delta})/(2a)$ écrite avec les bons nombres ; 1 pt calcul : les deux racines (0,5 pt chacune).}\\
+{\footnotesize\color{uimmgray}\textit{Source : Rappel du sujet, p. 1 ; C0 §7.1, p. 13}}\\[4pt]
+\textbf{c)} \rep{$f(x) = 2(x - 3)\left(x + \dfrac{1}{2}\right)$}, soit aussi $(x - 3)(2x + 1)$. Vérification : $2(x - 3)\left(x + \dfrac{1}{2}\right) = 2\left(x^2 + \dfrac{1}{2}x - 3x - \dfrac{3}{2}\right) = 2\left(x^2 - \dfrac{5}{2}x - \dfrac{3}{2}\right) = 2x^2 - 5x - 3$. \hfill \pts{1 pt}\\
+\bareme{0,5 pt formule : forme $a(x - x_1)(x - x_2)$ écrite avec les racines trouvées ; 0,5 pt calcul : développement correct jusqu'à $2x^2 - 5x - 3$.}\\
+{\footnotesize\color{uimmgray}\textit{Source : Rappel du sujet, p. 1 ; C0 §5.1 et §5.3, p. 10 ; T0 exercices 9 et 10, p. 3}}\\[4pt]
+\textbf{d)} $\alpha = \dfrac{-b}{2a} = \dfrac{5}{4}$ et $\beta = f\!\left(\dfrac{5}{4}\right) = 2 \times \dfrac{25}{16} - 5 \times \dfrac{5}{4} - 3 = \dfrac{25}{8} - \dfrac{50}{8} - \dfrac{24}{8} = -\dfrac{49}{8}$. \rep{$S\!\left(\dfrac{5}{4}\,;\,-\dfrac{49}{8}\right)$.} Contrôle : $\alpha$ est le milieu des racines, $\dfrac{-\frac{1}{2} + 3}{2} = \dfrac{5}{4}$. \hfill \pts{1,5 pt}\\
+\bareme{0,5 pt formule : $\alpha = (-b)/(2a)$ et $\beta = f(\alpha)$ écrits avec les bons nombres ; 0,5 pt calcul : $\alpha = 5/4$ ; 0,5 pt calcul : $\beta = -49/8$.}\\
+{\footnotesize\color{uimmgray}\textit{Source : Rappel du sujet, p. 1 ; P1 §2.1 théorème « Forme canonique », p. 4 ; C0 §4, p. 8}}\\[4pt]
+\textbf{e)} \rep{$f(x) = 2\left(x - \dfrac{5}{4}\right)^2 - \dfrac{49}{8}$}. Vérification : $2\left(x^2 - \dfrac{5}{2}x + \dfrac{25}{16}\right) - \dfrac{49}{8} = 2x^2 - 5x + \dfrac{25}{8} - \dfrac{49}{8} = 2x^2 - 5x - \dfrac{24}{8} = 2x^2 - 5x - 3$. \hfill \pts{1 pt}\\
+\bareme{0,5 pt formule : forme $a(x - \alpha)^2 + \beta$ écrite avec $\alpha$ et $\beta$ trouvés ; 0,5 pt calcul : développement correct jusqu'à $2x^2 - 5x - 3$.}\\
+{\footnotesize\color{uimmgray}\textit{Source : Rappel du sujet, p. 1 ; P1 §2.1 théorème « Forme canonique », p. 4 ; C0 §5.1 et §5.2, p. 10}}
+\end{exo}
+
+\begin{exo}{Exercice 3 -- Étude de $g(x) = -3x^2 + 2x + 1$ \hfill 5 points}
+\textbf{a)} $a = -3$, $b = 2$, $c = 1$. $\Delta = 2^2 - 4 \times (-3) \times 1 = 4 + 12 = 16$, $\sqrt{\Delta} = 4$. $x_1 = \dfrac{-2 - 4}{2 \times (-3)} = \dfrac{-6}{-6} = 1$ et $x_2 = \dfrac{-2 + 4}{-6} = \dfrac{2}{-6} = -\dfrac{1}{3}$. \rep{Racines : $-\dfrac{1}{3}$ et $1$.} \hfill \pts{2 pts}\\
+\bareme{0,5 pt formule : $\Delta = b^2 - 4ac$ et formule des racines écrites avec les bons nombres ; 0,5 pt calcul : $\Delta = 16$ ; 1 pt calcul : les deux racines (0,5 pt chacune).}\\
+{\footnotesize\color{uimmgray}\textit{Source : Rappel du sujet, p. 1 ; C0 §7.1, p. 13 ; C0 §3.1, p. 6 ; C0 §4.3, p. 8}}\\[4pt]
+\textbf{b)} $\alpha = \dfrac{-2}{2 \times (-3)} = \dfrac{-2}{-6} = \dfrac{1}{3}$ et $\beta = g\!\left(\dfrac{1}{3}\right) = -3 \times \dfrac{1}{9} + \dfrac{2}{3} + 1 = -\dfrac{1}{3} + \dfrac{2}{3} + 1 = \dfrac{4}{3}$. \rep{$S\!\left(\dfrac{1}{3}\,;\,\dfrac{4}{3}\right)$.} Comme $a = -3 < 0$, \rep{$g$ admet un maximum, égal à $\dfrac{4}{3}$}, atteint en $x = \dfrac{1}{3}$. Contrôle : milieu des racines, $\dfrac{1 + \left(-\frac{1}{3}\right)}{2} = \dfrac{1}{3}$. \hfill \pts{1,5 pt}\\
+\bareme{0,5 pt formule : $\alpha = (-b)/(2a)$ et $\beta = g(\alpha)$ écrits avec les bons nombres ; 0,5 pt calcul : $\alpha = 1/3$ et $\beta = 4/3$ (0,25 pt chacun) ; 0,5 pt interprétation : maximum (car $a < 0$), de valeur $4/3$.}\\
+{\footnotesize\color{uimmgray}\textit{Source : Rappel du sujet, p. 1 ; P1 §2.1 théorèmes « Forme canonique » et « Variations et signe », p. 4}}\\[4pt]
+\textbf{c)} \rep{$g(x) = -3\left(x - \dfrac{1}{3}\right)^2 + \dfrac{4}{3}$}. Vérification : $-3\left(x^2 - \dfrac{2}{3}x + \dfrac{1}{9}\right) + \dfrac{4}{3} = -3x^2 + 2x - \dfrac{1}{3} + \dfrac{4}{3} = -3x^2 + 2x + 1$. \hfill \pts{0,5 pt}\\
+\bareme{0,5 pt formule : forme $a(x - \alpha)^2 + \beta$ écrite avec les valeurs de la question précédente.}\\
+{\footnotesize\color{uimmgray}\textit{Source : Rappel du sujet, p. 1 ; P1 §2.1 théorème « Forme canonique », p. 4}}\\[4pt]
+\textbf{d)} \begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\infty$ & & $-\dfrac{1}{3}$ & & $1$ & & $+\infty$ \\ \hline
+$g(x)$ & & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+\end{tabular}
+\end{center}
+Comme $a = -3 < 0$, $g(x)$ est négatif à l'extérieur des racines et positif entre elles. \rep{$\mathcal{S} = \left[-\dfrac{1}{3}\,;\,1\right]$.} \hfill \pts{1 pt}\\
+\bareme{0,5 pt interprétation : tableau complet : racines rangées dans l'ordre (0,25 pt) et signes $-\ 0\ +\ 0\ -$ (0,25 pt) ; 0,5 pt interprétation : ensemble des solutions $\left[-1/3\,;\,1\right]$, crochets fermés.}\\
+{\footnotesize\color{uimmgray}\textit{Source : Rappel du sujet, p. 1 (exemple du tableau de signes de $u$) ; P1 §2.1 théorème « Variations et signe », p. 4}}
+\end{exo}
+
+\begin{exo}{Exercice 4 -- Pièce lancée par un vérin : $h(t) = -5t^2 + 10t + 15$ \hfill 5 points}
+\textbf{a)} $h(0) = 15$ : \rep{la plate-forme est à $15\,\mathrm{m}$ du sol.} \hfill \pts{0,5 pt}\\
+\bareme{0,5 pt calcul : $h(0) = 15$ avec l'unité.}\\
+{\footnotesize\color{uimmgray}\textit{Source : Énoncé ; P1 §2.1, p. 4 (définition de $f(x)$)}}\\[4pt]
+\textbf{b)} $t = \dfrac{-10}{2 \times (-5)} = \dfrac{-10}{-10} = 1$ et $h(1) = -5 + 10 + 15 = 20$. Comme $a = -5 < 0$, c'est un maximum : \rep{la hauteur maximale est $20\,\mathrm{m}$, atteinte $1\,\mathrm{s}$ après le lancer.} \hfill \pts{1,5 pt}\\
+\bareme{0,5 pt formule : $t = (-b)/(2a)$ écrit avec les bons nombres, puis $h$ calculée en cet instant ; 0,5 pt calcul : $t = 1$ et $h = 20$ (0,25 pt chacun) ; 0,5 pt interprétation : conclusion avec unités ; maximum justifié par $a < 0$.}\\
+{\footnotesize\color{uimmgray}\textit{Source : Rappel du sujet, p. 1 ; P1 §2.1 théorèmes « Forme canonique » et « Variations et signe », p. 4}}\\[4pt]
+\textbf{c)} $\Delta = 10^2 - 4 \times (-5) \times 15 = 100 + 300 = 400$, $\sqrt{\Delta} = 20$. $t_1 = \dfrac{-10 - 20}{2 \times (-5)} = \dfrac{-30}{-10} = 3$ et $t_2 = \dfrac{-10 + 20}{-10} = -1$. Le temps est positif : \rep{la pièce touche le sol $3\,\mathrm{s}$ après le lancer.} \hfill \pts{2 pts}\\
+\bareme{0,5 pt formule : $\Delta$ et formule des racines écrits avec les bons nombres ; 0,5 pt calcul : $\Delta = 400$ ; 0,5 pt calcul : racines $-1$ et $3$ ; 0,5 pt interprétation : $t = -1$ rejeté ($t \geq 0$), conclusion $3\,\mathrm{s}$.}\\
+{\footnotesize\color{uimmgray}\textit{Source : C0 §7.1, p. 13 (équation du second degré et application « Trajectoire et portée »)}}\\[4pt]
+\textbf{d)} $h(t) = 15 \iff -5t^2 + 10t = 0 \iff -5t\,(t - 2) = 0$, donc $t = 0$ ou $t = 2$. \rep{La pièce est à $15\,\mathrm{m}$ au départ ($t = 0$) et à nouveau $2\,\mathrm{s}$ après le lancer}, en redescendant. Contrôle : les deux instants sont symétriques par rapport à $t = 1$. \hfill \pts{1 pt}\\
+\bareme{0,5 pt formule : équation ramenée à $-5t^2 + 10t = 0$ ; 0,5 pt calcul : $t = 0$ et $t = 2$.}\\
+{\footnotesize\color{uimmgray}\textit{Source : C0 §5.3, p. 10 (factoriser) ; C0 §7.1, p. 13 ; T0 exercice 10, p. 3}}
+\end{exo}
+
+\clearpage
+\begin{remarque}[-- Récapitulatif du barème]
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+ & \textbf{Formule} & \textbf{Calcul} & \textbf{Interprétation} & \textbf{Total} \\ \hline
+Exercice 1 -- signes et fractions & 0 & 4 & 0 & 4 \\ \hline
+Exercice 2 -- étude de $f$ & 2,5 & 3,5 & 0 & 6 \\ \hline
+Exercice 3 -- étude de $g$ & 1,5 & 2 & 1,5 & 5 \\ \hline
+Exercice 4 -- problème en situation & 1,5 & 2,5 & 1 & 5 \\ \hline
+\textbf{Total} & \textbf{5,5} & \textbf{12} & \textbf{2,5} & \textbf{20} \\ \hline
+\end{tabular}
+\end{center}
+\end{remarque}
+
+\begin{methode}[-- Exploiter les copies]
+Le barème sépare trois types de points : \textbf{formule} (5,5 points), \textbf{calcul} (12 points) et \textbf{interprétation} (2,5 points). Lecture proposée, à ajuster selon ta classe :
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=2pt]
+  \item \textbf{Formules posées et calculs justes} : l'essentiel est maîtrisé.
+  \item \textbf{Formules posées avec les bons nombres, mais résultats faux, et exercice 1 faible} : la méthode est connue, la lacune est dans le calcul (signes, fractions). Remédiation : C0 §3.1, p. 6 et §4, p. 8 ; T0 exercices 4 et 7, p. 2 et 3.
+  \item \textbf{Formules absentes ou non appliquées alors que le rappel est fourni} : pas de lacune de calcul à invoquer, c'est un défaut de travail ou d'effort. Sans aucun calcul exact, un élève ne peut pas dépasser 8 points sur 20 (formule et interprétation).
+\end{itemize}
+\end{methode}
+
+\end{document}

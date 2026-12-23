@@ -1,0 +1,258 @@
+% ============================================================
+% Corrigé du DS : Fonctions quadratiques, groupes C-D (version 1.0)
+% Pôle Formation UIMM - CVDL - S. JAUBERT
+% Document formateur - corrigé détaillé, barème et sources
+% ============================================================
+\documentclass[a4paper,11pt]{article}
+
+% ----- Encodage et langue -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% babel-french est absent sur certains postes (ex. sj-cfai03) : chargement conditionnel.
+% Sans lui, la typographie française est écrite à la main : «~texte~», ~: ~; ~? ~!
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{}
+
+\AtBeginDocument{\renewcommand{\contentsname}{Table des matières}}
+
+% ----- Polices sans-serif -----
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ----- Mise en page -----
+\usepackage[top=3cm, bottom=2.5cm, left=2cm, right=2cm, headheight=2cm]{geometry}
+\usepackage{needspace}
+
+% ----- Mathématiques -----
+\usepackage{amsmath,amssymb,amsfonts}
+
+% ----- Graphiques et couleurs -----
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, mindmap, positioning}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+
+% ----- Boîtes colorées -----
+\usepackage[most]{tcolorbox}
+
+% ----- En-tête et pied de page -----
+\usepackage{fancyhdr}
+
+% ----- Hyperliens -----
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=uimmblue, urlcolor=uimmblue}
+
+% ----- Listes et tableaux -----
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+
+% ============================================================
+% CHARTE GRAPHIQUE UIMM
+% ============================================================
+\definecolor{uimmblue}{HTML}{005C85}
+\definecolor{uimmred}{HTML}{D31326}
+\definecolor{uimmlightblue}{HTML}{E8F1F8}
+\definecolor{uimmgray}{HTML}{333333}
+\definecolor{uimmlightgray}{HTML}{F5F5F5}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\LARGE\bfseries\color{uimmblue}}
+  {\thesection.}{0.5em}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.5pt]}]
+\titleformat{\subsection}
+  {\Large\bfseries\color{uimmblue}}
+  {\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}
+  {\large\bfseries\color{uimmblue!80!black}}
+  {\thesubsubsection.}{0.5em}{}
+
+\setlist[itemize,1]{label={\color{uimmblue}\textbullet}}
+\setlist[itemize,2]{label={\color{uimmblue}--}}
+\setlist[enumerate,1]{label={\color{uimmblue}\textbf{\arabic*.}}}
+
+% ============================================================
+% BOÎTES TCOLORBOX
+% ============================================================
+\tcbset{boxstyle/.style={boxrule=1pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=10pt, after skip=10pt, fonttitle=\bfseries\color{white}, coltitle=white}}
+
+\newtcolorbox{definition}[1][]{boxstyle,
+  colback=uimmlightblue, colframe=uimmblue, title={\textsf{Définition}~#1}}
+
+\newtcolorbox{theoreme}[1][]{boxstyle,
+  colback=uimmlightblue!50, colframe=uimmblue!80!black, boxrule=1.2pt,
+  title={\textsf{Théorème / Propriété}~#1}}
+
+\newtcolorbox{retenir}[1][]{boxstyle,
+  colback=uimmlightblue!60, colframe=uimmblue, boxrule=1.4pt,
+  title={\textsf{À retenir}~#1}}
+
+\newtcolorbox{methode}[1][]{boxstyle,
+  colback=green!5, colframe=green!50!black, title={\textsf{Méthode}~#1}}
+
+\newtcolorbox{exemple}[1][]{boxstyle,
+  colback=orange!5, colframe=orange!70!black, title={\textsf{Exemple}~#1}}
+
+\newtcolorbox{activite}[1][]{boxstyle,
+  colback=white, colframe=uimmblue!70!black, boxrule=1.4pt,
+  title={\textsf{Activité}~#1}}
+
+\newtcolorbox{remarque}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, fonttitle=\bfseries,
+  coltitle=white, title={\textsf{Remarque}~#1}}
+
+\newtcolorbox{appliindus}[1][]{boxstyle,
+  colback=uimmred!5, colframe=uimmred!80!black, boxrule=1.2pt, arc=4pt,
+  title={\textsf{$\triangleright$ Application industrielle}~#1}}
+
+\newtcolorbox{piege}[1][]{boxstyle,
+  colback=red!4, colframe=red!60!black, title={\textsf{$\bigtriangleup$ Erreur fréquente}~#1}}
+
+\newtcolorbox{avalider}[1][]{boxstyle,
+  colback=yellow!14, colframe=uimmred!85!black, boxrule=1.2pt, arc=4pt, sharp corners=south,
+  title={\textsf{$\bigstar$ Proposition à valider par le formateur}~#1}}
+
+\newtcolorbox{exo}[1]{boxstyle,
+  colback=white, colframe=uimmblue, arc=2pt, boxrule=1pt, top=5pt, bottom=8pt, before skip=10pt, after skip=8pt,
+  title={#1}}
+
+\newtcolorbox{consigne}{
+  colback=uimmlightgray, colframe=uimmgray, boxrule=0.8pt, arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+\newtcolorbox{objectifs}[1][]{boxstyle,
+  colback=uimmlightblue!35, colframe=uimmblue, boxrule=1.2pt,
+  title={\textsf{Ce que tu sauras faire à la fin}~#1}}
+
+\newtcolorbox{tableronde}[1][]{boxstyle,
+  colback=uimmlightgray, colframe=uimmgray!80, boxrule=1pt,
+  title={\textsf{Table ronde~: trois métiers, une même idée}~#1}}
+
+% Figure + légende insécables
+\newenvironment{figbloc}{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\vspace{4pt}}
+
+% Cellule vide à remplir (tableaux d'activité)
+\newcommand{\blank}{\rule{0pt}{1.1em}\hspace{1.6cm}}
+
+% ============================================================
+% EN-TÊTE / PIED DE PAGE
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyhead[L]{\raisebox{-0.5\height}{\includegraphics[height=1.5cm]{logo_uimm_placeholder.jpg}}}
+\fancyhead[C]{%
+  \begin{minipage}{8cm}\centering
+    {\small\color{uimmblue}\textbf{Pôle Formation UIMM - CVDL}}\\
+    {\footnotesize\color{uimmgray} BTS Industriel -- Mathématiques}
+  \end{minipage}}
+\fancyhead[R]{{\small\color{uimmblue}\textbf{MOD04 -- DS C-D corrigé}}}
+\fancyfoot[C]{%
+  {\color{uimmblue}\rule{\textwidth}{1pt}}\\[2pt]
+  {\footnotesize\color{uimmgray} Pôle Formation UIMM -- Centre-Val de Loire \hfill S. JAUBERT \hfill \thepage}\\[1pt]
+  {\scriptsize\color{uimmgray}\texttt{000 BTS progression\textbackslash{}MOD04\textbackslash{}MOD04\_Fonctions\_Quadratiques\_DS\_CD\_Corrige\_v1\_0.pdf}}}
+
+% ============================================================
+% STYLES DE GRAPHIQUES (pgfplots)
+% ============================================================
+\pgfplotsset{
+  uimmplot/.style={
+    width=\linewidth, height=6.2cm,
+    axis lines=left, grid=both, grid style={uimmlightblue!90!black, very thin},
+    tick style={uimmgray}, every axis label/.style={font=\small\color{uimmblue}},
+    tick label style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=uimmgray!40, fill=white, fill opacity=0.9, text opacity=1},
+    /pgf/number format/use comma, clip=true}
+}
+
+
+\titleformat{\section}{\Large\bfseries\color{uimmblue}}{}{0pt}{}[\vspace{2pt}{\color{uimmblue}\titlerule[1.2pt]}]
+\newcommand{\src}[1]{\par\vspace{2pt}\hfill{\footnotesize\color{uimmgray}\textit{Source : #1}}}
+\newcommand{\rep}[1]{\textbf{\color{uimmblue}#1}}
+\newcommand{\repm}[1]{\ensuremath{\color{uimmblue}#1}}
+\newcommand{\pts}[1]{{\small\color{uimmred}\textbf{\mbox{(#1)}}}}
+\newcommand{\bareme}[1]{\par\vspace{1pt}{\footnotesize\color{uimmred}\textit{Barème : #1}}}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=uimmblue, colframe=uimmblue, sharp corners, boxrule=0pt,
+  left=14pt, right=14pt, top=10pt, bottom=10pt]
+{\color{white}\LARGE\bfseries Corrigé -- DS Fonctions quadratiques}\\[4pt]
+{\color{white}\large BTS MS 1\textsuperscript{re} année -- Groupes C et D (document formateur)}
+\end{tcolorbox}
+
+\vspace{4pt}
+\begin{remarque}[-- Comment lire les sources]
+Chaque réponse renvoie à la pièce du dossier et à la page.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\bfseries\color{uimmblue}}l@{\hspace{12pt}}l@{}}
+Sujet & DS « Fonctions quadratiques », groupes C et D (rappel de cours en pages 1 et 2) \\
+P1 & Cours « MOD04 Fonctions classiques » (v1.1, page de garde + 11 pages) \\
+P2 & TD « Fonctions classiques » (v2.1, 13 pages) \\
+\end{tabular}
+\end{center}
+Les numéros de page sont ceux imprimés en bas de page. Le discriminant est traité dans MOD00. Les points sont donnés entre parenthèses, avec le barème détaillé en rouge. Durée prévue : 1 heure ; barème sur 20 points.
+\end{remarque}
+
+\begin{exo}{Exercice 1 -- Étude de $f(x) = 2x^2 + 4x - 16$ \hfill 6 points}
+\textbf{a)} $\alpha = \dfrac{-b}{2a} = \dfrac{-4}{4} = -1$ et $\beta = f(-1) = 2 - 4 - 16 = -18$. \rep{$f(x) = 2(x + 1)^2 - 18$.} Contrôle : $2(x^2 + 2x + 1) - 18 = 2x^2 + 4x - 16$. \hfill \pts{2 pts}\\
+\bareme{1 pt pour $\alpha$ et $\beta$ corrects, 1 pt pour la forme canonique écrite. Méthode par complétion du carré acceptée : $2(x^2 + 2x) - 16 = 2\big[(x+1)^2 - 1\big] - 16$.}\\[7pt]
+\textbf{b)} \rep{Sommet $S(-1\,;\,-18)$.} Comme $a = 2 > 0$, \rep{$f$ admet un minimum, égal à $-18$, atteint en $x = -1$} ($f$ décroît sur $]-\infty\,;\,-1]$, puis croît sur $[-1\,;\,+\infty[$). \hfill \pts{1 pt}\\[7pt]
+\textbf{c)} $\Delta = 4^2 - 4 \times 2 \times (-16) = 16 + 128 = 144$, $\sqrt{\Delta} = 12$. $x_1 = \dfrac{-4 - 12}{4} = -4$ et $x_2 = \dfrac{-4 + 12}{4} = 2$. \rep{Racines $-4$ et $2$, $f(x) = 2(x + 4)(x - 2)$.} \hfill \pts{2 pts}\\
+\bareme{0,5 pt pour $\Delta$, 1 pt pour les deux racines, 0,5 pt pour la forme factorisée. Autre voie acceptée : $2(x+1)^2 = 18 \iff x + 1 = \pm 3$.}\\[7pt]
+\textbf{d)}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-\infty$ & & $-4$ & & $2$ & & $+\infty$ \\ \hline
+$f(x)$ & & $+$ & $0$ & $-$ & $0$ & $+$ & \\ \hline
+\end{tabular}
+\end{center}
+\rep{$f(x) > 0$ sur $]-\infty\,;\,-4[\,\cup\,]2\,;\,+\infty[$ et $f(x) < 0$ sur $]-4\,;\,2[$.} \hfill \pts{1 pt}
+\src{Rappel du sujet, p. 1 ; P1 §2.1 théorèmes « Forme canonique » et « Variations et signe », exemple « Étude complète », p. 4 ; discriminant : MOD00 ; P2 exercice 1, p. 1}
+\end{exo}
+
+\begin{exo}{Exercice 2 -- Intersections \hfill 6 points}
+$\mathcal{P}$ : $y = x^2 + x - 12$, $\mathcal{Q}$ : $y = -x^2 + 3x - 8$, $\mathcal{D}$ : $y = 3x + 3$.\\[7pt]
+\textbf{a)} Abscisses : $x^2 + x - 12 = 3x + 3 \iff x^2 - 2x - 15 = 0$. $\Delta = 4 + 60 = 64$, donc $x = \dfrac{2 \pm 8}{2}$, soit $x = 5$ ou $x = -3$. Ordonnées avec $\mathcal{D}$ : $y = 3 \times 5 + 3 = 18$ et $y = 3 \times (-3) + 3 = -6$. \rep{Points d'intersection : $(5\,;\,18)$ et $(-3\,;\,-6)$.} Contrôle avec $\mathcal{P}$ : $25 + 5 - 12 = 18$ et $9 - 3 - 12 = -6$. \hfill \pts{3 pts}\\
+\bareme{1 pt pour l'équation ramenée à un trinôme $= 0$, 1 pt pour les deux abscisses, 1 pt pour les deux ordonnées.}\\[7pt]
+\textbf{b)} $\mathcal{P}$ est au-dessus de $\mathcal{D}$ lorsque $x^2 - 2x - 15 > 0$. Ce trinôme a pour racines $-3$ et $5$ et $a = 1 > 0$ : il est positif à l'extérieur des racines. \rep{$x \in\, ]-\infty\,;\,-3[\,\cup\,]5\,;\,+\infty[$.} \hfill \pts{1 pt}\\[7pt]
+\textbf{c)} $x^2 + x - 12 = -x^2 + 3x - 8 \iff 2x^2 - 2x - 4 = 0 \iff x^2 - x - 2 = 0$. $\Delta = 1 + 8 = 9$, donc $x = \dfrac{1 \pm 3}{2}$, soit $x = 2$ ou $x = -1$. Ordonnées avec $\mathcal{P}$ : $4 + 2 - 12 = -6$ et $1 - 1 - 12 = -12$. \rep{Points d'intersection : $(2\,;\,-6)$ et $(-1\,;\,-12)$.} Contrôle avec $\mathcal{Q}$ : $-4 + 6 - 8 = -6$ et $-1 - 3 - 8 = -12$. \hfill \pts{2 pts}\\
+\bareme{0,5 pt pour le trinôme, 0,5 pt pour $\Delta$, 0,5 pt pour les abscisses, 0,5 pt pour les ordonnées.}
+\src{Rappel du sujet, p. 2 (encadré « Intersection de deux courbes ») : cette méthode ne figure ni dans le cours P1 ni dans le TD P2 ; signe du trinôme : P1 §2.1 théorème « Variations et signe », p. 4}
+\end{exo}
+
+\begin{exo}{Exercice 3 -- Portique d'atelier à arche parabolique \hfill 8 points}
+$h(x) = -0{,}25\,x^2 + 2\,x$.\\[7pt]
+\textbf{a)} $\alpha = \dfrac{-2}{2 \times (-0{,}25)} = 4$ et $\beta = h(4) = -4 + 8 = 4$. \rep{$h(x) = -0{,}25\,(x - 4)^2 + 4$.} Contrôle : $-0{,}25(x^2 - 8x + 16) + 4 = -0{,}25x^2 + 2x$. \hfill \pts{2 pts}\\
+\bareme{1 pt pour $\alpha$ et $\beta$, 1 pt pour la forme canonique.}\\[7pt]
+\textbf{b)} Le sommet est $S(4\,;\,4)$ et $a = -0{,}25 < 0$ : c'est un maximum. \rep{La hauteur maximale de l'arche est $4\,\mathrm{m}$, atteinte à $4\,\mathrm{m}$ de $O$, c'est-à-dire au milieu de l'entrée.} \hfill \pts{1,5 pt}\\
+\bareme{1 pt pour le sommet, 0,5 pt pour l'interprétation avec les unités.}\\[7pt]
+\textbf{c)} $-0{,}25x^2 + 2x = 0 \iff x\,(-0{,}25x + 2) = 0$, donc $x = 0$ ou $x = 8$. (Avec le discriminant : $\Delta = 4$, $x = \dfrac{-2 \pm 2}{-0{,}5}$, soit $x = 0$ ou $x = 8$.) \rep{L'entrée mesure $8\,\mathrm{m}$ de large au niveau du sol.} \hfill \pts{2 pts}\\
+\bareme{1 pt pour l'équation et sa résolution, 0,5 pt pour les deux racines, 0,5 pt pour la conclusion avec l'unité.}\\[7pt]
+\textbf{d)} $h(x) = 3 \iff -0{,}25x^2 + 2x - 3 = 0 \iff x^2 - 8x + 12 = 0$ (multiplication par $-4$). $\Delta = 64 - 48 = 16$, donc $x = \dfrac{8 \pm 4}{2}$, soit $x = 2$ ou $x = 6$. \rep{L'arche coupe la droite $y = 3$ en $x = 2$ et $x = 6$} : la largeur libre à $3\,\mathrm{m}$ de hauteur est $6 - 2 = 4\,\mathrm{m}$. Comme $4 > 3{,}6$, \rep{le chariot (largeur $3{,}6\,\mathrm{m}$) peut entrer} en passant au centre (jeu de $0{,}2\,\mathrm{m}$ de chaque côté). \hfill \pts{2,5 pts}\\
+\bareme{1 pt pour l'équation, 1 pt pour les deux solutions et la largeur libre, 0,5 pt pour la conclusion.}
+\src{Rappel du sujet, pp. 1 et 2 (formes canonique, discriminant, résolution de $f(x) = k$) ; P1 §2.1 théorème « Forme canonique » et application industrielle, p. 4 ; P2 exercice 5, p. 2 (parabole, sommet)}
+\end{exo}
+
+
+\begin{remarque}[-- Récapitulatif du barème]
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Exercice 1} -- forme canonique, sommet, racines, signe & 6 points \\ \hline
+\textbf{Exercice 2} -- intersections droite et parabole, parabole et parabole & 6 points \\ \hline
+\textbf{Exercice 3} -- problème en situation & 8 points \\ \hline
+\textbf{Total} & \textbf{20 points} \\ \hline
+\end{tabular}
+\end{center}
+\end{remarque}
+
+\end{document}
